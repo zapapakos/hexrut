@@ -6,7 +6,7 @@ import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
-  Code2, Gamepad2, Heart, Smartphone, Target, Wrench
+  Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound
 } from "lucide-react";
 
 type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
