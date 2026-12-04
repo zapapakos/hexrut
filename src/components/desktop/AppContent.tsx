@@ -819,6 +819,7 @@ function getExplorerIcon(item:ExplorerEntry) {
 function getExplorerIconTone(item:ExplorerEntry) {
   if(item.kind==="folder"){
     if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return "movie";
+    if(item.id.startsWith("game-dir-"))return "game";
     if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return "game";
     if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return "code";
     if(item.id==="hacking"||item.id.startsWith("hack-"))return "security";
