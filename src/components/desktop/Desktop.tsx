@@ -66,6 +66,24 @@ export default function Desktop() {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
+  useEffect(() => {
+    const palettes: Record<string, [string,string]> = {
+      blue:["#317fcf","#7955c4"], violet:["#7651c4","#a34cc0"],
+      cyan:["#168da5","#426dcc"], emerald:["#168568","#3676be"],
+      amber:["#ae6a24","#b94f75"], rose:["#b84578","#784fbd"]
+    };
+    fetch("/api/site-content",{cache:"no-store"}).then(async response=>{
+      if(!response.ok)return null;
+      return response.json();
+    }).then(data=>{
+      const accent=data?.settings?.theme?.accent;
+      if(typeof accent==="string"&&palettes[accent]){
+        document.documentElement.style.setProperty("--user-accent-1",palettes[accent][0]);
+        document.documentElement.style.setProperty("--user-accent-2",palettes[accent][1]);
+      }
+    }).catch(()=>undefined);
+  },[]);
+
 
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
