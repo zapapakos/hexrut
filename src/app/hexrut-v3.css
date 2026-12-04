@@ -2652,6 +2652,7 @@ button{cursor:pointer}
     align-items:stretch !important;
   }
   .welcome-visual.home-server-visual{
+    transform:translateX(12px);
     height:auto !important;
     min-height:0 !important;
     align-self:stretch !important;
