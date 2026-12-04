@@ -315,7 +315,6 @@ export default function Desktop() {
               <span className="eyebrow"><Sparkles size={13} /> YOUR DIGITAL ENVIRONMENT</span>
               <h1>Your digital space.<br /><span>Made for what matters.</span></h1>
               <p>Everything you need in one place — your applications, tools and personal workspace, designed around the way you work.</p>
-              <button className="primary-action" onClick={() => setLauncher(true)}><LayoutGrid size={17} /> Explore applications <span>↗</span></button>
             </div>
             <div className="welcome-visual home-server-visual">
               <HomeServerShowcase/>
