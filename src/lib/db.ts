@@ -15,7 +15,6 @@ export function getDbPool() {
       max: 5,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 8000,
-      ssl: connectionString.includes("localhost") ? undefined : { rejectUnauthorized: false }
     });
   }
   return global.hexrutPgPool;
