@@ -54,13 +54,13 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
 
   const hardware=[
     {label:"PROCESSOR",value:"AMD Ryzen 9 9950X3D2",detail:"16 cores · 32 threads",icon:Cpu},
-    {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32GB GDDR7 · Lightning Z class",icon:Gauge},
+    {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32 GB GDDR7 · Lightning Z class",icon:Gauge},
     {label:"MOTHERBOARD",value:"ASRock X870E Taichi",detail:"AM5 · PCIe 5.0 · Wi-Fi 7",icon:CircuitBoard},
-    {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64GB DDR5 · Dual channel",icon:MemoryStick},
-    {label:"STORAGE",value:"5TB · 3 Drives",detail:"1TB Samsung 990 PRO (Gen4) · 2TB WD_BLACK SN8100 + 2TB Crucial T705 (Gen5)",icon:HardDrive},
-    {label:"COOLING",value:"360mm liquid cooling",detail:"AIO radiator · Pump monitored",icon:Droplets},
-    {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600W · 80 PLUS Titanium class",icon:Zap},
-    {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD showcase panel",icon:Monitor}
+    {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64 GB DDR5 · Dual-channel memory",icon:MemoryStick},
+    {label:"STORAGE",value:"5TB · 3 Drives",detail:"1 TB Samsung 990 PRO (Gen4) · 2 TB WD_BLACK SN8100 + 2 TB Crucial T705 (Gen5)",icon:HardDrive},
+    {label:"COOLING",value:"360 mm liquid cooling",detail:"AIO radiator · Pump monitoring enabled",icon:Droplets},
+    {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600 W · 80 PLUS Titanium",icon:Zap},
+    {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD display panel",icon:Monitor}
   ];
 
   return <aside className="server-side-panel server-hardware-showcase">
@@ -73,7 +73,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       <div className="server-rig-visual"><span className="rig-glow"/><div className="rig-case"><i/><i/><i/><b>PC</b></div></div>
       <div className="server-rig-copy">
         <strong>PC Cap Ayam Sahaja</strong>
-        <small>SHOWCASE HARDWARE PROFILE</small>
+        <small>PERSONAL HARDWARE SETUP</small>
       </div>
     </div>
 
@@ -87,7 +87,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       })}
     </div>
 
-    <div className="server-hardware-footer"><span>8 COMPONENTS</span><span>LIVE SYSTEM PROFILE</span></div>
-    <button className="server-side-open" onClick={onOpen}>Open live monitor <span>↗</span></button>
+    <div className="server-hardware-footer"><span>8 COMPONENTS</span><span>HARDWARE REFERENCE</span></div>
+    <button className="server-side-open" onClick={onOpen}>Open Server Monitor <span>↗</span></button>
   </aside>;
 }
