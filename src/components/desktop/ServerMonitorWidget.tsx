@@ -1,59 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  Activity, ArrowDownUp, Cpu, Fan, Gauge, HardDrive, MemoryStick,
-  Monitor, Radio, Thermometer, CircuitBoard, Droplets, Zap
-} from "lucide-react";
 import { hardwareProfile } from "./hardwareProfile";
 
-type Metrics = {
-  cpu:number; ram:number; gpu:number; storage:number;
-  cpuTemp:number; gpuTemp:number; gpuHotspot:number; vram:number;
-  down:number; up:number; fanRPM:number; pumpRPM:number; history:number[];
-};
-
 export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
-  const [metrics,setMetrics]=useState<Metrics>({
-    cpu:24,ram:42,gpu:37,storage:61,
-    cpuTemp:63,gpuTemp:54,gpuHotspot:66,vram:18.4,
-    down:38,up:12,fanRPM:1120,pumpRPM:2460,
-    history:[22,28,24,36,31,40,33,29,43,35,27,24]
-  });
-
-  useEffect(()=>{
-    const timer=window.setInterval(()=>{
-      setMetrics(old=>{
-        const cpu=Math.max(8,Math.min(92,old.cpu+Math.round(Math.random()*14-7)));
-        const gpu=Math.max(6,Math.min(96,old.gpu+Math.round(Math.random()*16-8)));
-        return {
-          cpu,
-          ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
-          gpu,
-          storage:old.storage,
-          cpuTemp:Math.max(48,Math.min(83,old.cpuTemp+Math.round(Math.random()*4-2))),
-          gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*4-2))),
-          gpuHotspot:Math.max(54,Math.min(91,old.gpuHotspot+Math.round(Math.random()*5-2))),
-          vram:Math.max(7.2,Math.min(29.5,old.vram+(Math.random()*1.2-.6))),
-          down:Math.max(4,Math.min(95,old.down+Math.round(Math.random()*16-8))),
-          up:Math.max(2,Math.min(60,old.up+Math.round(Math.random()*8-4))),
-          fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*70-35))),
-          pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*28-14))),
-          history:[...old.history.slice(-17),cpu]
-        };
-      });
-    },1600);
-    return ()=>window.clearInterval(timer);
-  },[]);
-
-  const items=[
-    {label:"CPU",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
-    {label:"DDR5 RAM",value:metrics.ram,unit:"%",icon:MemoryStick,color:"violet"},
-    {label:"GPU",value:metrics.gpu,unit:"%",icon:Gauge,color:"cyan"},
-    {label:"NVMe SSD",value:metrics.storage,unit:"%",icon:HardDrive,color:"amber"}
-  ];
-
-  const hardware=hardwareProfile;
+  const hardware = hardwareProfile;
 
   return <aside className="server-side-panel server-hardware-showcase">
     <div className="server-hardware-heading">
