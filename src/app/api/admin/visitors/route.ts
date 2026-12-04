@@ -12,10 +12,22 @@ export async function GET(request: NextRequest) {
     const db = await ensureDatabase();
     if (!db) return NextResponse.json({ error: "Cloudflare D1 binding DB belum ditetapkan." }, { status: 503 });
     await db.query("DELETE FROM hexrut_visitor_logs WHERE created_at < datetime('now', '-90 days')");
-    const result = await db.query(
-      "SELECT id,visitor_id,ip_address,device,country,page_path,user_agent,referrer,created_at FROM hexrut_visitor_logs ORDER BY created_at DESC LIMIT 150"
-    );
-    return NextResponse.json({ entries: result.rows, retentionDays: 90 });
+
+    let rows;
+    try {
+      const result = await db.query(
+        "SELECT id,visitor_id,ip_address,device,country,city,region,region_code,page_path,user_agent,referrer,created_at FROM hexrut_visitor_logs ORDER BY created_at DESC LIMIT 150"
+      );
+      rows = result.rows;
+    } catch {
+      // Older D1 schemas remain readable until migration 0002 is applied.
+      const result = await db.query(
+        "SELECT id,visitor_id,ip_address,device,country,page_path,user_agent,referrer,created_at FROM hexrut_visitor_logs ORDER BY created_at DESC LIMIT 150"
+      );
+      rows = result.rows.map((row) => ({ ...row, city: null, region: null, region_code: null }));
+    }
+
+    return NextResponse.json({ entries: rows, retentionDays: 90 });
   } catch {
     return NextResponse.json({ error: "Visitor log D1 database unavailable." }, { status: 503 });
   }
