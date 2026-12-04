@@ -5,12 +5,13 @@ import type { FormEvent } from "react";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
-  Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap
+  Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
+  Code2, Gamepad2, Heart, Smartphone, Target, Wrench
 } from "lucide-react";
 
 type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
 type SiteSettings = {
- profile?: {displayName?:string;headline?:string;bio?:string;email?:string;links?:{label:string;url:string}[]};
+ profile?: {displayName?:string;alias?:string;fakeName?:string;headline?:string;bio?:string;email?:string;links?:{label:string;url:string}[]};
  media?: {title?:string;url?:string;type?:string}[];
  theme?: {accent?:string;background?:string;glass?:boolean};
 };
@@ -138,7 +139,62 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
   if(appId==="guestbook") return <Guestbook/>;
   if(appId==="visitors") return <VisitorLogs/>;
   if(appId==="admin") return <div className="app-page admin-launch"><span className="admin-lock"><ShieldCheck size={30}/></span><PanelTitle eyebrow="SECURITY / ADMINISTRATION" title="Control centre access" description="Sign in to manage your hexrut OS workspace, guestbook moderation and private visitor records."/><a className="app-primary" href="/admin/login">Open secure admin login <ExternalLink size={15}/></a><small>Admin authentication is configured separately from the public desktop.</small></div>;
-  if(appId==="profile") return <div className="app-page"><PanelTitle eyebrow="PORTFOLIO / PROFILE" title="A little about me." description="The person behind this digital workspace."/><div className="profile-feature"><div className="profile-large-orb">{(siteSettings?.profile?.displayName||"H").slice(0,1).toUpperCase()}</div><div><span className="sim-tag">PERSONAL PROFILE</span><h3>{siteSettings?.profile?.headline||"Welcome to my space."}</h3><p>{siteSettings?.profile?.bio||"This profile area is ready for your biography, skills, social links and contact details."}</p><div className="profile-chips"><span>Builder</span><span>Creator</span><span>Technology</span></div></div></div></div>;
+  if(appId==="profile") {
+    const alias=siteSettings?.profile?.alias?.trim()||"hexrut";
+    const fakeName=siteSettings?.profile?.fakeName?.trim()||"msms sgafrdjjalh bbj mhds rjslt";
+    const bio=siteSettings?.profile?.bio?.trim()||"I enjoy exploring technology and building practical digital tools — from mobile apps and desktop utilities to motorcycle and gaming-related systems. I like clean interfaces, useful features and solutions that make everyday tasks easier.";
+    const focus=[
+      {title:"App Development",detail:"Android · Kotlin · Jetpack Compose",icon:Smartphone,tone:"cyan"},
+      {title:"Desktop & Web",detail:"Next.js · TypeScript · UI tools",icon:Code2,tone:"gold"},
+      {title:"System Utilities",detail:"Diagnostics · Data · Automation",icon:Wrench,tone:"red"},
+      {title:"Gaming Tools",detail:"Game overlays · Detection utilities",icon:Gamepad2,tone:"violet"}
+    ];
+    const interests=["App Development","PC Hardware","Motorcycle Technology","Gaming Utilities","System Tools","Interface Design"];
+    return <div className="app-page profile-page">
+      <PanelTitle eyebrow="IDENTITY / PROFILE" title="My Profile." description="A little about the person behind hexrut OS."/>
+      <section className="profile-identity-card">
+        <div className="profile-avatar-wrap">
+          <div className="profile-avatar"><Cpu size={39}/><span>HX</span></div>
+          <i className="profile-avatar-status"/>
+        </div>
+        <div className="profile-identity-main">
+          <div className="profile-name-label"><span>PROFILE IDENTITY</span><b>PERSONAL SPACE</b></div>
+          <div className="profile-alias-row"><h3>{alias}</h3><span>ALIAS / NICKNAME</span></div>
+          <div className="profile-fake-name">
+            <small>FAKE NAME</small>
+            <span className="profile-obfuscated-name" aria-label="Private name obscured">{fakeName}</span>
+          </div>
+          <span className="profile-privacy"><ShieldCheck size={13}/> Name kept blurred for privacy</span>
+        </div>
+        <aside className="profile-identity-meta">
+          <div><span>WORKSPACE</span><strong>hexrut OS</strong></div>
+          <div><span>IDENTITY</span><strong>Alias only</strong></div>
+          <div><span>STATUS</span><strong className="profile-active"><i/> ACTIVE</strong></div>
+        </aside>
+      </section>
+
+      <div className="profile-content-grid">
+        <section className="profile-panel profile-about">
+          <div className="profile-panel-heading"><span className="profile-panel-icon red"><UserRound size={18}/></span><div><small>INTRODUCTION</small><h3>About Me</h3></div></div>
+          <p>{bio}</p>
+          <div className="profile-about-tags"><span>Tech Enthusiast</span><span>Creative Builder</span><span>Problem Solver</span></div>
+        </section>
+
+        <section className="profile-panel profile-focus">
+          <div className="profile-panel-heading"><span className="profile-panel-icon gold"><Target size={18}/></span><div><small>WHAT I EXPLORE</small><h3>Core Focus</h3></div></div>
+          <div className="profile-focus-grid">
+            {focus.map(item=>{const Icon=item.icon;return <div className={"profile-focus-item "+item.tone} key={item.title}><Icon size={21}/><div><strong>{item.title}</strong><small>{item.detail}</small></div></div>;})}
+          </div>
+        </section>
+
+        <section className="profile-panel profile-interests">
+          <div className="profile-panel-heading"><span className="profile-panel-icon cyan"><Heart size={18}/></span><div><small>PERSONAL INTERESTS</small><h3>Things I Like</h3></div></div>
+          <div className="profile-interest-list">{interests.map((item,i)=><span key={item}><i>{String(i+1).padStart(2,"0")}</i>{item}</span>)}</div>
+        </section>
+      </div>
+      <div className="profile-footnote"><ShieldCheck size={13}/> Public alias: <strong>{alias}</strong><span>Private name is intentionally blurred.</span></div>
+    </div>;
+  }
   if(appId==="experience") return <div className="app-page"><PanelTitle eyebrow="PORTFOLIO / EXPERIENCE" title="Experience & skills." description="A timeline of learning, building and experimentation."/><div className="timeline-list">{["Application development · Kotlin / Jetpack Compose","Web interface design · Next.js / TypeScript","System concepts · Desktop UI / dashboards"].map((x,i)=><div className="timeline-row" key={x}><span>{String(i+1).padStart(2,"0")}</span><div><strong>{x}</strong><small>Experience entry placeholder — edit from Admin</small></div></div>)}</div></div>;
   if(appId==="contact") return <div className="app-page"><PanelTitle eyebrow="CONTACT / CONNECT" title="Let's connect." description="Choose a channel to start a conversation."/><div className="contact-option"><span><Mail size={19}/></span><div><strong>Email</strong><small>Add your public contact email in Admin settings.</small></div><ExternalLink size={16}/></div><div className="contact-option"><span><Github size={19}/></span><div><strong>GitHub</strong><small>github.com/zapapakos</small></div><ExternalLink size={16}/></div></div>;
   if(appId==="notes") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / NOTES" title="A space for thoughts." description="A quick scratchpad for ideas and reminders."/><textarea className="notes-editor" value={note} onChange={e=>setNote(e.target.value)} /><p className="content-note">Notes are currently held in this open window only.</p></div>;
