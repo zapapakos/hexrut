@@ -715,6 +715,73 @@ const explorerTree:ExplorerEntry[]=[
     ])
   ])
 ];
+
+// Turn game catalogue titles into navigable game-directory layouts.
+// These are Explorer catalogue structures, not physical game installation files.
+function buildGameDirectory(entry:ExplorerFileEntry):ExplorerFolderEntry {
+  const base="gamepath-"+entry.id;
+  const slug=entry.name.split(" · ")[0].replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48)||"Game";
+  return explorerFolder(
+    "game-dir-"+entry.id,
+    entry.name,
+    "Game directory template · "+entry.detail,
+    [
+      explorerFolder(base+"-binaries","Binaries","Executable files and runtime libraries",[
+        explorerFolder(base+"-win64","Win64","64-bit Windows client files",[
+          explorerFile(base+"-exe",slug+".exe","Main game executable · catalogue entry"),
+          explorerFile(base+"-launcher",slug+"_Launcher.exe","Game launcher · catalogue entry"),
+          explorerFile(base+"-steam","steam_api64.dll","Platform runtime library · catalogue entry"),
+          explorerFile(base+"-crash","crashhandler64.dll","Crash handler · catalogue entry")
+        ])
+      ]),
+      explorerFolder(base+"-content","Content","Game assets, archives and localization",[
+        explorerFolder(base+"-paks","Paks","Packed game data",[
+          explorerFile(base+"-pak0","pakchunk0-Windows.pak","Asset package · catalogue entry"),
+          explorerFile(base+"-pak1","pakchunk1-Windows.pak","Asset package · catalogue entry"),
+          explorerFile(base+"-manifest","asset_manifest.json","Asset index · catalogue entry")
+        ]),
+        explorerFolder(base+"-assets","Assets","Shared content assets",[
+          explorerFile(base+"-textures","Textures.bundle","Texture resources · catalogue entry"),
+          explorerFile(base+"-audio","Audio.bundle","Audio resources · catalogue entry"),
+          explorerFile(base+"-locales","Localization.bundle","Language resources · catalogue entry")
+        ])
+      ]),
+      explorerFolder(base+"-config","Config","Game and user configuration",[
+        explorerFile(base+"-default","DefaultGame.ini","Default game settings · catalogue entry"),
+        explorerFile(base+"-video","GameUserSettings.ini","Display and graphics settings · catalogue entry"),
+        explorerFile(base+"-input","Input.ini","Keyboard and controller bindings · catalogue entry"),
+        explorerFile(base+"-audio-config","Audio.ini","Sound settings · catalogue entry")
+      ]),
+      explorerFolder(base+"-saved","Saved","Profiles, saved games, logs and crash reports",[
+        explorerFolder(base+"-savegames","SaveGames","Player progress and save slots",[
+          explorerFile(base+"-save1","SaveSlot_01.sav","Save slot placeholder"),
+          explorerFile(base+"-profile","PlayerProfile.dat","Player profile placeholder")
+        ]),
+        explorerFolder(base+"-logs","Logs","Runtime and diagnostic logs",[
+          explorerFile(base+"-log","Game.log","Runtime log placeholder"),
+          explorerFile(base+"-session","Session.log","Session log placeholder")
+        ]),
+        explorerFolder(base+"-crashes","Crashes","Crash dumps and diagnostic reports",[
+          explorerFile(base+"-crashlog","CrashReport.txt","Crash report placeholder")
+        ])
+      ]),
+      explorerFolder(base+"-support","Support","Version, manifest and support files",[
+        explorerFile(base+"-version","version.txt","Game version reference"),
+        explorerFile(base+"-readme","README.txt","Directory notes"),
+        explorerFile(base+"-install","install-manifest.json","Installation manifest placeholder")
+      ])
+    ]
+  );
+}
+function organiseGameEntries(entry:ExplorerEntry):ExplorerEntry {
+  if(entry.kind==="file") return buildGameDirectory(entry);
+  // Keep the separately modelled online Ragnarok client directory intact.
+  if(entry.id==="online-games"||entry.id==="ragnarok-series") return entry;
+  return {...entry,children:entry.children.map(organiseGameEntries)};
+}
+const gamesRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="games");
+if(gamesRoot) gamesRoot.children=gamesRoot.children.map(organiseGameEntries);
+
 function findExplorerFolder(items:ExplorerEntry[],id:string):ExplorerFolderEntry|null {
   for(const item of items){
     if(item.kind!=="folder")continue;
@@ -737,7 +804,7 @@ function getExplorerIcon(item:ExplorerEntry) {
   if(item.kind==="folder"){
     if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
     if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return Film;
-    if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
+    if(item.id.startsWith("game-dir-")||item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
     if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return Code;
     if(item.id==="hacking"||item.id.startsWith("hack-"))return Shield;
     return Folder;
