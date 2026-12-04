@@ -164,8 +164,8 @@ export default function Desktop() {
     setWindows(current => {
       const existing = current.find(item => item.id === app.id);
       if (existing) return current.map(item => item.id === app.id ? { ...item, minimized: false, z } : item);
-      const width = Math.min(app.id === "monitor" ? 980 : 760, Math.max(340, window.innerWidth - 48));
-      const height = Math.min(app.id === "monitor" ? 620 : 560, Math.max(300, window.innerHeight - 170));
+      const width = Math.min(app.id === "monitor" ? 1040 : 760, Math.max(340, window.innerWidth - 48));
+      const height = Math.min(app.id === "monitor" ? 650 : 560, Math.max(300, window.innerHeight - 145));
       const offset = (current.length % 7) * 25;
       const x = Math.max(8, Math.min((window.innerWidth - width) / 2 + offset, window.innerWidth - width - 8));
       const y = Math.max(70, Math.min((window.innerHeight - height) / 2 - 18 + offset, window.innerHeight - height - 86));
@@ -298,7 +298,7 @@ export default function Desktop() {
               <div className="window-heading"><span className={"window-app-icon accent-" + app.accent}><app.Icon size={14} /></span><span>{app.name}</span></div>
               <span className="window-drag-hint"><Grip size={15} /></span>
             </header>
-            <div className="window-content"><AppContent appId={item.id} appName={app.name} /></div>
+            <div className={"window-content " + (item.id === "monitor" ? "monitor-window-content" : "")}><AppContent appId={item.id} appName={app.name} /></div>
             {!item.maximized && <button type="button" className="resize-handle" aria-label={"Resize " + app.name} onPointerDown={event => startPointer(event, item, "resize")}><Grip size={15} /></button>}
           </section>
         );
