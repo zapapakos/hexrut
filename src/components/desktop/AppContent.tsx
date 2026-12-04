@@ -2266,9 +2266,17 @@ function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;des
 function ServerMonitor() {
   const metrics = useTelemetry();
   const series = metrics.history;
-  const uptimeHours=Math.floor(metrics.uptimeSeconds/3600);
+  const uptimeDays=Math.floor(metrics.uptimeSeconds/86400);
+  const uptimeMonths=Math.floor(uptimeDays/30);
+  const uptimeRemainderDays=uptimeDays%30;
+  const uptimeHours=Math.floor((metrics.uptimeSeconds%86400)/3600);
   const uptimeMinutes=Math.floor((metrics.uptimeSeconds%3600)/60);
-  const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
+  const uptimeSeconds=metrics.uptimeSeconds%60;
+  const uptimeFormatted=[
+    uptimeMonths>0?uptimeMonths+" "+(uptimeMonths===1?"month":"months"):null,
+    uptimeRemainderDays>0?uptimeRemainderDays+" "+(uptimeRemainderDays===1?"day":"days"):null,
+    String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(uptimeSeconds).padStart(2,"0")
+  ].filter(Boolean).join(" ");
   const hardware=hardwareProfile;
   const cards=[
     {label:"CPU LOAD",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
