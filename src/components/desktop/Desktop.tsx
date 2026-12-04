@@ -35,6 +35,7 @@ type WindowItem = {
 };
 type PointerAction = {
   id: string;
+  pointerId: number;
   mode: "drag" | "resize";
   startX: number;
   startY: number;
@@ -79,7 +80,7 @@ export default function Desktop() {
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
       const action = pointerAction.current;
-      if (!action) return;
+      if (!action || action.pointerId !== event.pointerId) return;
       const dx = event.clientX - action.startX;
       const dy = event.clientY - action.startY;
 
@@ -101,7 +102,9 @@ export default function Desktop() {
         };
       }));
     };
-    const onUp = () => { pointerAction.current = null; };
+    const onUp = (event: PointerEvent) => {
+      if (pointerAction.current?.pointerId === event.pointerId) pointerAction.current = null;
+    };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
@@ -196,8 +199,14 @@ export default function Desktop() {
     event.stopPropagation();
     if (item.maximized) return;
     focusWindow(item.id);
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Global pointer listeners remain as a fallback if capture is unavailable.
+    }
     pointerAction.current = {
       id: item.id,
+      pointerId: event.pointerId,
       mode,
       startX: event.clientX,
       startY: event.clientY,
