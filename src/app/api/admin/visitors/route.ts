@@ -6,6 +6,7 @@ export async function GET(request:NextRequest){
  if(!verifyAdminSession(request.cookies.get(ADMIN_COOKIE)?.value))return NextResponse.json({error:"Unauthorized"},{status:401});
  try{
   const db=await ensureDatabase();if(!db)return NextResponse.json({error:"DATABASE_URL belum ditetapkan."},{status:503});
+  await db.query("DELETE FROM hexrut_visitor_logs WHERE created_at < NOW() - INTERVAL '90 days'");
   const result=await db.query("SELECT id,visitor_id,ip_address,device,country,page_path,user_agent,referrer,created_at FROM hexrut_visitor_logs ORDER BY created_at DESC LIMIT 150");
   return NextResponse.json({entries:result.rows,retentionDays:90});
  }catch{return NextResponse.json({error:"Visitor log database unavailable."},{status:503});}
