@@ -164,8 +164,8 @@ export default function Desktop() {
     setWindows(current => {
       const existing = current.find(item => item.id === app.id);
       if (existing) return current.map(item => item.id === app.id ? { ...item, minimized: false, z } : item);
-      const width = Math.min(760, Math.max(340, window.innerWidth - 48));
-      const height = Math.min(560, Math.max(300, window.innerHeight - 170));
+      const width = Math.min(app.id === "monitor" ? 980 : 760, Math.max(340, window.innerWidth - 48));
+      const height = Math.min(app.id === "monitor" ? 620 : 560, Math.max(300, window.innerHeight - 170));
       const offset = (current.length % 7) * 25;
       const x = Math.max(8, Math.min((window.innerWidth - width) / 2 + offset, window.innerWidth - width - 8));
       const y = Math.max(70, Math.min((window.innerHeight - height) / 2 - 18 + offset, window.innerHeight - height - 86));
@@ -220,7 +220,7 @@ export default function Desktop() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark"><span>H</span></span>
-          <strong>HEXRUT <b>OS</b></strong>
+          <strong>hexrut <b>OS</b></strong>
           <i className="brand-divider" />
           <small>Personal Space</small>
         </div>
@@ -251,7 +251,7 @@ export default function Desktop() {
             <div className="welcome-copy">
               <span className="eyebrow"><Sparkles size={13} /> YOUR DIGITAL ENVIRONMENT</span>
               <h1>A space to<br /><span>make things happen.</span></h1>
-              <p>Welcome to HEXRUT OS. Your personal digital workspace for ideas and everything you create.</p>
+              <p>Welcome to hexrut OS. Your personal digital workspace for ideas and everything you create.</p>
               <button className="primary-action" onClick={() => setLauncher(true)}><LayoutGrid size={17} /> Explore applications <span>↗</span></button>
             </div>
             <div className="welcome-visual" aria-hidden="true">
@@ -329,12 +329,12 @@ export default function Desktop() {
           <span className="dock-divider" />
           <button className="dock-utility" onClick={() => openApp(apps.find(app => app.id === "settings")!)} aria-label="Open Settings" title="Settings"><Settings2 size={18} /></button>
         </nav>
-        <div className="footer-caption">HEXRUT OS <span>•</span> PERSONAL DIGITAL ENVIRONMENT <span>•</span> BUILD 03.0 <a href="/privacy">PRIVACY NOTICE</a></div>
+        <div className="footer-caption">hexrut OS <span>•</span> PERSONAL DIGITAL ENVIRONMENT <span>•</span> BUILD 03.0 <a href="/privacy">PRIVACY NOTICE</a></div>
       </footer>
 
       {launcher && <div className="launcher-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setLauncher(false); }}>
         <section className="app-launcher">
-          <div className="launcher-header"><div><span className="eyebrow">HEXRUT OS</span><h2>Application Library</h2></div><button className="launcher-close" onClick={() => setLauncher(false)} aria-label="Close launcher"><X size={18} /></button></div>
+          <div className="launcher-header"><div><span className="eyebrow">hexrut OS</span><h2>Application Library</h2></div><button className="launcher-close" onClick={() => setLauncher(false)} aria-label="Close launcher"><X size={18} /></button></div>
           <div className="launcher-search"><Search size={17} /><input autoFocus placeholder="Search apps and tools..." value={query} onChange={event => setQuery(event.target.value)} /><kbd>ESC</kbd></div>
           {(["Portfolio", "Personal", "Community", "System", "Admin"] as const).map(category => {
             const entries = filtered.filter(app => app.category === category);
