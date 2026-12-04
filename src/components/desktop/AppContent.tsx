@@ -735,11 +735,11 @@ function getExplorerContents(path:string[]):ExplorerEntry[] {
 }
 function getExplorerIcon(item:ExplorerEntry) {
   if(item.kind==="folder"){
+    if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
     if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return Film;
     if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
     if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return Code;
     if(item.id==="hacking"||item.id.startsWith("hack-"))return Shield;
-    if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
     return Folder;
   }
   const n=item.name.toLowerCase();
