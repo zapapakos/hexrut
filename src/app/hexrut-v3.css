@@ -3414,3 +3414,299 @@ button{cursor:pointer}
   .pc-device-name{font-size:11px !important}
   .monitor-hardware-heading .pc-device-name{font-size:14px !important}
 }
+
+
+/* FINAL DASHBOARD GRID NORMALISATION — equal outer margins and centred card rows. */
+@media(min-width:1201px){
+  /* The content area has equal 16px vertical and 2.2% horizontal inset.
+     Do not translate the visual group out of its grid cell. */
+  .welcome-panel{
+    box-sizing:border-box !important;
+    align-items:stretch !important;
+    padding:16px 2.2% !important;
+  }
+  .welcome-visual.home-server-visual{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    box-sizing:border-box !important;
+    width:100% !important;
+    height:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    transform:none !important;
+    align-self:stretch !important;
+    justify-self:stretch !important;
+    overflow:visible;
+  }
+  .home-server-panels{
+    display:grid !important;
+    grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr) !important;
+    grid-template-rows:minmax(0,1fr);
+    align-items:stretch !important;
+    justify-items:stretch;
+    align-content:stretch;
+    gap:10px !important;
+    box-sizing:border-box;
+    width:100% !important;
+    height:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+  }
+  .home-server-card,
+  .home-thermal-card{
+    box-sizing:border-box !important;
+    width:100% !important;
+    height:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    max-height:none !important;
+    margin:0 !important;
+    align-self:stretch !important;
+    justify-self:stretch;
+  }
+
+  /* Server Monitor: fixed content tracks plus a flexible history chart. */
+  .home-server-card{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto auto auto minmax(76px,1fr);
+    gap:0;
+    overflow:hidden;
+  }
+  .home-server-heading,
+  .home-server-rig,
+  .home-server-status,
+  .home-server-section-label,
+  .home-server-metrics,
+  .home-server-chart{
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .home-server-heading{margin:0 0 8px !important}
+  .home-server-rig{margin:0}
+  .home-server-status{margin:7px 0 !important}
+  .home-server-section-label{margin:0 0 7px !important}
+  .home-server-metrics{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(42px,1fr));
+    align-items:stretch;
+    gap:7px !important;
+  }
+  .home-server-metric{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-sizing:border-box;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:42px;
+    padding:8px !important;
+  }
+  .home-server-metric>div{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    width:100%;
+    min-width:0;
+    margin:0 0 5px !important;
+  }
+  .home-server-metric>div>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .home-server-track{flex:none;width:100%;margin-top:auto}
+  .home-server-chart{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-self:stretch;
+    min-height:76px;
+    margin:8px 0 0 !important;
+    overflow:hidden;
+  }
+  .home-server-chart>div:first-child{flex:none;width:100%}
+  .home-server-bars{
+    flex:1 1 auto;
+    width:100%;
+    min-height:32px;
+    height:auto !important;
+    margin:6px 0 0 !important;
+  }
+  .home-server-chart>small{flex:none;width:100%}
+
+  /* Thermals: seven equal-height rows with aligned labels and values. */
+  .home-thermal-card{
+    display:flex !important;
+    flex-direction:column;
+    align-items:stretch;
+    overflow:hidden;
+    padding:12px 12px 10px !important;
+  }
+  .home-thermal-heading{
+    flex:none;
+    width:100%;
+    margin:0;
+    padding:0 0 8px !important;
+  }
+  .home-thermal-list{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:repeat(7,minmax(0,1fr));
+    flex:1 1 auto;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    align-items:stretch;
+  }
+  .home-thermal-row{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    width:100%;
+    min-width:0;
+    min-height:0 !important;
+    height:100%;
+    padding:0 2px !important;
+    gap:8px;
+  }
+  .home-thermal-row>span{
+    min-width:0;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+  }
+  .home-thermal-row>strong{
+    justify-self:end;
+    white-space:nowrap;
+    text-align:right;
+  }
+
+  /* Hardware Profile: use an actual 9-row CSS grid instead of flex rows. */
+  .server-side-panel.server-hardware-showcase{
+    display:flex !important;
+    flex-direction:column;
+    align-items:stretch;
+    min-width:0;
+    min-height:0;
+    height:100%;
+    overflow:hidden !important;
+  }
+  .server-hardware-showcase .server-hardware-heading,
+  .server-hardware-showcase .server-rig-identity,
+  .server-hardware-showcase .server-hardware-footer,
+  .server-hardware-showcase .server-side-open{
+    flex:none;
+    width:100%;
+    box-sizing:border-box;
+  }
+  .server-hardware-showcase .server-hardware-list{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:repeat(9,minmax(0,1fr)) !important;
+    flex:1 1 0%;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    padding:2px 10px;
+    overflow:hidden;
+    align-items:stretch;
+  }
+  .server-hardware-showcase .server-hardware-row{
+    display:grid !important;
+    grid-template-columns:30px minmax(0,1fr);
+    align-items:center;
+    gap:9px;
+    box-sizing:border-box;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0 !important;
+    padding:4px 1px !important;
+    overflow:hidden;
+  }
+  .server-hardware-showcase .server-hardware-icon{
+    display:grid;
+    place-items:center;
+    width:30px;
+    height:30px;
+    min-width:30px;
+    min-height:30px;
+    margin:0;
+  }
+  .server-hardware-showcase .server-hardware-row>div{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:2px;
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+  }
+  .server-hardware-showcase .server-hardware-row small,
+  .server-hardware-showcase .server-hardware-row strong,
+  .server-hardware-showcase .server-hardware-row em{
+    display:block;
+    width:100%;
+    min-width:0;
+    margin:0;
+    text-align:left;
+    overflow-wrap:anywhere;
+  }
+  .server-hardware-showcase .server-hardware-row strong{
+    display:-webkit-box;
+    overflow:hidden;
+    white-space:normal;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+  .server-hardware-showcase .server-hardware-row em{
+    display:-webkit-box;
+    overflow:hidden;
+    white-space:normal;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+
+  /* Quick Access: consistent card height and even row/column spacing. */
+  .quick-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    grid-auto-rows:minmax(54px,auto);
+    align-items:stretch;
+    justify-items:stretch;
+    gap:8px !important;
+    width:100%;
+  }
+  .quick-grid>.quick-card{
+    box-sizing:border-box;
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:54px;
+    margin:0;
+    align-self:stretch;
+  }
+}
+
+/* Use balanced two-column panels on tablet, with no desktop transform. */
+@media(min-width:761px) and (max-width:1200px){
+  .home-server-panels{
+    align-items:stretch;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  .home-server-card,
+  .home-thermal-card{
+    box-sizing:border-box;
+    height:100%;
+    min-width:0;
+    min-height:0;
+    margin:0;
+    align-self:stretch;
+  }
+}
