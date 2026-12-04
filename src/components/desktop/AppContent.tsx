@@ -7,7 +7,7 @@ import {
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
   Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
-  ArrowLeft, FileText, Folder, FolderOpen, Home, Search
+  ArrowLeft, FileText, Folder, FolderOpen, Home, Search, Music2, Play, Pause, Volume2, VolumeX, Signal
 } from "lucide-react";
 
 type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
@@ -134,9 +134,31 @@ const explorerTree:ExplorerEntry[]=[
         explorerFile("gi-among","Among Us","Social deduction"),explorerFile("gi-stardew","Stardew Valley","Life simulation"),
         explorerFile("gi-helldivers","Helldivers 2","Co-op shooter")
       ])
+      ]),
+      explorerFolder("ragnarok-series","Ragnarok Online Series","Online MMORPG titles from the Ragnarok universe",[
+        explorerFolder("ragnarok-classic","Ragnarok Online","Classic PC MMORPG and related releases",[
+          explorerFile("ro-classic","Ragnarok Online (Classic)","PC MMORPG · Classic Midgard"),
+          explorerFile("ro2","Ragnarok Online 2","PC MMORPG · 3D world"),
+          explorerFile("rom-eternal-love","Ragnarok M: Eternal Love","Mobile MMORPG"),
+          explorerFile("ro-origin","Ragnarok Origin","Mobile / PC MMORPG"),
+          explorerFile("ro-x","Ragnarok X: Next Generation","Mobile / PC MMORPG")
+        ]),
+        explorerFolder("ragnarok-new-world","Ragnarok: The New World","Southeast Asia launch · 16 July 2026 · Mobile and PC",[
+          explorerFile("ronw-game","Ragnarok_The_New_World_Catalogue.txt","Open-world MMORPG · Mobile / PC"),
+          explorerFile("ronw-classes","Class_And_Job_Reference.txt","Class and job directory · listing only"),
+          explorerFile("ronw-world","Midgard_World_Reference.txt","World and map directory · listing only"),
+          explorerFile("ronw-guides","Gameplay_Guide_Index.txt","Guide catalogue · listing only")
+        ]),
+        explorerFolder("ragnarok-ro3","Ragnarok Online 3 (RO3)","Official game listing · release date to be announced",[
+          explorerFile("ro3-overview","Ragnarok_Online_3_Overview.txt","RO3 · Fantasy MMORPG · PC / iOS / Android listing"),
+          explorerFile("ro3-classes","RO3_Class_Reference.txt","Class and profession index · listing only"),
+          explorerFile("ro3-midgard","RO3_Midgard_Exploration.txt","World exploration reference · listing only"),
+          explorerFile("ro3-combat","RO3_Combat_System_Notes.txt","Combat and progression reference · listing only")
+        ])
+      ])
     ])
   ]),
-  explorerFolder("hacking","Hacking","Cybersecurity references and ethical practice only",[
+  explorerFolder("hacking","Hacking","Cybersecurity references and ethical practice only", [
     explorerFolder("hack-basics","Cybersecurity Basics","Foundational security knowledge",[
       explorerFile("h-cyber","Cybersecurity_Fundamentals.pdf","Learning reference"),explorerFile("h-cia","CIA_Triad_Reference.txt","Confidentiality · Integrity · Availability"),
       explorerFile("h-password","Password_Safety_Checklist.pdf","Account security basics"),explorerFile("h-privacy","Privacy_And_Encryption_Notes.txt","Privacy and encryption concepts")
@@ -158,6 +180,78 @@ const explorerTree:ExplorerEntry[]=[
       explorerFile("h-forensics","Digital_Forensics_Practice_Notes.md","Forensics learning notes"),
       explorerFile("h-web-lab","Web_Security_Lab_Notes.md","Local training lab notes"),
       explorerFile("h-glossary","Security_Terms_Glossary.txt","Cybersecurity terminology")
+    ])
+  ]),
+  explorerFolder("source-code","Source Code","Sample project structures for Android and Windows apps · filenames only",[
+    explorerFolder("source-android","Android Projects","Android application source layouts by programming language",[
+      explorerFolder("android-kotlin","Kotlin","Native Android · Kotlin / Jetpack Compose",[
+        explorerFile("and-kotlin-main","MainActivity.kt","Activity entry point"),
+        explorerFile("and-kotlin-compose","MainScreen.kt","Jetpack Compose UI"),
+        explorerFile("and-kotlin-viewmodel","MainViewModel.kt","UI state and logic"),
+        explorerFile("and-kotlin-gradle","build.gradle.kts","Gradle Kotlin DSL"),
+        explorerFile("and-kotlin-manifest","AndroidManifest.xml","App manifest")
+      ]),
+      explorerFolder("android-java","Java","Native Android · Java",[
+        explorerFile("and-java-main","MainActivity.java","Activity entry point"),
+        explorerFile("and-java-app","MainApplication.java","Application class"),
+        explorerFile("and-java-layout","activity_main.xml","Android layout"),
+        explorerFile("and-java-gradle","build.gradle","Gradle build file"),
+        explorerFile("and-java-manifest","AndroidManifest.xml","App manifest")
+      ]),
+      explorerFolder("android-flutter","Dart / Flutter","Cross-platform Android app",[
+        explorerFile("and-dart-main","main.dart","Flutter entry point"),
+        explorerFile("and-dart-home","home_page.dart","Flutter screen"),
+        explorerFile("and-dart-model","app_model.dart","App data model"),
+        explorerFile("and-dart-pubspec","pubspec.yaml","Flutter dependencies")
+      ]),
+      explorerFolder("android-react-native","TypeScript / React Native","Cross-platform Android app",[
+        explorerFile("and-rn-app","App.tsx","React Native app entry"),
+        explorerFile("and-rn-screen","HomeScreen.tsx","Application screen"),
+        explorerFile("and-rn-package","package.json","Node dependencies"),
+        explorerFile("and-rn-config","app.json","Application configuration")
+      ]),
+      explorerFolder("android-cpp","C++ / Android NDK","Native C++ module for Android",[
+        explorerFile("and-cpp-native","native-lib.cpp","Native implementation"),
+        explorerFile("and-cpp-header","native-lib.h","Native declarations"),
+        explorerFile("and-cpp-cmake","CMakeLists.txt","Native build configuration"),
+        explorerFile("and-cpp-gradle","build.gradle.kts","Android Gradle configuration")
+      ])
+    ]),
+    explorerFolder("source-windows","Windows Projects","Windows desktop application source layouts by programming language",[
+      explorerFolder("windows-csharp","C# / .NET","Windows desktop · WPF / WinUI / .NET",[
+        explorerFile("win-cs-program","Program.cs","Application entry point"),
+        explorerFile("win-cs-window","MainWindow.xaml","WPF window layout"),
+        explorerFile("win-cs-code","MainWindow.xaml.cs","Window logic"),
+        explorerFile("win-cs-project","DesktopApp.csproj",".NET project file")
+      ]),
+      explorerFolder("windows-cpp","C++","Native Windows desktop application",[
+        explorerFile("win-cpp-main","main.cpp","Application entry point"),
+        explorerFile("win-cpp-window","MainWindow.cpp","Window implementation"),
+        explorerFile("win-cpp-header","MainWindow.h","Window declarations"),
+        explorerFile("win-cpp-cmake","CMakeLists.txt","CMake build configuration")
+      ]),
+      explorerFolder("windows-python","Python","Python desktop tools and utilities",[
+        explorerFile("win-py-main","main.py","Application entry point"),
+        explorerFile("win-py-ui","window.py","Desktop UI"),
+        explorerFile("win-py-requirements","requirements.txt","Python packages"),
+        explorerFile("win-py-config","config.json","Application configuration")
+      ]),
+      explorerFolder("windows-java","Java","Java desktop application",[
+        explorerFile("win-java-main","Main.java","Application entry point"),
+        explorerFile("win-java-frame","MainWindow.java","Swing / JavaFX window"),
+        explorerFile("win-java-pom","pom.xml","Maven project file")
+      ]),
+      explorerFolder("windows-electron","TypeScript / Electron","Cross-platform desktop shell for Windows",[
+        explorerFile("win-electron-main","main.ts","Electron main process"),
+        explorerFile("win-electron-renderer","renderer.tsx","Desktop UI"),
+        explorerFile("win-electron-package","package.json","Node project file"),
+        explorerFile("win-electron-vite","vite.config.ts","Build configuration")
+      ]),
+      explorerFolder("windows-powershell","PowerShell","Windows automation and administration scripts",[
+        explorerFile("win-ps-build","Build.ps1","Build automation"),
+        explorerFile("win-ps-setup","Setup-Environment.ps1","Development environment setup"),
+        explorerFile("win-ps-maint","Maintenance.ps1","Local maintenance tasks")
+      ])
     ])
   ])
 ];
@@ -220,6 +314,89 @@ function FileExplorer(){
     <div className="explorer-footer"><span><Folder size={13}/> FOLDER NAVIGATION ENABLED</span><span><ShieldCheck size={13}/> FILE OPENING DISABLED</span></div>
   </div>;
 }
+
+
+type RadioStation={id:string;name:string;genre:string;language:string;stream:string;quality:string;accent:string};
+const radioStations:RadioStation[]=[
+  {id:"terengganu-fm",name:"Terengganu FM",genre:"Local · News · Music",language:"Malay",stream:"https://22243.live.streamtheworld.com/TERENGGANU_FMAAC_SC",quality:"AAC+",accent:"cyan"},
+  {id:"hitz",name:"HITZ",genre:"English Hits · Top 40",language:"English",stream:"https://stream.rcs.revma.com/488kt4sbv4uvv",quality:"AAC",accent:"red"},
+  {id:"fly-fm",name:"Fly FM",genre:"English Hits · Pop",language:"English",stream:"https://stream.rcs.revma.com/q17aka9mtd3vv",quality:"AAC",accent:"gold"},
+  {id:"988",name:"988",genre:"Music · Talk · News",language:"Chinese",stream:"https://28103.live.streamtheworld.com/988_FMAAC.aac",quality:"AAC+",accent:"red"},
+  {id:"ai-fm",name:"Ai FM",genre:"Chinese Music · Variety",language:"Chinese",stream:"https://28153.live.streamtheworld.com/AI_FMAAC.aac",quality:"AAC+",accent:"gold"},
+  {id:"traxx-fm",name:"TraXX FM",genre:"English · Music · Lifestyle",language:"English",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/TRAXX_FMAAC_SC",quality:"AAC+",accent:"cyan"},
+  {id:"bfm",name:"BFM 89.9",genre:"Business · News · Ideas",language:"English",stream:"https://stream.rcs.revma.com/s91qy9p0zs3vv",quality:"AAC",accent:"violet"}
+];
+function OnlineRadioPlayer(){
+  const audioRef=useRef<HTMLAudioElement|null>(null);
+  const [stationId,setStationId]=useState("terengganu-fm");
+  const [playing,setPlaying]=useState(false);
+  const [volume,setVolume]=useState(0.8);
+  const [status,setStatus]=useState("READY TO PLAY");
+  const [error,setError]=useState("");
+  const [filter,setFilter]=useState("ALL");
+  const activeStation=radioStations.find(station=>station.id===stationId)||radioStations[0];
+  const visibleStations=radioStations.filter(station=>filter==="ALL"||station.language.toUpperCase()===filter);
+  useEffect(()=>{
+    const audio=audioRef.current;
+    if(!audio)return;
+    audio.pause();
+    audio.src=activeStation.stream;
+    audio.volume=volume;
+    audio.load();
+    setPlaying(false);
+    setStatus("READY TO PLAY");
+    setError("");
+  },[stationId]);
+  useEffect(()=>{
+    if(audioRef.current)audioRef.current.volume=volume;
+  },[volume]);
+  const togglePlayback=async()=>{
+    const audio=audioRef.current;
+    if(!audio)return;
+    if(playing){audio.pause();setPlaying(false);setStatus("PAUSED");return;}
+    setError("");
+    setStatus("CONNECTING");
+    try{await audio.play();}
+    catch{
+      setPlaying(false);
+      setStatus("STREAM UNAVAILABLE");
+      setError("This station did not start. Try another station or check your internet connection.");
+    }
+  };
+  const selectStation=(id:string)=>{if(id===stationId)return;audioRef.current?.pause();setPlaying(false);setStationId(id);};
+  return <div className="app-page radio-page">
+    <PanelTitle eyebrow="PERSONAL / ONLINE RADIO" title="hexrut Radio." description="Listen to selected Malaysian radio stations directly from your desktop."/>
+    <audio ref={audioRef} preload="none" onPlaying={()=>{setPlaying(true);setStatus("ON AIR");setError("");}} onPause={()=>setPlaying(false)} onWaiting={()=>setStatus("BUFFERING")} onError={()=>{setPlaying(false);setStatus("STREAM UNAVAILABLE");setError("The station stream is currently unavailable. Please select another station.");}}/>
+    <section className="radio-now-card">
+      <div className="radio-now-top"><span><Signal size={14}/> INTERNET RADIO</span><b className={playing?"radio-status-live":"radio-status-ready"}><i/>{status}</b></div>
+      <div className="radio-now-main">
+        <div className={"radio-art radio-art-"+activeStation.accent}><span className="radio-art-orbit"/><Radio size={38}/><small>HEX / FM</small></div>
+        <div className="radio-now-copy">
+          <small>NOW SELECTED</small>
+          <h3>{activeStation.name}</h3>
+          <p>{activeStation.genre}</p>
+          <div className="radio-tags"><span>{activeStation.language}</span><span>{activeStation.quality} STREAM</span><span>MALAYSIA</span></div>
+        </div>
+      </div>
+      <div className="radio-controls">
+        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":"Play radio"}>{playing?<Pause size={20} fill="currentColor"/>:<Play size={20} fill="currentColor"/>}{playing?"Pause":"Play Live Radio"}</button>
+        <label className="radio-volume"><Volume2 size={17}/><input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>setVolume(Number(event.target.value))}/><span>{Math.round(volume*100)}%</span></label>
+      </div>
+      {error&&<p className="radio-error" role="status">{error}</p>}
+      <div className="radio-equalizer" aria-hidden="true">{Array.from({length: thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}}/>)}</div>
+    </section>
+    <div className="radio-list-header"><div><span>STATION DIRECTORY</span><h3>Choose a station</h3></div><label className="radio-filter"><select value={filter} onChange={event=>setFilter(event.target.value)}><option value="ALL">All languages</option><option value="MALAY">Malay</option><option value="ENGLISH">English</option><option value="CHINESE">Chinese</option></select></label></div>
+    <div className="radio-station-grid">
+      {visibleStations.map(station=><button type="button" key={station.id} className={"radio-station-card "+(station.id===stationId?"selected":"")} onClick={()=>selectStation(station.id)}>
+        <span className={"radio-station-mark "+station.accent}><Radio size={17}/></span>
+        <span className="radio-station-copy"><strong>{station.name}</strong><small>{station.genre}</small><em>{station.language} · {station.quality}</em></span>
+        <span className="radio-station-select">{station.id===stationId?"SELECTED":"SELECT"}</span>
+      </button>)}
+    </div>
+    <p className="radio-disclaimer">Online streams are supplied by the broadcasters’ streaming platforms. Availability may vary by station, region or network.</p>
+  </div>;
+}
+const thirtyBars=24;
 
 function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;description:string}) {
   return <div className="app-panel-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2><p>{description}</p></div>;
@@ -330,7 +507,6 @@ function VisitorLogs(){
 
 export default function AppContent({appId,appName}:{appId:AppId;appName:string}) {
   const [note,setNote]=useState("Capture ideas, workshop notes and things to build next...");
-  const [playing,setPlaying]=useState(false);
   const [siteSettings,setSiteSettings]=useState<SiteSettings|null>(null);
   useEffect(()=>{
     let cancelled=false;
@@ -442,7 +618,7 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
   }
   if(appId==="contact") return <div className="app-page"><PanelTitle eyebrow="CONTACT / CONNECT" title="Let's connect." description="Choose a channel to start a conversation."/><div className="contact-option"><span><Mail size={19}/></span><div><strong>Email</strong><small>Add your public contact email in Admin settings.</small></div><ExternalLink size={16}/></div><div className="contact-option"><span><Github size={19}/></span><div><strong>GitHub</strong><small aria-label="GitHub address left blank">&nbsp;</small></div></div></div>;
   if(appId==="notes") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / NOTES" title="A space for thoughts." description="A quick scratchpad for ideas and reminders."/><textarea className="notes-editor" value={note} onChange={e=>setNote(e.target.value)} /><p className="content-note">Notes are currently held in this open window only.</p></div>;
-  if(appId==="music") return <div className="app-page media-center"><div className="album-placeholder"><Activity size={42}/></div><PanelTitle eyebrow="PERSONAL / MUSIC" title="Your listening space." description="A calm place for your favourite tracks."/><button className="app-primary" onClick={()=>setPlaying(v=>!v)}>{playing?"Pause preview":"Play visual preview"}</button><small>{playing?"Visual playback state only. No audio is streamed.":"No track selected."}</small></div>;
+  if(appId==="music") return <OnlineRadioPlayer/>;
   if(appId==="calendar") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / CALENDAR" title="Your calendar." description="Keep track of dates and milestones."/><div className="calendar-preview"><CalendarDays size={30}/><strong>{new Date().toLocaleDateString(undefined,{month:"long",year:"numeric"})}</strong><div className="calendar-days">{["M","T","W","T","F","S","S"].map((d,i)=><b key={i}>{d}</b>)}{Array.from({length:35},(_,i)=><span className={i+1===new Date().getDate()?"today":""} key={i}>{(i+1)<=31?(i+1):""}</span>)}</div></div></div>;
   if(appId==="files") return <FileExplorer/>;
   if(appId==="gallery") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / GALLERY" title="Gallery." description="Images and media published from your Admin workspace."/><div className="gallery-grid">{siteSettings?.media?.filter(item=>item.url).map((item,i)=><a className="gallery-tile" href={item.url} target="_blank" rel="noreferrer" key={item.url+"-"+i}><img src={item.url} alt={item.title||"Gallery image"}/><strong>{item.title||"Media item"}</strong></a>)}</div>{!siteSettings?.media?.length&&<div className="empty-state"><HardDrive size={30}/><strong>No media has been added</strong><span>Add media URLs to the media list in Admin → Profile / Theme.</span></div>}</div>;
