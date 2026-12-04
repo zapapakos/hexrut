@@ -23,19 +23,7 @@ type ExplorerFolderEntry = {kind:"folder";id:string;name:string;description:stri
 type ExplorerEntry = ExplorerFileEntry | ExplorerFolderEntry;
 const explorerFile=(id:string,name:string,detail:string):ExplorerFileEntry=>({kind:"file",id,name,detail});
 const explorerFolder=(id:string,name:string,description:string,children:ExplorerEntry[]):ExplorerFolderEntry=>({kind:"folder",id,name,description,children});
-const bankSample=(bank:string)=>[
-  explorerFile(bank+"-account","Account_Profile_SAMPLE.txt","Sample filename only · no account details"),
-  explorerFile(bank+"-statement","Monthly_Statement_SAMPLE.pdf","Placeholder document · no real statement"),
-  explorerFile(bank+"-transactions","Transaction_History_SAMPLE.csv","Empty sample listing · no transactions"),
-  explorerFile(bank+"-savings","Savings_Account_Notes_SAMPLE.txt","General notes template only"),
-  explorerFile(bank+"-cards","Card_Information_SAMPLE.txt","No card number or security details")
-];
 const explorerTree:ExplorerEntry[]=[
-  explorerFolder("bank","Data Bank","Sample folder structure for banking documents",[
-    explorerFolder("cimb","CIMB","Sample filenames only · no real banking data",bankSample("cimb")),
-    explorerFolder("maybank","Maybank","Sample filenames only · no real banking data",bankSample("maybank")),
-    explorerFolder("bsn","BSN","Sample filenames only · no real banking data",bankSample("bsn"))
-  ]),
   explorerFolder("games","Games","A curated game catalogue from classic eras to 2026",[
     explorerFolder("games-classic","Classics & Arcade","1970s–1999 · arcade, computer and console classics",[
       explorerFile("g-pacman","Pac-Man · 1980","Arcade · Maze"),explorerFile("g-donkey","Donkey Kong · 1981","Arcade · Platform"),
