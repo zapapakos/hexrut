@@ -2391,3 +2391,99 @@ button{cursor:pointer}
   .server-side-panel::-webkit-scrollbar{display:none}
 }
 
+
+
+/* Fine alignment and legibility pass for the home server dashboard */
+@media(min-width:1201px){
+  .welcome-panel{
+    grid-template-columns:minmax(320px,.82fr) minmax(620px,1.42fr);
+    gap:12px;
+    padding:16px 2.2%;
+  }
+  .welcome-visual.home-server-visual{min-width:0;padding:0}
+  .home-server-panels{
+    grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+    align-items:stretch;
+    gap:8px;
+    width:100%;
+    height:100%;
+  }
+  .home-server-card{
+    height:100%;
+    max-height:none;
+    padding:12px 13px 10px;
+    border-radius:14px;
+  }
+  .home-server-heading{gap:10px;min-height:34px;margin-bottom:8px}
+  .home-server-icon{width:34px;height:34px}
+  .home-server-heading small{font-size:7px;letter-spacing:1.05px}
+  .home-server-heading h3{font-size:15px}
+  .home-server-rig{min-height:50px;padding:6px 9px}
+  .home-server-rig-icon{width:41px;height:41px}
+  .home-server-rig-icon i{font-size:6px}
+  .home-server-rig strong{font-size:10px}
+  .home-server-rig small{font-size:6px;letter-spacing:.6px}
+  .home-server-status{min-height:23px;font-size:7px;margin:7px 0}
+  .home-server-section-label{font-size:7px;letter-spacing:1.05px;margin-bottom:7px}
+  .home-server-metrics{gap:7px}
+  .home-server-metric{padding:8px;border-radius:9px}
+  .home-server-metric>div{margin-bottom:7px}
+  .home-server-metric>div>span{font-size:7.5px;gap:5px}
+  .home-server-metric>div>span svg{width:14px;height:14px}
+  .home-server-metric strong{font-size:16px}
+  .home-server-metric strong small{font-size:8px}
+  .home-server-track{height:4px}
+  .home-server-chart{margin-top:8px;padding:8px 9px 7px}
+  .home-server-chart>div:first-child{font-size:6.5px;letter-spacing:.75px}
+  .home-server-chart>div:first-child b{font-size:6px}
+  .home-server-bars{height:48px;margin-top:7px;gap:4px}
+  .home-server-chart>small{font-size:6px}
+  .home-server-demo-label{font-size:6px}
+  .home-thermal-card{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:0;
+    padding:12px 12px 9px;
+    border-radius:13px;
+  }
+  .home-thermal-heading{
+    flex:none;
+    padding-bottom:9px;
+    font-size:7px;
+    letter-spacing:1.05px;
+  }
+  .home-thermal-list{
+    display:grid;
+    grid-template-rows:repeat(7,minmax(0,1fr));
+    flex:1 1 auto;
+    min-height:0;
+  }
+  .home-thermal-row{
+    min-height:0;
+    gap:8px;
+    padding:1px 0;
+  }
+  .home-thermal-row>span{font-size:7.5px;gap:7px}
+  .home-thermal-row>span svg{width:14px;height:14px}
+  .home-thermal-row strong{font-size:8px}
+  .section-heading{margin-top:14px;margin-bottom:8px}
+  .section-heading h2{font-size:19px}
+  .quick-card{min-height:56px}
+  .quick-meta strong{font-size:9px}
+  .quick-meta small{font-size:8px}
+  .info-card strong{font-size:9px}
+  .info-card small{font-size:8px}
+  .rail-label{font-size:9px}
+  .rail-item{font-size:12px}
+  .server-hardware-heading .eyebrow{font-size:8px}
+  .server-hardware-online{font-size:7px}
+  .server-hardware-showcase .server-rig-copy strong{font-size:11px !important}
+  .server-hardware-showcase .server-rig-copy small{font-size:6.5px !important}
+  .server-hardware-showcase .server-hardware-row small{font-size:7.2px !important}
+  .server-hardware-showcase .server-hardware-row strong{font-size:10px !important}
+  .server-hardware-showcase .server-hardware-row em{font-size:7.2px !important}
+  .server-hardware-footer{font-size:6.5px}
+  .server-hardware-showcase .server-side-open{font-size:9px !important;min-height:32px}
+}
+
