@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     if (pagePath.startsWith("/api/")) return NextResponse.json({ ok: true });
     const db = await ensureDatabase();
     if (!db) return NextResponse.json({ ok: false, storage: "not_configured" }, { status: 503 });
-    const ip = (request.headers.get("x-forwarded-for") || request.headers.get("x-real-ip") || "unknown").split(",")[0].trim().slice(0,80);
+    const ip = (request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "unknown").split(",")[0]).split(",")[0].trim().slice(0,80);
     const agent = (request.headers.get("user-agent") || "").slice(0,1000);
     const country = (request.headers.get("cf-ipcountry") || request.headers.get("x-vercel-ip-country") || "").slice(0,8) || null;
     const referrer = typeof body.referrer === "string" ? body.referrer.slice(0,1000) : "";
