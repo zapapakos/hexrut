@@ -45,6 +45,9 @@ function ServerMonitor() {
     },1400);
     return ()=>window.clearInterval(id);
   },[]);
+  const uptimeHours=Math.floor(metrics.uptimeSeconds/3600);
+  const uptimeMinutes=Math.floor((metrics.uptimeSeconds%3600)/60);
+  const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
   const cards=[
     {label:"CPU load",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
     {label:"Memory",value:metrics.ram,unit:"%",icon:Activity,color:"violet"},
