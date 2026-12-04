@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { hardwareProfile } from "./hardwareProfile";
 import { useTelemetry } from "./TelemetryContext";
+import VirusTotalScanner from "./VirusTotalScanner";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Code, Shield,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
@@ -12,7 +13,7 @@ import {
   ArrowLeft, FileText, Folder, FolderOpen, Home, Search, Play, Pause, Volume2, VolumeX, Signal
 } from "lucide-react";
 
-type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
+type AppId = "profile" | "experience" | "contact" | "url-scanner" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
 type SiteSettings = {
  profile?: {displayName?:string;alias?:string;fakeName?:string;headline?:string;bio?:string;email?:string;links?:{label:string;url:string}[]};
  media?: {title?:string;url?:string;type?:string}[];
@@ -2341,6 +2342,7 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
     }).then(data=>{if(!cancelled&&data?.settings)setSiteSettings(data.settings as SiteSettings);}).catch(()=>undefined);
     return ()=>{cancelled=true;};
   },[]);
+  if(appId==="url-scanner") return <VirusTotalScanner/>;
   if(appId==="monitor") return <ServerMonitor/>;
   if(appId==="guestbook") return <Guestbook/>;
   if(appId==="visitors") return <VisitorLogs/>;
