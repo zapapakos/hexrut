@@ -219,7 +219,7 @@ export default function Desktop() {
       <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="ambient-grid" />
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark"><span>H</span></span>
+          <span className="brand-mark" aria-label="hexrut OS processor icon"><Cpu size={17} strokeWidth={2.35}/></span>
           <strong>hexrut <b>OS</b></strong>
           <i className="brand-divider" />
           <small>Personal Space</small>
