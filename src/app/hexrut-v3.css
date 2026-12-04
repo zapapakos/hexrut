@@ -4667,3 +4667,118 @@ button{cursor:pointer}
   .os-screen .home-thermal-row>span{font-size:8.5px !important}
   .os-screen .home-thermal-row strong{font-size:9px !important}
 }
+
+
+/* Mobile Server Monitor: switch between compact, single-panel views. */
+@media(max-width:760px){
+  .os-screen .home-server-panels.is-mobile-tabs{
+    display:flex !important;
+    flex-direction:column;
+    align-items:stretch;
+    gap:11px;
+    height:auto !important;
+  }
+  .os-screen .home-server-mobile-tabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    padding:5px;
+    border:1px solid rgba(229,168,78,.24);
+    border-radius:12px;
+    background:rgba(7,14,24,.86);
+  }
+  .os-screen .home-server-mobile-tabs button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    min-width:0;
+    min-height:43px;
+    padding:8px 6px;
+    border:1px solid transparent;
+    border-radius:8px;
+    background:transparent;
+    color:#9aabc3;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:.35px;
+    line-height:1.25;
+    text-align:center;
+    transition:background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .os-screen .home-server-mobile-tabs button svg{flex:none;width:15px;height:15px}
+  .os-screen .home-server-mobile-tabs button.active{
+    border-color:rgba(91,207,220,.34);
+    background:linear-gradient(120deg,rgba(34,120,151,.25),rgba(89,77,149,.25));
+    color:#f2f7ff;
+    box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.15);
+  }
+  .os-screen .home-server-card,
+  .os-screen .home-thermal-card{
+    width:100%;
+    margin:0;
+    min-width:0;
+  }
+  .os-screen .home-server-card{
+    padding:13px 12px 11px;
+  }
+  .os-screen .home-server-heading{margin-bottom:8px}
+  .os-screen .home-server-rig{min-height:49px}
+  .os-screen .home-server-status{margin:7px 0}
+  .os-screen .home-server-metrics{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-auto-rows:minmax(67px,auto);
+    gap:8px !important;
+  }
+  .os-screen .home-server-metric{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-width:0;
+    min-height:67px;
+    padding:9px 9px 8px;
+  }
+  .os-screen .home-server-metric>div{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:5px;
+  }
+  .os-screen .home-server-metric>div>span{
+    font-size:8px !important;
+    white-space:nowrap;
+  }
+  .os-screen .home-server-metric strong{
+    flex:none;
+    font-size:17px !important;
+  }
+  .os-screen .home-server-chart{margin-top:9px}
+  .os-screen .home-server-bars{height:50px}
+  .os-screen .home-thermal-card{padding:13px 12px 9px}
+  .os-screen .home-thermal-heading{
+    padding-bottom:8px;
+    font-size:10px !important;
+  }
+  .os-screen .home-thermal-row{
+    min-height:43px;
+    padding:7px 1px;
+  }
+  .os-screen .home-thermal-row>span{
+    font-size:9px !important;
+  }
+  .os-screen .home-thermal-row strong{
+    font-size:10px !important;
+  }
+}
+@media(max-width:360px){
+  .os-screen .home-server-mobile-tabs button{
+    flex-direction:column;
+    gap:3px;
+    font-size:7px;
+  }
+  .os-screen .home-server-metric>div>span{
+    font-size:7px !important;
+  }
+}
