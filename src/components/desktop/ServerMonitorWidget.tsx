@@ -63,12 +63,10 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
     {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD showcase panel",icon:Monitor}
   ];
 
-  return <aside className="server-side-panel">
-    <div className="server-side-head">
-      <div className="server-side-title">
-        <span className="server-side-icon"><Activity size={19}/></span>
-        <div><span className="eyebrow">SYSTEM OVERVIEW</span><h2>Server Monitor</h2></div>
-      </div>
+  return <aside className="server-side-panel server-hardware-showcase">
+    <div className="server-hardware-heading">
+      <div><span className="eyebrow">SYSTEM PROFILE</span><h2>Hardware Profile</h2></div>
+      <span className="server-hardware-online"><i/> ONLINE</span>
     </div>
 
     <div className="server-rig-identity">
@@ -79,30 +77,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       </div>
     </div>
 
-    <div className="server-side-status"><span className="server-side-pulse"/> SYSTEM ONLINE</div>
-
-    <div className="server-side-section-label">LIVE PERFORMANCE</div>
-    <div className="server-side-metrics">
-      {items.map(item=>{
-        const Icon=item.icon;
-        return <div className="server-side-metric" key={item.label}>
-          <div className="server-side-metric-head">
-            <span><Icon size={15}/>{item.label}</span>
-            <strong>{item.value}<small>{item.unit}</small></strong>
-          </div>
-          <div className={"server-side-track tone-"+item.color}><i style={{width:item.value+"%"}}/></div>
-        </div>;
-      })}
-    </div>
-
-    <div className="server-side-chart-wrap">
-      <div className="server-side-chart-head"><span>CPU LOAD HISTORY</span><b>LIVE GRAPH</b></div>
-      <div className="server-side-chart">{metrics.history.map((value,index)=><i key={index} style={{height:value+"%"}}/>)}</div>
-      <div className="server-side-axis"><span>LAST 30 SEC</span><span>NOW</span></div>
-    </div>
-
-    <div className="server-side-section-label">HARDWARE PROFILE</div>
-    <div className="server-hardware-list">
+    <div className="server-hardware-list" aria-label="Hardware components">
       {hardware.map((part)=>{
         const Icon=part.icon;
         return <div className="server-hardware-row" key={part.label}>
@@ -112,15 +87,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       })}
     </div>
 
-    <div className="server-side-section-label">THERMALS & COOLING</div>
-    <div className="server-side-readings">
-      <div><span><Thermometer size={15}/> CPU package</span><strong>{metrics.cpuTemp}°C</strong></div>
-      <div><span><Thermometer size={15}/> GPU core / hotspot</span><strong>{metrics.gpuTemp}° / {metrics.gpuHotspot}°C</strong></div>
-      <div><span><MemoryStick size={15}/> GPU VRAM</span><strong>{metrics.vram.toFixed(1)} / 32 GB</strong></div>
-      <div><span><Fan size={15}/> Case / radiator fans</span><strong>{metrics.fanRPM.toLocaleString()} RPM</strong></div>
-      <div><span><Droplets size={15}/> AIO pump</span><strong>{metrics.pumpRPM.toLocaleString()} RPM</strong></div>
-      <div><span><ArrowDownUp size={15}/> Network down / up</span><strong>{metrics.down}/{metrics.up} Mbps</strong></div>
-      <div><span><Radio size={15}/> Telemetry engine</span><strong className="server-side-ready">ACTIVE</strong></div>
-    </div><button className="server-side-open" onClick={onOpen}>Open full monitor <span>↗</span></button>
+    <div className="server-hardware-footer"><span>8 COMPONENTS</span><span>LIVE SYSTEM PROFILE</span></div>
+    <button className="server-side-open" onClick={onOpen}>Open live monitor <span>↗</span></button>
   </aside>;
 }
