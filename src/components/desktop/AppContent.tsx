@@ -1435,29 +1435,256 @@ for(const item of extraToolBranches){
 }
 
 
-/* A structured source-code archive: 10 domains × 5 project folders × 10 file entries = 500 file entries. */
-type SourceArchiveTrack = {id:string;title:string;description:string;projects:string[];files:[string,string][]};
-const sourceArchiveTracks:SourceArchiveTrack[] = [
-  {id:"foundations",title:"01 · Foundations & PC Utilities",description:"Command-line learning, PC maintenance and practical utilities · archive templates",projects:["PC Setup & Troubleshooting Notes (2011)","Windows Batch Toolkit (2012)","Python Basics Lab (2013)","File Organisation Utility (2015)","System Inventory Tool (2018)"],files:[["README.md","Project overview and local setup notes"],["NOTES.md","Technical notes and design decisions"],["src/main.py","Utility entry point · sample structure"],["src/inventory.py","Read-only inventory module"],["src/file_rules.py","Local file organisation rules"],["config/settings.json","Example settings without secrets"],["data/sample.csv","Non-sensitive sample records"],["tests/test_inventory.py","Unit-test example"],["docs/USER_GUIDE.md","Usage and maintenance notes"],["CHANGELOG.md","Project change history"]]},
-  {id:"windows",title:"02 · Windows & Desktop Software",description:"Desktop interfaces, Windows services and local automation · archive templates",projects:["Desktop Shell Experiments (2011)","Windows Utility Collection (2013)","File Manager Prototype (2016)","Hardware Monitor Interface (2021)","Desktop Dashboard (2024)"],files:[["README.md","Desktop project overview"],["App.xaml","Application resources and startup"],["MainWindow.xaml","Window layout definition"],["MainWindow.xaml.cs","Window interaction logic"],["Models/AppSettings.cs","Typed application settings"],["Services/FileService.cs","Local file service abstraction"],["ViewModels/MainViewModel.cs","Presentation state"],["Tests/App.Tests.csproj","Test project example"],["app.manifest","Windows application manifest"],["CHANGELOG.md","Release and change history"]]},
-  {id:"web",title:"03 · Web & Frontend Development",description:"HTML, CSS, JavaScript, React and responsive web experiences · archive templates",projects:["HTML Page Experiments (2011)","CSS Layout Practice (2013)","JavaScript UI Widgets (2015)","Responsive Portfolio (2018)","Next.js Workspace (2024)"],files:[["README.md","Website overview and local run notes"],["app/page.tsx","Page entry and composition"],["app/layout.tsx","Root layout and metadata"],["components/Header.tsx","Reusable navigation component"],["components/Workspace.tsx","Main application interface"],["styles/tokens.css","Colour and spacing tokens"],["lib/routes.ts","Navigation helpers"],["tests/ui.test.tsx","Interface behaviour tests"],["public/assets.json","Asset catalogue reference"],["CHANGELOG.md","Frontend iteration history"]]},
-  {id:"backend",title:"04 · Backend & API Services",description:"Typed APIs, validation, authentication concepts and service organisation · archive templates",projects:["REST API Learning Project (2014)","Node Service Prototype (2016)","Python Service Prototype (2018)","Content API Design (2022)","Workspace Service Layer (2026)"],files:[["README.md","Service overview and local setup"],["src/server.ts","Service bootstrap"],["src/routes/index.ts","API route registration"],["src/controllers/main.ts","Request handling layer"],["src/services/core.ts","Business logic module"],["src/models/record.ts","Typed data model"],["src/repositories/store.ts","Storage boundary"],["openapi.yaml","API contract example"],["tests/service.test.ts","Service test examples"],["CHANGELOG.md","API change history"]]},
-  {id:"android",title:"05 · Android & Kotlin Applications",description:"Android Studio, Kotlin, Jetpack Compose and mobile app architecture · archive templates",projects:["Android Layout Experiments (2014)","Kotlin Practice Projects (2018)","Motorcycle Calculator Concept (2021)","ZP BILL Structure (2023)","ZP MOTOR ENGINE PRO Structure (2026)"],files:[["README.md","Android project overview"],["app/src/main/AndroidManifest.xml","Application manifest"],["app/src/main/java/MainActivity.kt","Activity entry point"],["app/src/main/java/ui/HomeScreen.kt","Compose screen"],["app/src/main/java/ui/AppTheme.kt","Material theme"],["app/src/main/java/data/AppDatabase.kt","Room database structure"],["app/src/main/java/data/AppRepository.kt","Data access boundary"],["app/src/test/AppTest.kt","Unit-test example"],["app/build.gradle.kts","Android build configuration"],["CHANGELOG.md","Mobile project history"]]},
-  {id:"workshop",title:"06 · Workshop & Motorcycle Systems",description:"Motorcycle reference data, workshop billing and diagnostic application concepts · archive templates",projects:["Motorcycle Spec Database (2018)","Workshop Billing Prototype (2020)","Target CR Calculator (2022)","ZP BILL Enhancements (2024)","MOTO DIAG Reference System (2026)"],files:[["README.md","Workshop software overview"],["data/motorcycles.csv","Example motorcycle specification records"],["data/parts.csv","Example part catalogue"],["src/calculations/engine.ts","Engine calculation module"],["src/billing/invoice.ts","Invoice and balance model"],["src/customers/customer.ts","Customer record model"],["src/diagnostics/error-codes.json","Diagnostic reference structure"],["tests/calculations.test.ts","Calculation test cases"],["docs/workshop-flow.md","Workshop workflow notes"],["CHANGELOG.md","Project change history"]]},
-  {id:"gaming",title:"07 · Gaming Utilities & Game Data",description:"Game data, overlays, OCR concepts and helper applications · archive templates",projects:["Game Configuration Notes (2013)","Game Data Catalogue (2016)","Ragnarok Helper Tools (2019)","Hexrut Element Detector (2023)","Game Overlay Workspace (2026)"],files:[["README.md","Gaming utility overview"],["src/main.py","Utility entry point"],["src/overlay/overlay_manager.py","Overlay window management"],["src/vision/image_matcher.py","Local image matching interface"],["src/data/monster_catalog.json","Example game data catalogue"],["src/data/element_rules.json","Example element reference data"],["config/overlay.json","Overlay layout settings"],["tests/test_catalog.py","Data and parsing test examples"],["docs/authorised-use.md","Safe and fair-use notes"],["CHANGELOG.md","Utility change history"]]},
-  {id:"databases",title:"08 · Databases & Data Management",description:"Relational data, indexing, migrations and searchable catalogues · archive templates",projects:["SQLite Learning Database (2015)","Customer Record Store (2018)","Motorcycle Catalogue DB (2021)","Media Archive Index (2024)","Workspace Data Model (2026)"],files:[["README.md","Database overview"],["schema/tables.sql","Table definitions"],["schema/indexes.sql","Index definitions"],["migrations/001_initial.sql","Initial migration"],["src/database.ts","Database connection boundary"],["src/repositories/catalog.ts","Catalogue repository"],["data/seed.example.json","Non-sensitive seed records"],["tests/repository.test.ts","Repository test examples"],["docs/backup-restore.md","Backup and restore notes"],["CHANGELOG.md","Schema change history"]]},
-  {id:"security",title:"09 · Defensive Security & Auditing",description:"Read-only security reviews, asset inventory and incident documentation · archive templates",projects:["Linux Baseline Notes (2017)","Authentication Log Review (2019)","File Hash Inventory (2021)","TLS Certificate Checker (2024)","Security Audit Toolkit (2026)"],files:[["README.md","Defensive tool overview and authorised scope"],["scripts/system_inventory.py","Read-only system inventory"],["scripts/hash_inventory.py","Local file hash inventory"],["scripts/parse_auth_log.py","Local authentication-log review"],["scripts/tls_certificate_check.py","TLS certificate inspection"],["scripts/security_headers.py","Read-only HTTP security-header review"],["config/allowlist.example.json","Example approved targets and scope"],["reports/audit-template.md","Security review report template"],["tests/test_parsers.py","Parser test examples"],["CHANGELOG.md","Audit-tool change history"]]},
-  {id:"devops",title:"10 · DevOps, Build & Release",description:"Version control, CI, build configuration and release management · archive templates",projects:["Git Workflow Notes (2015)","Build Automation (2018)","CI Pipeline Experiments (2021)","Container Setup (2024)","HEXRUT Release Workflow (2026)"],files:[["README.md","Build and release overview"],[".gitignore","Generated file exclusions"],[".env.example","Non-secret environment variable names"],["Dockerfile","Container build example"],["docker-compose.yml","Local service composition"],[".github/workflows/ci.yml","Continuous integration workflow"],["scripts/build.sh","Local build helper"],["scripts/backup.sh","Local project backup helper"],["docs/release-checklist.md","Release verification checklist"],["CHANGELOG.md","Release notes"]]}
+
+/* Language-based source archive: 15 language families × 5 projects × 20 file entries = 1,500 file entries.
+   The archive is a realistic directory catalogue; filenames are illustrative listings, not claims
+   that all source files or release builds are present in this File Explorer demo. */
+type SourceProjectFile=[string,string];
+type SourceProjectFolder={name:string;description:string;files:SourceProjectFile[]};
+type SourceLanguageTrack={
+  id:string;
+  title:string;
+  description:string;
+  projects:string[];
+  rootFiles:SourceProjectFile[];
+  folders:SourceProjectFolder[];
+};
+
+const sourceLanguageTracks:SourceLanguageTrack[]=[
+  {
+    id:"kotlin-android",
+    title:"01 · Kotlin / Android Studio",
+    description:"Native Android projects · Kotlin, Jetpack Compose, Room, Gradle and Android SDK",
+    projects:["ZP MOTOR ENGINE PRO · Engine Tools (2026)","ZP BILL · Workshop Billing (2025)","MOTO DIAG · Live ECU Scanner (2026)","Motorcycle Specification Database (2023)","Jetpack Compose UI Experiments (2021)"],
+    rootFiles:[["README.md","Project overview, features and local setup"],["settings.gradle.kts","Gradle multi-module project settings"],["build.gradle.kts","Root Gradle Kotlin DSL build configuration"],["gradle.properties","Gradle JVM and Android build properties"]],
+    folders:[
+      {name:"app/src/main/java/com/zp/app",description:"Android application source and Jetpack Compose screens",files:[["MainActivity.kt","Android activity entry point"],["AppNavigation.kt","Navigation graph and destinations"],["HomeScreen.kt","Main Compose screen"],["MainViewModel.kt","Screen state and presentation logic"]]},
+      {name:"app/src/main/java/com/zp/app/data",description:"Room database, repositories and typed domain models",files:[["AppDatabase.kt","Room database definition"],["AppDao.kt","Data access object"],["AppRepository.kt","Repository and data source boundary"],["MotorcycleEntity.kt","Room entity and column mapping"]]},
+      {name:"app/src/test",description:"JVM unit tests and Android UI test references",files:[["MainViewModelTest.kt","ViewModel state tests"],["AppRepositoryTest.kt","Repository behaviour tests"],["EngineCalculatorTest.kt","Engine and compression calculation cases"],["InvoiceCalculatorTest.kt","Invoice total, deposit and balance tests"]]},
+      {name:"app/src/main/res · config · build",description:"Android manifest, resources, version catalog and release rules",files:[["AndroidManifest.xml","Application components and permissions"],["strings.xml","Localised application strings"],["libs.versions.toml","Central Gradle dependency version catalogue"],["proguard-rules.pro","Release minification and keep rules"]]}
+    ]
+  },
+  {
+    id:"java",
+    title:"02 · Java / Spring Boot",
+    description:"Java applications · Maven, Spring Boot, REST APIs, JDBC and service architecture",
+    projects:["Workshop Service API (2017)","Customer Registry Service (2018)","Inventory Desktop Manager (2020)","Booking & Job Card Backend (2023)","Java Integration Console (2025)"],
+    rootFiles:[["README.md","Service overview and local development guide"],["pom.xml","Maven project and dependency manifest"],["mvnw","Maven wrapper launcher reference"],[".gitignore","Java, Maven and IDE build exclusions"]],
+    folders:[
+      {name:"src/main/java/com/zp/application",description:"Spring Boot entry point, controllers and API response types",files:[["Application.java","Spring Boot application bootstrap"],["HealthController.java","Service health endpoint"],["CustomerController.java","Customer REST controller"],["ApiResponse.java","Standard API response model"]]},
+      {name:"src/main/java/com/zp/service",description:"Business services, persistence and domain entities",files:[["CustomerService.java","Customer business rules"],["InvoiceService.java","Invoice and balance operations"],["CustomerRepository.java","Customer persistence repository"],["Customer.java","Customer domain entity"]]},
+      {name:"src/test/java/com/zp/application",description:"Unit, repository, controller and integration tests",files:[["CustomerServiceTest.java","Customer service unit tests"],["InvoiceServiceTest.java","Invoice calculation tests"],["CustomerControllerTest.java","Mock MVC controller tests"],["ApplicationIntegrationTest.java","Application context integration tests"]]},
+      {name:"src/main/resources · config · docs",description:"Spring profiles, database schema, OpenAPI and deployment notes",files:[["application.yml","Default Spring application configuration"],["application-test.yml","Isolated test profile configuration"],["schema.sql","Development database schema"],["openapi.yaml","REST API contract and endpoint schemas"]]}
+    ]
+  },
+  {
+    id:"csharp-dotnet",
+    title:"03 · C# / .NET Desktop",
+    description:"Windows desktop applications · .NET, WPF, WinUI, MVVM and dependency injection",
+    projects:["HEXRUT Windows Companion (2026)","Desktop Hardware Monitor (2024)","Workshop Invoice Manager (2021)","Windows File Explorer Utility (2018)","Diagnostics Dashboard Client (2015)"],
+    rootFiles:[["README.md","Desktop application overview and build instructions"],["DesktopApp.sln","Visual Studio solution"],["Directory.Build.props","Shared .NET build properties"],["global.json","Pinned .NET SDK selection"]],
+    folders:[
+      {name:"src/DesktopApp",description:"WPF or WinUI application entry and view layer",files:[["App.xaml","Application resources and startup"],["MainWindow.xaml","Main window layout"],["MainWindow.xaml.cs","Window code-behind"],["MainViewModel.cs","Main window view model"]]},
+      {name:"src/DesktopApp/Services",description:"Application services, local data and hardware abstractions",files:[["FileService.cs","Local file and directory service"],["SettingsService.cs","User preference persistence"],["HardwareService.cs","Hardware inventory abstraction"],["TelemetryService.cs","System metrics service interface"]]},
+      {name:"tests/DesktopApp.Tests",description:"Unit and integration test projects",files:[["MainViewModelTests.cs","View model behaviour tests"],["FileServiceTests.cs","File service tests"],["SettingsServiceTests.cs","Settings persistence tests"],["TelemetryServiceTests.cs","Telemetry mapping tests"]]},
+      {name:"build · config · docs",description:"Project manifests, application settings and release guidance",files:[["DesktopApp.csproj",".NET project and package references"],["appsettings.json","Application configuration template"],["app.manifest","Windows application manifest"],["RELEASE_CHECKLIST.md","Packaging and release verification"]]}
+    ]
+  },
+  {
+    id:"cpp-native",
+    title:"04 · C / C++ Native Development",
+    description:"Native utilities · C++20, Win32, CMake, libraries, headers and performance tooling",
+    projects:["Game Overlay Renderer (2018)","Native Hardware Telemetry Core (2025)","Image Capture Utility (2021)","Win32 Window Toolkit (2014)","Local File Indexer Engine (2011)"],
+    rootFiles:[["README.md","Native project overview and toolchain notes"],["CMakeLists.txt","Top-level CMake project definition"],["CMakePresets.json","Debug and release build presets"],["vcpkg.json","C++ dependency manifest"]],
+    folders:[
+      {name:"src",description:"Native application entry point and implementation units",files:[["main.cpp","Application entry point"],["Application.cpp","Application lifecycle implementation"],["WindowManager.cpp","Native window management"],["TelemetryCollector.cpp","Hardware metrics collection interface"]]},
+      {name:"include",description:"Public headers, interfaces and shared data models",files:[["Application.hpp","Application interface"],["WindowManager.hpp","Window management declarations"],["TelemetryCollector.hpp","Telemetry collector interface"],["SystemSnapshot.hpp","Typed system snapshot structure"]]},
+      {name:"tests",description:"Unit tests, fixture data and native integration tests",files:[["ApplicationTests.cpp","Application lifecycle tests"],["WindowManagerTests.cpp","Window behaviour tests"],["TelemetryTests.cpp","Telemetry mapping tests"],["TestFixtures.hpp","Reusable native test fixtures"]]},
+      {name:"cmake · config · docs",description:"Compiler settings, formatter rules, CI and technical notes",files:[["toolchain.cmake","Compiler and target toolchain"],[".clang-format","C++ formatting policy"],[".github/workflows/cpp-ci.yml","Build and test CI workflow"],["docs/ARCHITECTURE.md","Native module architecture"]}
+    ]
+  },
+  {
+    id:"python",
+    title:"05 · Python / Automation & Data",
+    description:"Python tools · automation, OCR, data processing, APIs and defensive utilities",
+    projects:["PC Maintenance & Inventory Toolkit (2011)","OCR Workshop Utility (2017)","File Organisation & Backup Tool (2015)","Defensive Log Analysis Workbench (2022)","System Audit Toolkit (2026)"],
+    rootFiles:[["README.md","Python project overview and usage guide"],["pyproject.toml","Build system, package metadata and tooling"],["requirements.txt","Pinned runtime dependency reference"],[".python-version","Python interpreter version"]],
+    folders:[
+      {name:"src/zp_toolkit",description:"Installable Python package and application modules",files:[["__init__.py","Package initialisation"],["main.py","Command-line entry point"],["inventory.py","Read-only system inventory module"],["reporting.py","CSV and JSON report generation"]]},
+      {name:"tests",description:"Pytest unit tests, fixtures and parser coverage",files:[["test_inventory.py","System inventory tests"],["test_reporting.py","Report serialization tests"],["test_log_parser.py","Authentication log parser tests"],["conftest.py","Shared fixtures and test configuration"]]},
+      {name:"config · scripts",description:"Example configuration, linting and local automation",files:[["settings.example.toml","Non-secret application settings"],["logging.yaml","Structured logging configuration"],[".ruff.toml","Python lint and formatting rules"],["scripts/run_checks.py","Local quality-check runner"]]},
+      {name:"docs · data samples",description:"Architecture notes, user guides and sanitised fixtures",files:[["ARCHITECTURE.md","Package architecture and module boundaries"],["USER_GUIDE.md","Command usage and maintenance notes"],["sample_inventory.csv","Synthetic device inventory"],["CHANGELOG.md","Project release history"]]}
+    ]
+  },
+  {
+    id:"typescript-nextjs",
+    title:"06 · TypeScript / Next.js / React",
+    description:"Full-stack TypeScript applications · Next.js, React, Node.js, typed APIs and modern UI",
+    projects:["HEXRUT OS · Personal Workspace (2026)","Media Catalogue Interface (2024)","Personal Portfolio Dashboard (2023)","Workshop Data Portal (2025)","System Telemetry Dashboard (2022)"],
+    rootFiles:[["README.md","Application overview and local run instructions"],["package.json","Scripts and JavaScript dependencies"],["pnpm-lock.yaml","Locked package dependency graph"],["tsconfig.json","TypeScript compiler settings"]],
+    folders:[
+      {name:"src/app",description:"Next.js App Router pages, layouts and server endpoints",files:[["layout.tsx","Root layout and metadata"],["page.tsx","Home page and route composition"],["loading.tsx","Route loading state"],["error.tsx","Route-level error boundary"]]},
+      {name:"src/components",description:"Reusable React components and interface composition",files:[["DesktopShell.tsx","Main desktop shell"],["FileExplorer.tsx","File and folder navigation"],["ServerMonitor.tsx","Telemetry dashboard component"],["HardwareProfile.tsx","Hardware information panel"]]},
+      {name:"src/lib · types · tests",description:"Typed helpers, data contracts, state and test coverage",files:[["telemetry.ts","Shared telemetry data contract"],["file-system.ts","Explorer tree model and helpers"],["schema.ts","Runtime input validation schemas"],["desktop.test.tsx","Desktop interaction tests"]]},
+      {name:"config · CI · docs",description:"Next.js, linting, environment templates and release workflow",files:[["next.config.ts","Next.js runtime configuration"],["eslint.config.mjs","ESLint rules"],[".env.example","Environment variable names without secrets"],[".github/workflows/ci.yml","Type-check, test and build workflow"]]}
+    ]
+  },
+  {
+    id:"javascript-electron",
+    title:"07 · JavaScript / Electron & Web",
+    description:"JavaScript applications · browser interfaces, Electron desktop, Node.js and UI utilities",
+    projects:["Interactive Portfolio Workspace (2013)","Electron Desktop Shell (2018)","Browser Utility Collection (2015)","Local Media Library (2020)","Dashboard Widget Pack (2022)"],
+    rootFiles:[["README.md","JavaScript project overview"],["package.json","Scripts and npm dependencies"],["package-lock.json","Locked dependency graph"],[".gitignore","Node, build and editor exclusions"]],
+    folders:[
+      {name:"src/main",description:"Node.js or Electron main-process modules",files:[["main.js","Application bootstrap"],["window-manager.js","Desktop window lifecycle"],["ipc-handlers.js","Validated inter-process message handlers"],["update-service.js","Application update service interface"]]},
+      {name:"src/renderer",description:"Browser renderer, UI components and client state",files:[["index.html","Renderer document entry"],["app.js","Browser application entry"],["components.js","Reusable UI components"],["state-store.js","Client-side state management"]]},
+      {name:"tests",description:"Node test runner, DOM tests and fixtures",files:[["main.test.js","Main-process tests"],["renderer.test.js","Renderer component tests"],["ipc.test.js","IPC contract tests"],["fixtures.js","Non-sensitive test fixtures"]]},
+      {name:"config · build · docs",description:"Bundler, Electron packaging and developer documentation",files:[["vite.config.js","Renderer bundler configuration"],["electron-builder.yml","Desktop packaging configuration"],["eslint.config.js","JavaScript lint rules"],["DEVELOPMENT.md","Build and debugging guide"]]}
+    ]
+  },
+  {
+    id:"php-laravel",
+    title:"08 · PHP / Laravel",
+    description:"PHP web applications · Laravel, Composer, MVC, queues, database migrations and REST",
+    projects:["Workshop Billing Portal (2019)","Customer & Job Card Manager (2016)","Parts Inventory Registry (2022)","Guestbook & Member Portal (2013)","Laravel Admin Workspace (2025)"],
+    rootFiles:[["README.md","Laravel project setup and application overview"],["composer.json","PHP package manifest and autoload rules"],["artisan","Laravel command-line entry point"],[".env.example","Environment variable template without secrets"]],
+    folders:[
+      {name:"app/Http/Controllers · Requests",description:"MVC controllers, request validation and API resources",files:[["DashboardController.php","Dashboard request handling"],["InvoiceController.php","Invoice lifecycle endpoints"],["CustomerRequest.php","Validated customer request"],["InvoiceResource.php","API invoice representation"]]},
+      {name:"app/Models · Services",description:"Eloquent models, business services and access policies",files:[["Customer.php","Customer model and relationships"],["Invoice.php","Invoice and payment model"],["BillingService.php","Invoice calculation and balance logic"],["InvoicePolicy.php","Invoice access policy"]]},
+      {name:"database · routes · tests",description:"Migrations, seeders, routes and PHPUnit feature tests",files:[["create_customers_table.php","Customer table migration"],["create_invoices_table.php","Invoice table migration"],["web.php","Browser route definitions"],["InvoiceFlowTest.php","Invoice creation and payment tests"]]},
+      {name:"config · resources · docs",description:"Application configuration, Blade templates and deployment",files:[["app.php","Application configuration"],["database.php","Database connection configuration"],["invoice/index.blade.php","Invoice listing template"],["DEPLOYMENT.md","Environment and release instructions"]]}
+    ]
+  },
+  {
+    id:"go",
+    title:"09 · Go / Services & CLI",
+    description:"Go projects · typed services, command-line applications, concurrency and HTTP APIs",
+    projects:["Asset Inventory Service (2018)","Local HTTP API Gateway (2019)","Log Collection Agent (2021)","Backup Catalog Daemon (2023)","Workspace Metrics Relay (2025)"],
+    rootFiles:[["README.md","Go application overview"],["go.mod","Go module declaration"],["go.sum","Verified dependency checksums"],["Makefile","Build, test and lint targets"]],
+    folders:[
+      {name:"cmd",description:"Executable entry points and CLI commands",files:[["server/main.go","HTTP service entry point"],["inventory/main.go","Inventory CLI entry point"],["worker/main.go","Background worker entry point"],["version/version.go","Build version metadata"]]},
+      {name:"internal",description:"Private service packages and domain logic",files:[["config/config.go","Configuration loading"],["httpapi/router.go","HTTP route registration"],["service/inventory.go","Inventory business service"],["storage/repository.go","Repository abstraction"]]},
+      {name:"pkg · tests",description:"Reusable packages, unit tests and integration tests",files:[["logger/logger.go","Structured logger wrapper"],["models/asset.go","Asset data model"],["service/inventory_test.go","Inventory unit tests"],["httpapi/router_test.go","HTTP handler tests"]]},
+      {name:"deploy · config · docs",description:"Runtime configuration, container build and operational notes",files:[["config.example.yaml","Example runtime settings"],["Dockerfile","Multi-stage Go container build"],[".github/workflows/go-ci.yml","Go test and build workflow"],["OPERATIONS.md","Service operations and recovery guide"]]}
+    ]
+  },
+  {
+    id:"rust",
+    title:"10 · Rust / Systems & Utilities",
+    description:"Rust projects · ownership-safe systems programming, Cargo workspaces and CLI tools",
+    projects:["File Integrity CLI (2019)","Safe Log Parser Engine (2020)","Desktop Helper Core (2022)","System Resource Collector (2024)","Secure Archive Utility (2026)"],
+    rootFiles:[["README.md","Rust project overview and build guide"],["Cargo.toml","Cargo package and dependency manifest"],["Cargo.lock","Resolved dependency versions"],["rust-toolchain.toml","Pinned Rust toolchain channel"]],
+    folders:[
+      {name:"src",description:"Crate entry points, modules and typed domain logic",files:[["main.rs","Command-line application entry"],["lib.rs","Public library modules"],["config.rs","Configuration and validation"],["engine.rs","Core processing engine"]]},
+      {name:"tests",description:"Integration tests, fixtures and golden files",files:[["cli_integration.rs","CLI end-to-end tests"],["config_tests.rs","Configuration parsing tests"],["engine_tests.rs","Core engine tests"],["fixtures.rs","Reusable non-sensitive test fixtures"]]},
+      {name:"crates · config",description:"Workspace crates and static-analysis configuration",files:[["common/Cargo.toml","Shared workspace crate manifest"],["storage/Cargo.toml","Storage module manifest"],["clippy.toml","Clippy lint configuration"],["deny.toml","Dependency advisory and licence policy"]]},
+      {name:"docs · automation",description:"Architecture notes, benchmarks and continuous integration",files:[["ARCHITECTURE.md","Crate boundaries and ownership model"],["BENCHMARKS.md","Performance test notes"],["SECURITY.md","Responsible vulnerability reporting"],[".github/workflows/rust-ci.yml","Format, lint, test and build workflow"]]}
+    ]
+  },
+  {
+    id:"dart-flutter",
+    title:"11 · Dart / Flutter",
+    description:"Cross-platform mobile and desktop apps · Flutter, Dart, widgets, providers and localisation",
+    projects:["Flutter UI Experiments (2018)","Motorcycle Reference App (2020)","Workshop Companion Mobile (2022)","Personal Workspace App (2024)","Cross-Platform Utility Suite (2026)"],
+    rootFiles:[["README.md","Flutter project overview and run guide"],["pubspec.yaml","Dart package dependencies and assets"],["pubspec.lock","Resolved package versions"],["analysis_options.yaml","Dart analyzer and lint rules"]],
+    folders:[
+      {name:"lib",description:"Flutter entry point, screens, widgets and navigation",files:[["main.dart","Flutter application bootstrap"],["app.dart","Root Material application"],["home_screen.dart","Home page widget"],["app_router.dart","Route and navigation configuration"]]},
+      {name:"lib/data · services",description:"Models, repositories, local data and service clients",files:[["customer_model.dart","Typed customer model"],["motorcycle_model.dart","Motorcycle reference model"],["app_repository.dart","Application repository"],["local_database.dart","Local persistence adapter"]]},
+      {name:"test",description:"Widget, unit and repository test suites",files:[["widget_test.dart","Root widget test"],["home_screen_test.dart","Home screen interaction tests"],["repository_test.dart","Repository tests"],["calculator_test.dart","Calculation test cases"]]},
+      {name:"assets · config · docs",description:"Themes, localisation, assets and release notes",files:[["app_theme.dart","Theme definitions"],["app_en.arb","English localisation messages"],["app_ms.arb","Bahasa Melayu localisation messages"],["RELEASE_NOTES.md","Mobile release notes"]]}
+    ]
+  },
+  {
+    id:"sql-data",
+    title:"12 · SQL / Database Engineering",
+    description:"Relational database projects · PostgreSQL, MySQL, SQLite, schema versioning and analytics",
+    projects:["Workshop Core Database (2015)","Customer & Invoice Reporting (2017)","Motorcycle Specification Database (2020)","Media Archive Index (2023)","Analytics & Audit Warehouse (2026)"],
+    rootFiles:[["README.md","Database project overview and setup guide"],["database.yml","Database environment profile template"],["Makefile","Migration, seed and test targets"],[".gitignore","Database export and local artefact exclusions"]],
+    folders:[
+      {name:"schema",description:"Relational tables, constraints, views and indexes",files:[["001_create_customers.sql","Customer table and key constraints"],["002_create_invoices.sql","Invoice and payment tables"],["003_create_motorcycles.sql","Motorcycle reference table"],["004_create_indexes.sql","Search and relationship indexes"]]},
+      {name:"migrations · seeds",description:"Versioned schema changes and synthetic development data",files:[["V001__initial_schema.sql","Initial database migration"],["V002__invoice_balance.sql","Invoice balance migration"],["seed_customers.sql","Synthetic customer seed rows"],["seed_motorcycles.sql","Sample motorcycle specification rows"]]},
+      {name:"queries · procedures",description:"Reports, stored procedures and reusable query definitions",files:[["customer_search.sql","Customer name search query"],["monthly_revenue.sql","Monthly invoice summary"],["invoice_balance_report.sql","Outstanding balance report"],["motorcycle_lookup.sql","Motorcycle specification lookup"]]},
+      {name:"tests · docs",description:"Database validation, data dictionary and recovery procedures",files:[["schema_constraints_test.sql","Primary and foreign-key checks"],["report_totals_test.sql","Aggregate calculation validation"],["DATA_DICTIONARY.md","Table and column definitions"],["BACKUP_RESTORE.md","Backup, restore and migration notes"]]}
+    ]
+  },
+  {
+    id:"swift-ios",
+    title:"13 · Swift / iOS",
+    description:"Apple platform projects · Swift, SwiftUI, Swift Package Manager and iOS app architecture",
+    projects:["iOS UI Experiments (2016)","Mobile Notes App (2018)","Device Inventory Companion (2021)","Personal Dashboard for iOS (2024)","Media Collection App (2026)"],
+    rootFiles:[["README.md","iOS project overview and simulator setup"],["Package.swift","Swift Package manifest"],["Package.resolved","Resolved package dependencies"],["project.yml","Xcode project generation settings"]],
+    folders:[
+      {name:"Sources/App",description:"SwiftUI application entry, scenes and navigation",files:[["AppEntry.swift","SwiftUI application entry point"],["ContentView.swift","Root view composition"],["RootNavigation.swift","Navigation stack and routes"],["AppState.swift","Observable application state"]]},
+      {name:"Sources/Features · Models",description:"Feature screens, domain models and data services",files:[["DashboardView.swift","Dashboard interface"],["ProfileView.swift","Profile screen"],["DeviceModel.swift","Device inventory model"],["DataRepository.swift","Data persistence abstraction"]]},
+      {name:"Tests",description:"Swift Testing and XCTest suites",files:[["AppStateTests.swift","Application state tests"],["RepositoryTests.swift","Repository tests"],["DashboardViewTests.swift","Dashboard rendering tests"],["ModelCodingTests.swift","Codable model tests"]]},
+      {name:"Resources · config · docs",description:"Assets, property lists, signing and design documentation",files:[["Info.plist","Application bundle configuration"],["Assets.xcassets","Asset catalogue reference"],["PrivacyInfo.xcprivacy","Privacy manifest reference"],["DESIGN_SYSTEM.md","Typography, colour and component guidelines"]]}
+    ]
+  },
+  {
+    id:"embedded-c",
+    title:"14 · Embedded C / ESP32 & IoT",
+    description:"Firmware projects · C, C++, ESP32, Arduino, PlatformIO, sensors and hardware interfaces",
+    projects:["Arduino Sensor Monitor (2014)","ESP32 Wi-Fi Controller (2017)","Workshop Telemetry Node (2020)","Environmental Sensor Logger (2023)","IoT Device Management Board (2026)"],
+    rootFiles:[["README.md","Firmware project overview and board setup"],["platformio.ini","PlatformIO board and build environments"],["CMakeLists.txt","Embedded build definition"],[".gitignore","Firmware build and generated artefact exclusions"]],
+    folders:[
+      {name:"src",description:"Firmware entry, task loops and device interfaces",files:[["main.c","Firmware entry point"],["app_task.c","Application task scheduler"],["sensor_driver.c","Sensor driver implementation"],["wifi_manager.c","Wireless connection manager"]]},
+      {name:"include",description:"Hardware abstraction, declarations and typed configuration",files:[["app_config.h","Compile-time application settings"],["sensor_driver.h","Sensor interface declarations"],["board_pins.h","Board pin mappings"],["device_state.h","Device state definitions"]]},
+      {name:"test · simulator",description:"Host-side tests and hardware simulation fixtures",files:[["test_sensor.c","Sensor conversion tests"],["test_state_machine.c","Device state tests"],["fake_hal.c","Host hardware abstraction mock"],["test_config.h","Unit test configuration"]]},
+      {name:"config · hardware · docs",description:"Partition maps, board settings, wiring and firmware notes",files:[["partitions.csv","Flash partition layout"],["sdkconfig.defaults","Default SDK configuration"],["WIRING_DIAGRAM.md","Board and sensor wiring guide"],["FIRMWARE_UPDATE.md","Firmware build and update procedure"]]}
+    ]
+  },
+  {
+    id:"shell-automation",
+    title:"15 · Shell / PowerShell & Automation",
+    description:"Windows and Linux automation · PowerShell, Bash, task runners and deployment scripts",
+    projects:["Windows Batch Maintenance Toolkit (2011)","PowerShell System Inventory (2015)","Linux Backup & Rotation Scripts (2018)","Developer Environment Bootstrap (2022)","Release Automation Toolkit (2026)"],
+    rootFiles:[["README.md","Automation project overview and execution notes"],["Makefile","Common automation targets"],[".gitignore","Generated reports and temporary files"],["LICENSE","Project licence reference"]],
+    folders:[
+      {name:"scripts/windows",description:"PowerShell modules, Windows inventory and maintenance scripts",files:[["Get-SystemInventory.ps1","Read-only Windows system inventory"],["Test-ServiceHealth.ps1","Windows service health report"],["Backup-Workspace.ps1","Local workspace backup script"],["New-DevelopmentEnvironment.ps1","Developer tools bootstrap helper"]]},
+      {name:"scripts/linux",description:"Bash utilities, log review and Linux maintenance",files:[["system-inventory.sh","Read-only Linux host inventory"],["backup-project.sh","Project archive backup helper"],["rotate-logs.sh","Safe log rotation helper"],["check-services.sh","Service status report"]]},
+      {name:"tests · fixtures",description:"Pester, ShellCheck and controlled test fixtures",files:[["SystemInventory.Tests.ps1","Pester inventory tests"],["Backup.Tests.ps1","Backup behaviour tests"],["test_system_inventory.sh","Shell script test harness"],["fixtures/system-info.json","Synthetic system information fixture"]]},
+      {name:"config · ci · docs",description:"Shell linting, scheduled automation and usage documentation",files:[[".shellcheckrc","ShellCheck rules"],["PSScriptAnalyzerSettings.psd1","PowerShell analysis rules"],[".github/workflows/script-ci.yml","Script lint and test workflow"],["RUNBOOK.md","Automation operation and rollback notes"]]}
+    ]
+  }
 ];
-const sourceArchiveFiles = sourceArchiveTracks.map(track=>
-  explorerFolder("source-archive-"+track.id,track.title,track.description,track.projects.map((project,projectIndex)=>
-    explorerFolder("source-archive-project-"+track.id+"-"+(projectIndex+1),project,"Project structure template · 10 catalogue file entries · not a claim of a completed public release",track.files.map((file,fileIndex)=>
-      explorerFile("source-archive-file-"+track.id+"-"+(projectIndex+1)+"-"+(fileIndex+1),file[0],file[1]+" · sample listing")
-    ))
-  ))
+
+const sourceLanguageArchive=explorerFolder(
+  "source-language-archive",
+  "Language & Project Archive · 1,500 Files",
+  "15 language families · 75 project layouts · 1,500 file listings · structured source, tests, build, configuration and documentation folders",
+  sourceLanguageTracks.map(track=>
+    explorerFolder(
+      "source-language-"+track.id,
+      track.title,
+      track.description+" · project layout catalogue",
+      track.projects.map((project,projectIndex)=>{
+        const projectId="source-project-"+track.id+"-"+(projectIndex+1);
+        return explorerFolder(
+          projectId,
+          project,
+          track.title.split(" · ").slice(1).join(" · ")+" · archive structure example · 20 file entries",
+          [
+            ...track.rootFiles.map((file,fileIndex)=>
+              explorerFile("source-file-"+track.id+"-"+(projectIndex+1)+"-root-"+(fileIndex+1),file[0],file[1]+" · project root listing")
+            ),
+            ...track.folders.map((group,groupIndex)=>
+              explorerFolder(
+                "source-dir-"+track.id+"-"+(projectIndex+1)+"-"+(groupIndex+1),
+                group.name,
+                group.description,
+                group.files.map((file,fileIndex)=>
+                  explorerFile("source-file-"+track.id+"-"+(projectIndex+1)+"-"+(groupIndex+1)+"-"+(fileIndex+1),file[0],file[1]+" · illustrative source archive entry")
+                )
+              )
+            )
+          ]
+        );
+      })
+    )
+  )
 );
 const sourceRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="source-code");
-if(sourceRoot) sourceRoot.children.push(...sourceArchiveFiles);
+if(sourceRoot) sourceRoot.children.push(sourceLanguageArchive);
 
 /* Country shelves follow the 13 country groups requested for the Movies catalogue.
    Titles and years are catalogue metadata; badge values are illustrative status labels. */
