@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import FileExplorer from "./FileExplorer";
+import JourneyPanel from "./JourneyPanel";
 import {
   Activity, BatteryFull, CalendarDays, Command, Folder, Image as ImageIcon,
   LayoutGrid, Mail, Monitor, Music2, Search, Settings2, ShieldCheck,
@@ -142,8 +144,8 @@ export default function Desktop() {
         );
       }
 
-      const width = Math.min(680, Math.max(300, window.innerWidth - 48));
-      const height = Math.min(500, Math.max(260, window.innerHeight - 150));
+      const width = Math.min(app.id === "files" ? 1080 : app.id === "experience" ? 900 : 760, Math.max(320, window.innerWidth - 48));
+      const height = Math.min(app.id === "files" ? 720 : app.id === "experience" ? 700 : 560, Math.max(280, window.innerHeight - 140));
       const offset = (current.length % 6) * 28;
       const x = Math.max(8, Math.min((window.innerWidth - width) / 2 + offset, window.innerWidth - width - 8));
       const y = Math.max(64, Math.min((window.innerHeight - height) / 2 - 18 + offset, window.innerHeight - height - 76));
@@ -249,13 +251,19 @@ export default function Desktop() {
               <div className="window-heading"><span className={"window-app-icon " + app.id}><app.Icon /></span><span>{app.name}</span></div>
               <span className="window-drag-hint"><Grip size={14} /></span>
             </header>
-            <div className="window-content">
-              <div className={"app-icon hero " + app.id}><app.Icon /></div>
-              <label>{app.category.toUpperCase()} APPLICATION</label>
-              <h2>{app.name}</h2><p>{app.desc}</p>
-              <div className="coming"><em /> This application is part of the HEXRUT OS roadmap.</div>
-              <span className="window-build">HEXRUT OS · BUILD 02.1</span>
-            </div>
+            {item.id === "files" ? (
+              <div className="window-content app-content"><FileExplorer /></div>
+            ) : item.id === "experience" ? (
+              <div className="window-content app-content"><JourneyPanel /></div>
+            ) : (
+              <div className="window-content">
+                <div className={"app-icon hero " + app.id}><app.Icon /></div>
+                <label>{app.category.toUpperCase()} APPLICATION</label>
+                <h2>{app.name}</h2><p>{app.desc}</p>
+                <div className="coming"><em /> This application is part of the HEXRUT OS roadmap.</div>
+                <span className="window-build">HEXRUT OS · BUILD 02.1</span>
+              </div>
+            )}
             {!item.maximized && <button className="resize-handle" aria-label={`Resize ${app.name}`} onPointerDown={event => startPointer(event, item, "resize")}><Grip size={15} /></button>}
           </section>
         );
