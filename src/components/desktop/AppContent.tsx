@@ -1483,10 +1483,13 @@ function getExplorerIcon(item:ExplorerEntry) {
     return Folder;
   }
   const n=item.name.toLowerCase();
+  if(n.endsWith(".apk"))return Smartphone;
+  if(n.endsWith(".exe"))return Monitor;
   if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return Captions;
   if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return Film;
   if(n.endsWith(".mp3")||n.endsWith(".aac")||n.endsWith(".wav")||n.endsWith(".m3u8"))return Radio;
-  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js")||n.endsWith(".json"))return Code;
+  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js")||n.endsWith(".json")||n.endsWith(".xml")||n.endsWith(".ini")||n.endsWith(".vdf")||n.endsWith(".acf")||n.endsWith(".manifest"))return Code;
+  if(n.endsWith(".dll")||n.endsWith(".so")||n.endsWith(".pak")||n.endsWith(".ucas")||n.endsWith(".utoc")||n.endsWith(".obb"))return FileText;
   return FileText;
 }
 function getExplorerIconTone(item:ExplorerEntry) {
@@ -1501,6 +1504,9 @@ function getExplorerIconTone(item:ExplorerEntry) {
     return "folder";
   }
   const n=item.name.toLowerCase();
+  if(n.endsWith(".apk")||n.endsWith(".obb"))return "game-android";
+  if(n.endsWith(".exe"))return "game-windows";
+  if(n.endsWith(".dll")||n.endsWith(".so")||n.endsWith(".pak")||n.endsWith(".ucas")||n.endsWith(".utoc"))return "game-binary";
   if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return "subtitle";
   if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return "movie";
   if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js"))return "code";
@@ -1509,10 +1515,12 @@ function getExplorerIconTone(item:ExplorerEntry) {
 function ExplorerEmptyState({folder}:{folder:ExplorerFolderEntry|null}) {
   const Icon=folder?getExplorerIcon(folder):FolderOpen;
   const isMovie=folder?.id.startsWith("movie-")||folder?.id==="movies";
-  const isGame=folder?.id.startsWith("ronw-")||folder?.id==="online-ragnarok-new-world";
+  const isAndroid=folder?.id.startsWith("games-android");
+  const isWindows=folder?.id.startsWith("games-windows")||folder?.id.startsWith("game-dir-");
+  const isGame=isAndroid||isWindows||folder?.id.startsWith("ronw-")||folder?.id==="online-ragnarok-new-world";
   const isCode=folder?.id.startsWith("source-")||folder?.id.startsWith("android-")||folder?.id.startsWith("windows-");
-  const caption=isMovie?"MOVIE ARCHIVE":isGame?"GAME DIRECTORY":isCode?"SOURCE WORKSPACE":"FOLDER DIRECTORY";
-  const detail=isMovie?"Movie artwork, video and subtitle listings can be organised here.":isGame?"This folder is ready for game resources and client assets.":isCode?"Project files and source modules will appear in this workspace.":"This folder is ready for its contents.";
+  const caption=isMovie?"MOVIE ARCHIVE":isAndroid?"ANDROID APP DIRECTORY":isWindows?"WINDOWS GAME DIRECTORY":isGame?"GAME DIRECTORY":isCode?"SOURCE WORKSPACE":"FOLDER DIRECTORY";
+  const detail=isMovie?"Movie artwork, video and subtitle listings can be organised here.":isAndroid?"Android package, app storage and game asset folders are listed here.":isWindows?"Windows binaries, game assets, configuration and save locations are listed here.":isGame?"This folder is ready for game resources and client assets.":isCode?"Project files and source modules will appear in this workspace.":"This folder is ready for its contents.";
   return <div className={"explorer-empty-state "+(isMovie?"is-movie":isGame?"is-game":isCode?"is-code":"")}>
     <div className="explorer-empty-emblem"><span/><Icon size={34}/><i/></div>
     <b>{caption}</b><strong>{folder?.name||"This PC"}</strong><p>{detail}</p>
