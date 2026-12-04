@@ -1055,8 +1055,8 @@ function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}
   if(filter==="Latest") visible=visible.sort((a,b)=>Number((b.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)-Number((a.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)).slice(0,20);
   if(q) visible=visible.filter(entry=>(entry.movie.name+" "+entry.movie.description).toLowerCase().includes(q));
   const featured=visible[0]||uniqueStandard.slice().sort((a,b)=>Number((b.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)-Number((a.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0))[0];
-  const yearOf=(name:string)=>(name.match(/\\((\\d{4})\\)/)||[])[1]||"—";
-  const titleOf=(name:string)=>name.replace(/\\s*\\(\\d{4}\\)$/,"");
+  const yearOf=(name:string)=>(name.match(/\((\d{4})\)/)||[])[1]||"—";
+  const titleOf=(name:string)=>name.replace(/\s*\(\d{4}\)$/,"");
   const label=filter==="Latest"?"LATEST UPDATES":filter==="All"?"ALL MOVIES":filter.toUpperCase()+" COLLECTION";
   return <div className="movie-catalogue">
     <header className="movie-catalogue-head">
