@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { hardwareProfile } from "./hardwareProfile";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Code, Shield,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
@@ -1497,16 +1498,7 @@ function ServerMonitor() {
   const uptimeHours=Math.floor(metrics.uptimeSeconds/3600);
   const uptimeMinutes=Math.floor((metrics.uptimeSeconds%3600)/60);
   const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
-  const hardware=[
-    {label:"PROCESSOR",value:"AMD Ryzen 9 9950X3D2",detail:"16 cores · 32 threads",icon:Cpu},
-    {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32GB GDDR7 · Lightning Z class",icon:Gauge},
-    {label:"MOTHERBOARD",value:"ASRock X870E Taichi",detail:"AM5 · PCIe 5.0 · Wi-Fi 7",icon:CircuitBoard},
-    {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64GB DDR5 · Dual channel",icon:MemoryStick},
-    {label:"STORAGE",value:"5TB · 3 Drives",detail:"1TB Samsung 990 PRO (Gen4) · 2TB WD_BLACK SN8100 + 2TB Crucial T705 (Gen5)",icon:HardDrive},
-    {label:"COOLING",value:"360mm liquid cooling",detail:"AIO radiator · Pump monitored",icon:Droplets},
-    {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600W · Titanium-class efficiency",icon:Zap},
-    {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD showcase panel",icon:Monitor}
-  ];
+  const hardware=hardwareProfile;
   const cards=[
     {label:"CPU load",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
     {label:"Memory",value:metrics.ram,unit:"%",icon:Activity,color:"violet"},
@@ -1516,7 +1508,7 @@ function ServerMonitor() {
   return <div className="monitor-page">
     <div className="monitor-banner"><div><h3>System telemetry</h3><p>Hardware performance overview and environment readings</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
     <section className="monitor-hardware-card">
-      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>PC Cap Ayam Sahaja</h3></div><b>SHOWCASE BUILD</b></div>
+      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>PC Cap Ayam Sahaja</h3></div><b>9 COMPONENTS</b></div>
       <div className="monitor-hardware-grid">{hardware.map(part=>{const Icon=part.icon;return <div className="monitor-hardware-item" key={part.label}><span><Icon size={16}/></span><div><small>{part.label}</small><strong>{part.value}</strong><em>{part.detail}</em></div></div>;})}</div>
     </section>
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div></div>;})}</div>
