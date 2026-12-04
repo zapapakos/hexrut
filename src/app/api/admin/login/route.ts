@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_COOKIE, createAdminSession, verifyAdminCredentials } from "@/lib/admin-auth";
+import { ADMIN_COOKIE, createAdminSession, getAdminConfig, verifyAdminCredentials } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 const attempts = new Map<string, { count: number; resetAt: number }>();
@@ -17,8 +17,8 @@ export async function POST(request: NextRequest) {
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Permintaan tidak sah." }, { status: 400 }); }
   const username = typeof body.username === "string" ? body.username.slice(0, 120) : "";
   const password = typeof body.password === "string" ? body.password.slice(0, 512) : "";
-  if (!process.env.HEXRUT_ADMIN_USERNAME || !process.env.HEXRUT_ADMIN_PASSWORD_HASH || !process.env.HEXRUT_SESSION_SECRET) {
-    return NextResponse.json({ error: "Admin belum dikonfigurasi. Sediakan environment variables dalam Codespaces Secrets." }, { status: 503 });
+  if (!getAdminConfig()) {
+    return NextResponse.json({ error: "Konfigurasi Admin tidak ditemui pada Worker Production. Semak tiga Secrets HEXRUT_ADMIN_USERNAME, HEXRUT_ADMIN_PASSWORD_HASH dan HEXRUT_SESSION_SECRET pada Worker server." }, { status: 503 });
   }
   if (!verifyAdminCredentials(username, password)) {
     const entry = current && current.resetAt > now ? current : { count: 0, resetAt: now + WINDOW_MS };
