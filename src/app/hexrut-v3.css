@@ -3390,13 +3390,14 @@ button{cursor:pointer}
 .pc-device-name{
   display:block;
   max-width:100%;
-  color:#ffe3b8 !important;
-  font-family:"Manrope",sans-serif !important;
+  color:#ff4d5a !important;
+  font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Manrope",sans-serif !important;
+  text-decoration-color:#ff4d5a;
   font-size:12px !important;
   font-weight:800 !important;
   letter-spacing:.18px !important;
   line-height:1.28 !important;
-  text-shadow:0 1px 10px rgba(236,177,91,.12);
+  text-shadow:0 0 9px rgba(255,77,90,.3);
   overflow-wrap:anywhere;
 }
 .home-server-rig .pc-device-name{
