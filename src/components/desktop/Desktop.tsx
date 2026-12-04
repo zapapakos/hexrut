@@ -54,6 +54,16 @@ type PointerAction = {
 
 function HomeServerShowcase() {
   const metrics = useTelemetry();
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobilePanel, setMobilePanel] = useState<"overview" | "thermals">("overview");
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 760px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const performance=[
     {label:"CPU LOAD",value:metrics.cpu,icon:Cpu,tone:"red"},
@@ -71,8 +81,32 @@ function HomeServerShowcase() {
     {label:"Telemetry engine",value:"ACTIVE",icon:Radio}
   ];
 
-  return <div className="home-server-panels">
-    <section className="home-server-card">
+  const showOverview = !isMobile || mobilePanel === "overview";
+  const showThermals = !isMobile || mobilePanel === "thermals";
+
+  return <div className={"home-server-panels "+(isMobile?"is-mobile-tabs":"")}>
+    {isMobile && <div className="home-server-mobile-tabs" role="tablist" aria-label="Server monitor sections">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={mobilePanel === "overview"}
+        className={mobilePanel === "overview" ? "active" : ""}
+        onClick={() => setMobilePanel("overview")}
+      >
+        <Activity size={15}/> <span>SYSTEM OVERVIEW</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={mobilePanel === "thermals"}
+        className={mobilePanel === "thermals" ? "active" : ""}
+        onClick={() => setMobilePanel("thermals")}
+      >
+        <Thermometer size={15}/> <span>THERMALS & COOLING</span>
+      </button>
+    </div>}
+
+    {showOverview && <section className="home-server-card" role={isMobile?"tabpanel":undefined}>
       <div className="home-server-heading">
         <span className="home-server-icon"><Activity size={18}/></span>
         <div><small>SYSTEM OVERVIEW</small><h3>Server Monitor</h3></div>
@@ -94,12 +128,12 @@ function HomeServerShowcase() {
       </div>
       <div className="home-server-chart">
         <div><span>CPU LOAD HISTORY</span><b>LIVE GRAPH</b></div>
-        <div className="home-server-bars">{metrics.history.map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div>
+        <div className="home-server-bars">{metrics.history.map((v,i)=><i key={i} style={{height:v+"%"}/>)}</div>
         <small><span>LAST 30 SEC</span><span>NOW</span></small>
       </div>
-    </section>
+    </section>}
 
-    <section className="home-thermal-card">
+    {showThermals && <section className="home-thermal-card" role={isMobile?"tabpanel":undefined}>
       <div className="home-thermal-heading">THERMALS & COOLING</div>
       <div className="home-thermal-list">
         {thermal.map(item=>{
@@ -109,7 +143,7 @@ function HomeServerShowcase() {
           </div>;
         })}
       </div>
-    </section>
+    </section>}
   </div>;
 }
 
