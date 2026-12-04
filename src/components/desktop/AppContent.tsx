@@ -340,7 +340,6 @@ function OnlineRadioPlayer(){
     if(!audio)return;
     audio.pause();
     audio.src=activeStation.stream;
-    audio.volume=volume;
     audio.load();
     setPlaying(false);
     setStatus("READY TO PLAY");
