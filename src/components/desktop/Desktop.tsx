@@ -283,11 +283,11 @@ export default function Desktop() {
         <ServerMonitorWidget onOpen={() => openApp(apps.find(app => app.id === "monitor")!)} />
       </section>
 
-      {windows.filter(item => !item.minimized).map(item => {
+      {windows.filter(item => !item.minimized || item.id === "music").map(item => {
         const app = apps.find(entry => entry.id === item.id)!;
         return (
           <section key={item.id} className={"os-window " + (item.maximized ? "window-maximized " : "") + (activeId === item.id ? "window-active" : "")}
-            style={{ left: item.x, top: item.y, width: item.width, height: item.height, zIndex: item.z }}
+            style={{ left: item.x, top: item.y, width: item.width, height: item.height, zIndex: item.z, display: item.minimized ? "none" : undefined }}
             onPointerDown={() => focusWindow(item.id)}>
             <header className="window-bar" onPointerDown={event => startPointer(event, item, "drag")}>
               <div className="window-controls">
