@@ -390,7 +390,7 @@ The Build 03.0 branch is prepared to run on **Cloudflare Workers** using the Ope
 - `cf:build`, `cf:preview`, `cf:deploy`, `cf:upload` and `cf:typegen` package scripts.
 - GitHub Actions runs both the standard Next.js build and the OpenNext Cloudflare build.
 
-The Worker name in the dashboard must match the Wrangler configuration: **hexrut-os**.
+The Worker name in the Cloudflare dashboard must match the Wrangler configuration: **server**. The `workers.dev` URL will use this Worker name.
 
 ### Import the GitHub repository in Cloudflare
 
@@ -399,7 +399,7 @@ The Worker name in the dashboard must match the Wrangler configuration: **hexrut
 3. Connect or authorise the GitHub account if requested.
 4. Select repository `zapapakos/hexrut`.
 5. Select branch `feat/hexrut-os-desktop-rebuild` for the initial deployment. Do not select `main` while the Build 03.0 changes remain on the feature branch.
-6. Set the Worker name to `hexrut-os` if Cloudflare asks for a project name.
+6. Set the Worker name to `server` if Cloudflare asks for a project name.
 7. Use the project root directory.
 8. Set the build command to:
 
@@ -446,7 +446,7 @@ Workers Builds is the recommended route for Git-based deployments because Cloudf
 
 ### Deployment troubleshooting
 
-- **Worker name mismatch:** confirm Cloudflare project name and `wrangler.jsonc` both use `hexrut-os`.
+- **Worker name mismatch:** confirm Cloudflare Worker name and `wrangler.jsonc` both use `server`.
 - **Build command error:** confirm dependencies install and the Build command is `npx @opennextjs/cloudflare build`.
 - **Deploy command error:** confirm the Deploy command is `npx @opennextjs/cloudflare deploy`.
 - **Admin login returns 503:** add all three Admin secrets and redeploy/retry the request.
