@@ -1310,7 +1310,7 @@ button{cursor:pointer}
 .server-hardware-showcase .server-hardware-list{
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:repeat(8,minmax(0,1fr));
+  grid-template-rows:repeat(9,minmax(0,1fr));
   flex:1 1 auto;
   min-height:0;
   gap:0;
@@ -2999,4 +2999,26 @@ button{cursor:pointer}
   .os-screen .explorer-entry-copy strong{font-size:10px !important}
   .os-screen .explorer-entry-copy small{font-size:9px !important}
   .os-screen .experience-entry p{font-size:9.5px !important}
+}
+
+
+/* Nine-row hardware profile: keep specifications readable and aligned. */
+.server-hardware-showcase .server-hardware-list{
+  grid-template-rows:repeat(9,minmax(0,1fr));
+}
+.server-hardware-showcase .server-hardware-row em{
+  white-space:normal !important;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  line-height:1.25 !important;
+}
+.server-hardware-showcase .server-hardware-row strong{
+  line-height:1.25 !important;
+}
+@media(max-height:760px) and (min-width:901px){
+  .server-hardware-showcase .server-hardware-row small{font-size:7.5px !important}
+  .server-hardware-showcase .server-hardware-row strong{font-size:9.5px !important}
+  .server-hardware-showcase .server-hardware-row em{font-size:7.7px !important}
 }
