@@ -821,15 +821,72 @@ function FileExplorer(){
 }
 
 
-type RadioStation={id:string;name:string;genre:string;language:string;stream:string;quality:string;accent:string};
+type RadioStation={id:string;name:string;genre:string;language:string;stream?:string;officialUrl?:string;quality:string;accent:string};
+const rtmPortal="https://radio.rtm.gov.my/en";
 const radioStations:RadioStation[]=[
-  {id:"terengganu-fm",name:"Terengganu FM",genre:"Local · News · Music",language:"Malay",stream:"https://22243.live.streamtheworld.com/TERENGGANU_FMAAC_SC",quality:"AAC+",accent:"cyan"},
-  {id:"hitz",name:"HITZ",genre:"English Hits · Top 40",language:"English",stream:"https://stream.rcs.revma.com/488kt4sbv4uvv",quality:"AAC",accent:"red"},
-  {id:"fly-fm",name:"Fly FM",genre:"English Hits · Pop",language:"English",stream:"https://stream.rcs.revma.com/q17aka9mtd3vv",quality:"AAC",accent:"gold"},
-  {id:"988",name:"988",genre:"Music · Talk · News",language:"Chinese",stream:"https://28103.live.streamtheworld.com/988_FMAAC.aac",quality:"AAC+",accent:"red"},
-  {id:"ai-fm",name:"Ai FM",genre:"Chinese Music · Variety",language:"Chinese",stream:"https://28153.live.streamtheworld.com/AI_FMAAC.aac",quality:"AAC+",accent:"gold"},
-  {id:"traxx-fm",name:"TraXX FM",genre:"English · Music · Lifestyle",language:"English",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/TRAXX_FMAAC_SC",quality:"AAC+",accent:"cyan"},
-  {id:"bfm",name:"BFM 89.9",genre:"Business · News · Ideas",language:"English",stream:"https://stream.rcs.revma.com/s91qy9p0zs3vv",quality:"AAC",accent:"violet"}
+  {id:"terengganu-fm",name:"Terengganu FM",genre:"Local · News · Music",language:"Malay",stream:"https://22243.live.streamtheworld.com/TERENGGANU_FMAAC_SC",officialUrl:rtmPortal,quality:"AAC+",accent:"cyan"},
+  {id:"hitz",name:"HITZ",genre:"English Hits · Top 40",language:"English",stream:"https://stream.rcs.revma.com/488kt4sbv4uvv",officialUrl:"https://listen.hitz.com.my/?v=2",quality:"AAC",accent:"red"},
+  {id:"fly-fm",name:"Fly FM",genre:"English Hits · Pop",language:"English",stream:"https://stream.rcs.revma.com/q17aka9mtd3vv",officialUrl:"https://listen.flyfm.audio/",quality:"AAC",accent:"gold"},
+  {id:"988",name:"988",genre:"Chinese Music · Talk · News",language:"Chinese",stream:"https://28103.live.streamtheworld.com/988_FMAAC.aac",officialUrl:"https://988.com.my/",quality:"AAC+",accent:"red"},
+  {id:"ai-fm",name:"Ai FM",genre:"Chinese Music · Variety",language:"Chinese",stream:"https://28153.live.streamtheworld.com/AI_FMAAC.aac",officialUrl:rtmPortal,quality:"AAC+",accent:"gold"},
+  {id:"traxx-fm",name:"TraXX FM",genre:"English · Music · Lifestyle",language:"English",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/TRAXX_FMAAC_SC",officialUrl:rtmPortal,quality:"AAC+",accent:"cyan"},
+  {id:"bfm",name:"BFM 89.9",genre:"Business · News · Ideas",language:"English",stream:"https://stream.rcs.revma.com/s91qy9p0zs3vv",officialUrl:"https://www.bfm.my/",quality:"AAC",accent:"violet"},
+  {id:"lite",name:"LITE",genre:"Classic Hits · Easy Listening",language:"English",stream:"https://stream.rcs.revma.com/bn4ex8sbv4uvv",officialUrl:"https://lite.syok.my/",quality:"AAC",accent:"gold"},
+  {id:"kelantan-fm",name:"Kelantan FM",genre:"Regional · Local Music",language:"Malay",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/KELANTAN_FMAAC.aac",officialUrl:rtmPortal,quality:"AAC+",accent:"cyan"},
+  {id:"sabah-fm",name:"Sabah FM",genre:"Regional · News · Music",language:"Malay",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/SABAH_FMAAC.aac",officialUrl:rtmPortal,quality:"AAC+",accent:"cyan"},
+  {id:"pahang-fm",name:"Pahang FM",genre:"Regional · News · Music",language:"Malay",stream:"https://28163.live.streamtheworld.com/PAHANG_FMAAC.aac",officialUrl:rtmPortal,quality:"AAC+",accent:"cyan"},
+  {id:"red-fm",name:"REDfm",genre:"Sarawak · Adult Contemporary",language:"English",stream:"https://22273.live.streamtheworld.com/RED_FMAAC.aac",officialUrl:rtmPortal,quality:"AAC+",accent:"red"},
+  {id:"eight-fm",name:"Eight FM",genre:"Chinese Contemporary Hits",language:"Chinese",stream:"https://stream.rcs.revma.com/qp0xrd9mtd3vv",officialUrl:"https://www.eightfm.audio/",quality:"AAC",accent:"gold"},
+  {id:"cats-fm",name:"Cats FM",genre:"Sarawak · Local Music",language:"Malay",stream:"https://stream.rcs.revma.com/51qe53rv0y3vv.m4a",officialUrl:"https://catsfm.my/",quality:"AAC",accent:"cyan"},
+  {id:"gegar-muzik",name:"Gegar Muzik FM",genre:"Malay Hits · Music",language:"Malay",stream:"https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1",officialUrl:"https://gegar.my/",quality:"AAC+",accent:"red"},
+  {id:"radio-rosak",name:"Radio Rosak",genre:"Alternative Rock · Jazz · Pop",language:"Mixed",stream:"https://radiorosak.radioca.st/stream",quality:"AAC+",accent:"violet"},
+  {id:"myfriends",name:"MyFriends Station",genre:"Classic Rock · Local Music",language:"Mixed",stream:"https://cast3.asurahosting.com/proxy/myfriend/stream",quality:"MP3",accent:"gold"},
+  {id:"jei-fm",name:"Jei FM Klang",genre:"Tamil · Kollywood",language:"Tamil",stream:"https://usa3.fastcast4u.com/proxy/jeifm?mp=/1",quality:"MP3",accent:"red"},
+  {id:"music-vault",name:"Music Vault FM",genre:"80s · 90s · Pop",language:"English",stream:"https://stream.zeno.fm/zqxbxkviipcvv",quality:"MP3",accent:"gold"},
+  {id:"slow-rock-90",name:"Slow Rock 90s",genre:"90s · Classic Rock",language:"Mixed",stream:"https://stream.zeno.fm/hiut6cwfoneuv",quality:"MP3",accent:"violet"},
+  {id:"gegar",name:"Gegar",genre:"Pantai Timur · Malay Hits",language:"Malay",officialUrl:"https://gegar.my/",quality:"OFFICIAL",accent:"red"},
+  {id:"era",name:"ERA",genre:"Malay Hits · Entertainment",language:"Malay",officialUrl:"https://dengar.era.je/",quality:"OFFICIAL",accent:"gold"},
+  {id:"sinar",name:"Sinar",genre:"Classic Malay Hits",language:"Malay",officialUrl:"https://dengar.sinar.my/",quality:"OFFICIAL",accent:"gold"},
+  {id:"zayan",name:"Zayan",genre:"Islamic Lifestyle · Malay",language:"Malay",officialUrl:"https://zayan.syok.my/",quality:"OFFICIAL",accent:"cyan"},
+  {id:"raaga",name:"RAAGA",genre:"Tamil Hits · Entertainment",language:"Tamil",officialUrl:"https://raaga.my/",quality:"OFFICIAL",accent:"red"},
+  {id:"my-fm",name:"MY FM",genre:"Chinese Hits · Entertainment",language:"Chinese",officialUrl:"https://my.com.my/",quality:"OFFICIAL",accent:"gold"},
+  {id:"melody",name:"MELODY",genre:"Chinese Classics · Adult Hits",language:"Chinese",officialUrl:"https://melody.my/",quality:"OFFICIAL",accent:"violet"},
+  {id:"mix",name:"MIX",genre:"Adult Contemporary · English",language:"English",officialUrl:"https://mix.my/",quality:"OFFICIAL",accent:"cyan"},
+  {id:"suria",name:"Suria FM",genre:"Malay Pop · Entertainment",language:"Malay",officialUrl:"https://dengar.suria.my/",quality:"OFFICIAL",accent:"gold"},
+  {id:"hot-fm",name:"Hot FM",genre:"Malay Hits · Talk",language:"Malay",officialUrl:"https://dengar.hotfm.audio/",quality:"OFFICIAL",accent:"red"},
+  {id:"kool-101",name:"Kool 101",genre:"Talk · Lifestyle · Classics",language:"Malay",officialUrl:"https://dengar.kool101.audio/",quality:"OFFICIAL",accent:"cyan"},
+  {id:"molek-fm",name:"Molek FM",genre:"Pantai Timur · Malay Music",language:"Malay",officialUrl:"https://www.molekfm.audio/",quality:"OFFICIAL",accent:"gold"},
+  {id:"ikim",name:"IKIMfm",genre:"Islamic · Knowledge · Current Affairs",language:"Malay",officialUrl:"https://ikim.my/",quality:"OFFICIAL",accent:"cyan"},
+  {id:"radio-muzik",name:"Radio Muzik Digital",genre:"RTM Digital · Music",language:"Mixed",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"violet"},
+  {id:"radio-bisnes",name:"Radio Bisnes Digital",genre:"RTM Digital · Business",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"gold"},
+  {id:"radio-gema-borneo",name:"Radio Gema Borneo",genre:"RTM Digital · Borneo",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"nasional-fm",name:"NASIONALfm",genre:"News · Information · Music",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"red"},
+  {id:"minnal-fm",name:"MINNALfm",genre:"Tamil · News · Music",language:"Tamil",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"gold"},
+  {id:"asyik-fm",name:"AS withIKfm".replace("AS withIKfm","ASYIKfm"),genre:"Indigenous · Culture · Music",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"radio-klasik",name:"Radio Klasik",genre:"Classic Malay Music · Drama",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"gold"},
+  {id:"sarawak-fm",name:"SARAWAKfm",genre:"Sarawak · Local News",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"perlis-fm",name:"PERLISfm",genre:"State Radio · Northern",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"kedah-fm",name:"KEDAHfm",genre:"State Radio · Northern",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"mutiara-fm",name:"MUTIARAfm",genre:"Penang · State Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"perak-fm",name:"PERAKfm",genre:"State Radio · Perak",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"negeri-fm",name:"NEGERIfm",genre:"State Radio · Negeri Sembilan",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"melaka-fm",name:"MELAKAfm",genre:"State Radio · Melaka",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"johor-fm",name:"JOHORfm",genre:"State Radio · Johor",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"selangor-fm",name:"SELANGORfm",genre:"State Radio · Selangor",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"kl-fm",name:"KLfm",genre:"Kuala Lumpur · Local Radio",language:"Malay",officialUrl:"https://rtmklik.rtm.gov.my/channel/radio/KLFM",quality:"OFFICIAL",accent:"cyan"},
+  {id:"langkawi-fm",name:"LANGKAWIfm",genre:"Kedah · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"labuan-fm",name:"LABUANfm",genre:"Labuan · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"sabah-vfm",name:"SABAHVfm",genre:"Sabah · Local Language",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"keningau-fm",name:"KENINGAUfm",genre:"Sabah · Local Radio",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"sandakan-fm",name:"SANDAKANfm",genre:"Sabah · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"tawau-fm",name:"TAWAUfm",genre:"Sabah · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"wai-iban",name:"WAIfm Iban",genre:"Iban · Regional Culture",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"wai-bidayuh",name:"WAIfm Bidayuh",genre:"Bidayuh · Regional Culture",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"limbang-fm",name:"LIMBANGfm",genre:"Sarawak · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"miri-fm",name:"MIRIfm",genre:"Sarawak · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"sibu-fm",name:"SIBUfm",genre:"Sarawak · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"sri-aman-fm",name:"SRI AMANfm",genre:"Sarawak · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"bintulu-fm",name:"BINTULUfm",genre:"Sarawak · Local Radio",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"}
 ];
 function OnlineRadioPlayer(){
   const audioRef=useRef<HTMLAudioElement|null>(null);
@@ -845,8 +902,8 @@ function OnlineRadioPlayer(){
     const audio=audioRef.current;
     if(!audio)return;
     audio.pause();
-    audio.src=activeStation.stream;
-    audio.load();
+    if(activeStation.stream){audio.src=activeStation.stream;audio.load();}
+    else{audio.removeAttribute("src");audio.load();}
     setPlaying(false);
     setStatus("READY TO PLAY");
     setError("");
@@ -857,6 +914,18 @@ function OnlineRadioPlayer(){
   const togglePlayback=async()=>{
     const audio=audioRef.current;
     if(!audio)return;
+    if(!activeStation.stream){
+      if(activeStation.officialUrl){
+        const opened=window.open(activeStation.officialUrl,"_blank","noopener,noreferrer");
+        setPlaying(false);
+        setStatus(opened?"OFFICIAL PLAYER OPENED":"OPEN OFFICIAL PLAYER");
+        setError(opened?"The broadcaster's player opened in a new tab.":"Your browser blocked the new tab. Use the station's official link below.");
+      } else {
+        setStatus("NO PLAYER LINK");
+        setError("No verified player is available for this station yet.");
+      }
+      return;
+    }
     if(playing){audio.pause();setPlaying(false);setStatus("PAUSED");return;}
     setError("");
     setStatus("CONNECTING");
@@ -864,40 +933,40 @@ function OnlineRadioPlayer(){
     catch{
       setPlaying(false);
       setStatus("STREAM UNAVAILABLE");
-      setError("This station did not start. Try another station or check your internet connection.");
+      setError("This station stream did not start. Try its official player or choose another station.");
     }
   };
   const selectStation=(id:string)=>{if(id===stationId)return;audioRef.current?.pause();setPlaying(false);setStationId(id);};
   return <div className="app-page radio-page">
-    <PanelTitle eyebrow="PERSONAL / ONLINE RADIO" title="hexrut Radio." description="Listen to selected Malaysian radio stations directly from your desktop."/>
-    <audio ref={audioRef} preload="none" onPlaying={()=>{setPlaying(true);setStatus("ON AIR");setError("");}} onPause={()=>setPlaying(false)} onWaiting={()=>setStatus("BUFFERING")} onError={()=>{setPlaying(false);setStatus("STREAM UNAVAILABLE");setError("The station stream is currently unavailable. Please select another station.");}}/>
+    <PanelTitle eyebrow="MALAYSIA / ONLINE RADIO" title="hexrut Radio." description="Malaysian radio directory — direct streams where available, with official broadcaster players as a fallback."/>
+    <audio ref={audioRef} preload="none" onPlaying={()=>{setPlaying(true);setStatus("ON AIR");setError("");}} onPause={()=>setPlaying(false)} onWaiting={()=>setStatus("BUFFERING")} onError={()=>{setPlaying(false);setStatus("STREAM UNAVAILABLE");setError("The station stream is currently unavailable. Try the official player or select another station.");}}/>
     <section className="radio-now-card">
-      <div className="radio-now-top"><span><Signal size={14}/> INTERNET RADIO</span><b className={playing?"radio-status-live":"radio-status-ready"}><i/>{status}</b></div>
+      <div className="radio-now-top"><span><Signal size={14}/> MALAYSIAN RADIO DIRECTORY · {radioStations.length} STATIONS</span><b className={playing?"radio-status-live":"radio-status-ready"}><i/>{status}</b></div>
       <div className="radio-now-main">
         <div className={"radio-art radio-art-"+activeStation.accent}><span className="radio-art-orbit"/><Radio size={38}/><small>HEX / FM</small></div>
         <div className="radio-now-copy">
           <small>NOW SELECTED</small>
           <h3>{activeStation.name}</h3>
           <p>{activeStation.genre}</p>
-          <div className="radio-tags"><span>{activeStation.language}</span><span>{activeStation.quality} STREAM</span><span>MALAYSIA</span></div>
+          <div className="radio-tags"><span>{activeStation.language}</span><span>{activeStation.stream?"DIRECT "+activeStation.quality:"OFFICIAL PLAYER"}</span><span>MALAYSIA</span></div>
         </div>
       </div>
       <div className="radio-controls">
-        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":"Play radio"}>{playing?<Pause size={20} fill="currentColor"/>:<Play size={20} fill="currentColor"/>}{playing?"Pause":"Play Live Radio"}</button>
-        <label className="radio-volume">{volume===0?<VolumeX size={17}/>:<Volume2 size={17}/>}<input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>setVolume(Number(event.target.value))}/><span>{Math.round(volume*100)}%</span></label>
+        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":activeStation.stream?"Play radio":"Open official radio player"}>{playing?<Pause size={20} fill="currentColor"/>:activeStation.stream?<Play size={20} fill="currentColor"/>:<ExternalLink size={19}/ >}{playing?"Pause":activeStation.stream?"Play Live Radio":"Open Official Player"}</button>
+        <label className="radio-volume">{volume===0?<VolumeX size={17}/>:<Volume2 size={17}/>}<input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} disabled={!activeStation.stream} onChange={event=>setVolume(Number(event.target.value))}/><span>{activeStation.stream?Math.round(volume*100)+"%":"WEB"}</span></label>
       </div>
-      {error&&<p className="radio-error" role="status">{error}</p>}
-      <div className="radio-equalizer" aria-hidden="true">{Array.from({length: thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}}/>)}</div>
+      {error&&<p className="radio-error" role="status">{error} {activeStation.officialUrl&&<a href={activeStation.officialUrl} target="_blank" rel="noreferrer">Open official station website</a>}</p>}
+      <div className="radio-equalizer" aria-hidden="true">{Array.from({length:thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}/>)}</div>
     </section>
-    <div className="radio-list-header"><div><span>STATION DIRECTORY</span><h3>Choose a station</h3></div><label className="radio-filter"><select value={filter} onChange={event=>setFilter(event.target.value)}><option value="ALL">All languages</option><option value="MALAY">Malay</option><option value="ENGLISH">English</option><option value="CHINESE">Chinese</option></select></label></div>
+    <div className="radio-list-header"><div><span>STATION DIRECTORY</span><h3>Choose a Malaysian station</h3><small>{visibleStations.length} shown of {radioStations.length} listed stations</small></div><label className="radio-filter"><select value={filter} onChange={event=>setFilter(event.target.value)}><option value="ALL">All languages</option><option value="MALAY">Malay</option><option value="ENGLISH">English</option><option value="CHINESE">Chinese</option><option value="TAMIL">Tamil</option><option value="INDIGENOUS">Indigenous</option><option value="MIXED">Mixed</option></select></label></div>
     <div className="radio-station-grid">
       {visibleStations.map(station=><button type="button" key={station.id} className={"radio-station-card "+(station.id===stationId?"selected":"")} onClick={()=>selectStation(station.id)}>
         <span className={"radio-station-mark "+station.accent}><Radio size={17}/></span>
-        <span className="radio-station-copy"><strong>{station.name}</strong><small>{station.genre}</small><em>{station.language} · {station.quality}</em></span>
-        <span className="radio-station-select">{station.id===stationId?"SELECTED":"SELECT"}</span>
+        <span className="radio-station-copy"><strong>{station.name}</strong><small>{station.genre}</small><em>{station.language} · {station.stream?"DIRECT "+station.quality:"OFFICIAL PLAYER"}</em></span>
+        <span className="radio-station-select">{station.id===stationId?"SELECTED":station.stream?"SELECT":"OPEN"}</span>
       </button>)}
     </div>
-    <p className="radio-disclaimer">Online streams are supplied by the broadcasters’ streaming platforms. Availability may vary by station, region or network.</p>
+    <p className="radio-disclaimer">Station catalogue combines Malaysian broadcaster directory listings and available public streams. Some stations open the broadcaster's official player because a stable embeddable stream is not published. Stream availability may change by provider, region or network.</p>
   </div>;
 }
 const thirtyBars=24;
