@@ -4212,26 +4212,59 @@ button{cursor:pointer}
 }
 
 
-/* Environment Readings: tighten only the lower-right card so every row fits. */
-@media (min-width:761px) and (max-height:760px){
+/* Environment Readings: fixed nine-row layout for the monitor panel, independent of viewport height. */
+@media (min-width:761px){
   .os-screen .monitor-window-content .monitor-side-card{
-    padding:5px 8px 4px !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto repeat(9,minmax(0,1fr)) !important;
+    align-content:stretch !important;
+    align-items:stretch !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    padding:6px 8px !important;
+    overflow:hidden !important;
   }
   .os-screen .monitor-window-content .monitor-side-card>strong{
-    margin-bottom:2px !important;
-  }
-  .os-screen .monitor-window-content .reading-row{
+    display:block !important;
     min-height:0 !important;
+    margin:0 0 2px !important;
+    line-height:1.1 !important;
+    font-size:9px !important;
+  }
+  .os-screen .monitor-window-content .monitor-side-card .reading-row{
+    display:flex !important;
+    flex:initial !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin:0 !important;
     padding:0 !important;
     gap:4px !important;
+    overflow:hidden !important;
     line-height:1 !important;
   }
-  .os-screen .monitor-window-content .reading-row span,
-  .os-screen .monitor-window-content .reading-row b{
-    font-size:7px !important;
+  .os-screen .monitor-window-content .monitor-side-card .reading-row span,
+  .os-screen .monitor-window-content .monitor-side-card .reading-row b{
+    min-width:0 !important;
+    font-size:7.5px !important;
     line-height:1 !important;
   }
-  .os-screen .monitor-window-content .reading-row span svg{
+  .os-screen .monitor-window-content .monitor-side-card .reading-row span{
+    display:flex !important;
+    flex:1 1 auto !important;
+    align-items:center !important;
+    gap:4px !important;
+  }
+  .os-screen .monitor-window-content .monitor-side-card .reading-row b{
+    flex:0 0 auto !important;
+    max-width:48% !important;
+    text-align:right !important;
+  }
+  .os-screen .monitor-window-content .monitor-side-card .reading-row span svg{
+    flex:none !important;
     width:9px !important;
     height:9px !important;
   }
