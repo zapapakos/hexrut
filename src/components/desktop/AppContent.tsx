@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck, Sparkles,
-  Thermometer, Wifi, X
+  Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap
 } from "lucide-react";
 
 type AppId = "profile" | "projects" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
@@ -22,7 +22,7 @@ function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;des
 
 function ServerMonitor() {
   const cpuRef=useRef(23);
-  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,fanRPM:1380,download:38,upload:12,requests:1248,latency:28,uptimeSeconds:17342});
+  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,cpuTemp:63,gpuTemp:54,gpuHotspot:66,vram:18.4,fanRPM:1380,pumpRPM:2460,download:38,upload:12,requests:1248,latency:28,uptimeSeconds:17342});
   const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,23]);
   useEffect(()=>{
     const id=window.setInterval(()=>{
@@ -34,7 +34,12 @@ function ServerMonitor() {
           cpu,ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
           ssd:old.ssd,gpu:Math.max(3,Math.min(75,old.gpu+Math.round(Math.random()*14-7))),
           temp:Math.max(35,Math.min(67,old.temp+Math.round(Math.random()*4-2))),
-          fanRPM:Math.max(900,Math.min(2600,old.fanRPM+Math.round(Math.random()*90-45))),
+          cpuTemp:Math.max(48,Math.min(84,old.cpuTemp+Math.round(Math.random()*4-2))),
+          gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*4-2))),
+          gpuHotspot:Math.max(54,Math.min(92,old.gpuHotspot+Math.round(Math.random()*5-2)),
+          vram:Math.max(7.2,Math.min(29.5,old.vram+Math.random()*1.2-.6)),
+          fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*70-35))),
+          pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*28-14))),
           uptimeSeconds:old.uptimeSeconds+1,
           download:Math.max(4,Math.min(95,old.download+Math.round(Math.random()*18-9))),
           upload:Math.max(2,Math.min(60,old.upload+Math.round(Math.random()*10-5))),
@@ -48,6 +53,16 @@ function ServerMonitor() {
   const uptimeHours=Math.floor(metrics.uptimeSeconds/3600);
   const uptimeMinutes=Math.floor((metrics.uptimeSeconds%3600)/60);
   const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
+  const hardware=[
+    {label:"PROCESSOR",value:"AMD Ryzen 9 9950X3D2",detail:"16 cores · 32 threads",icon:Cpu},
+    {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32GB GDDR7 · Lightning Z class",icon:Gauge},
+    {label:"MOTHERBOARD",value:"ASRock X870E Taichi",detail:"AM5 · PCIe 5.0 · Wi-Fi 7",icon:CircuitBoard},
+    {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64GB DDR5 · Dual channel",icon:MemoryStick},
+    {label:"STORAGE",value:"WD_BLACK SN8100",detail:"2TB NVMe · PCIe 5.0",icon:HardDrive},
+    {label:"COOLING",value:"360mm liquid cooling",detail:"AIO radiator · Pump monitored",icon:Droplets},
+    {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600W · Titanium-class efficiency",icon:Zap},
+    {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD showcase panel",icon:Monitor}
+  ];
   const cards=[
     {label:"CPU load",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
     {label:"Memory",value:metrics.ram,unit:"%",icon:Activity,color:"violet"},
@@ -56,12 +71,16 @@ function ServerMonitor() {
   ];
   return <div className="monitor-page">
     <div className="monitor-banner"><div><span className="sim-tag"><span/> SIMULATED DATA</span><h3>System telemetry</h3><p>Visual simulation only · Not connected to physical server hardware</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
+    <section className="monitor-hardware-card">
+      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>HEXRUT RIG-01 · Extreme Gaming PC</h3></div><b>SHOWCASE BUILD</b></div>
+      <div className="monitor-hardware-grid">{hardware.map(part=>{const Icon=part.icon;return <div className="monitor-hardware-item" key={part.label}><span><Icon size={16}/></span><div><small>{part.label}</small><strong>{part.value}</strong><em>{part.detail}</em></div></div>;})}</div>
+    </section>
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div><small className="metric-foot">LIVE DEMO VALUE</small></div>;})}</div>
     <div className="monitor-lower">
       <div className="monitor-chart-card"><div className="card-heading"><div><strong>CPU activity</strong><small>Rolling simulated sample</small></div><span className="live-pill">LIVE</span></div><div className="bar-chart">{series.map((v,i)=><span key={i} style={{height:v+"%"}}/>)}</div><div className="chart-axis"><span>OLDER</span><span>NOW</span></div></div>
-      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> Temperature</span><b>{metrics.temp}°C</b></div><div className="reading-row"><span><Activity size={15}/> Fan speed</span><b>{metrics.fanRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><ShieldCheck size={15}/> DB / API status</span><b className="status-good">SIMULATED</b></div><div className="reading-row"><span><Activity size={15}/> Uptime</span><b>{uptimeFormatted}</b></div></div>
+      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> CPU package</span><b>{metrics.cpuTemp}°C</b></div><div className="reading-row"><span><Thermometer size={15}/> GPU core / hotspot</span><b>{metrics.gpuTemp}° / {metrics.gpuHotspot}°C</b></div><div className="reading-row"><span><MemoryStick size={15}/> GPU VRAM</span><b>{metrics.vram.toFixed(1)} / 32 GB</b></div><div className="reading-row"><span><Fan size={15}/> Case / radiator fans</span><b>{metrics.fanRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><Droplets size={15}/> AIO pump</span><b>{metrics.pumpRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><ShieldCheck size={15}/> DB / API status</span><b className="status-good">SIMULATED</b></div><div className="reading-row"><span><Activity size={15}/> Uptime</span><b>{uptimeFormatted}</b></div></div>
     </div>
-    <p className="demo-disclaimer">DEMO MODE — Values change for visual presentation only. No real CPU, RAM, GPU, storage, temperature, fan or network telemetry is collected.</p>
+    <p className="demo-disclaimer">DEMO MODE — HEXRUT RIG-01 is an illustrative high-end hardware profile. All changing metrics are generated for visual presentation only; no physical PC sensors are being read.</p>
   </div>;
 }
 
