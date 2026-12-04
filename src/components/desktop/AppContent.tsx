@@ -161,7 +161,7 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
           <div className="profile-name-label"><span>PROFILE IDENTITY</span><b>PERSONAL SPACE</b></div>
           <div className="profile-alias-row"><h3>{alias}</h3><span>ALIAS / NICKNAME</span></div>
           <div className="profile-fake-name">
-            <small>FAKE NAME</small>
+            <small>Name</small>
             <span className="profile-obfuscated-name" aria-label="Private name obscured">{fakeName}</span>
           </div>
           <span className="profile-privacy"><ShieldCheck size={13}/> Name kept blurred for privacy</span>
