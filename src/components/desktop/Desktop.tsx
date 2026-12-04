@@ -9,6 +9,7 @@ import {
   Search, Settings2, ShieldCheck, Square, UserRound, Wifi, X, Grip, Sparkles
 } from "lucide-react";
 import AppContent from "./AppContent";
+import ServerMonitorWidget from "./ServerMonitorWidget";
 
 const apps = [
   { id: "profile", name: "My Profile", desc: "Personal profile and social links", category: "Portfolio", Icon: UserRound, accent: "blue" },
@@ -281,6 +282,7 @@ export default function Desktop() {
             </button>
           </div>
         </div>
+        <ServerMonitorWidget onOpen={() => openApp(apps.find(app => app.id === "monitor")!)} />
       </section>
 
       {windows.filter(item => !item.minimized).map(item => {
