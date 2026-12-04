@@ -1,63 +1,75 @@
-import { Pool } from "pg";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-declare global {
-  // eslint-disable-next-line no-var
-  var hexrutPgPool: Pool | undefined;
-  var hexrutSchemaReady: Promise<void> | undefined;
+type D1Row = Record<string, unknown>;
+
+interface D1Result<T = D1Row> {
+  results?: T[];
+  meta?: { changes?: number };
 }
 
-export function getDbPool() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) return null;
-  if (!global.hexrutPgPool) {
-    global.hexrutPgPool = new Pool({
-      connectionString,
-      max: 5,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 8000,
-    });
-  }
-  return global.hexrutPgPool;
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  all<T = D1Row>(): Promise<D1Result<T>>;
+  run(): Promise<D1Result>;
 }
 
-export async function ensureDatabase() {
-  const pool = getDbPool();
-  if (!pool) return null;
-  if (!global.hexrutSchemaReady) {
-    global.hexrutSchemaReady = (async () => {
-      await pool.query(`
-        CREATE TABLE IF NOT EXISTS hexrut_guestbook (
-          id BIGSERIAL PRIMARY KEY,
-          name VARCHAR(60) NOT NULL,
-          message VARCHAR(500) NOT NULL,
-          status VARCHAR(16) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
-          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-        );
-        CREATE INDEX IF NOT EXISTS hexrut_guestbook_status_created_idx ON hexrut_guestbook(status, created_at DESC);
-        CREATE TABLE IF NOT EXISTS hexrut_visitor_logs (
-          id BIGSERIAL PRIMARY KEY,
-          visitor_id VARCHAR(80) NOT NULL,
-          ip_address VARCHAR(80) NOT NULL,
-          user_agent TEXT NOT NULL DEFAULT '',
-          device VARCHAR(32) NOT NULL DEFAULT 'Unknown',
-          country VARCHAR(8),
-          page_path VARCHAR(500) NOT NULL,
-          referrer TEXT NOT NULL DEFAULT '',
-          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-        );
-        CREATE INDEX IF NOT EXISTS hexrut_visitor_created_idx ON hexrut_visitor_logs(created_at DESC);
-        CREATE INDEX IF NOT EXISTS hexrut_visitor_session_idx ON hexrut_visitor_logs(visitor_id, created_at DESC);
-        CREATE TABLE IF NOT EXISTS hexrut_site_content (
-          content_key VARCHAR(40) PRIMARY KEY,
-          content_value JSONB NOT NULL,
-          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-        );
-      `);
-    })().catch(error => {
-      global.hexrutSchemaReady = undefined;
-      throw error;
-    });
+interface D1DatabaseLike {
+  prepare(query: string): D1PreparedStatement;
+}
+
+export interface DatabaseResult<T = D1Row> {
+  rows: T[];
+  rowCount: number;
+}
+
+export interface HexrutDatabase {
+  query<T = D1Row>(sql: string, params?: unknown[]): Promise<DatabaseResult<T>>;
+}
+
+/**
+ * Returns the Cloudflare D1 binding named DB.
+ * This is called only from dynamic server routes. Schema changes are managed
+ * with versioned SQL files in /migrations, not on every incoming request.
+ */
+export async function ensureDatabase(): Promise<HexrutDatabase | null> {
+  let d1: D1DatabaseLike | undefined;
+
+  try {
+    const context = getCloudflareContext();
+    d1 = (context.env as unknown as { DB?: D1DatabaseLike }).DB;
+  } catch {
+    // The binding is only available inside a Cloudflare Worker request context.
+    return null;
   }
-  await global.hexrutSchemaReady;
-  return pool;
+
+  if (!d1) return null;
+
+  return {
+    async query<T = D1Row>(sql: string, params: unknown[] = []) {
+      // Convert the existing parameter notation to SQLite's numbered bindings.
+      // PostgreSQL JSONB casts are removed because D1 stores JSON as TEXT.
+      const sqliteSql = sql
+        .replace(/\$(\d+)/g, "?$1")
+        .replace(/::jsonb\b/gi, "");
+
+      const prepared = d1!.prepare(sqliteSql);
+      const statement = params.length ? prepared.bind(...params) : prepared;
+      const isRead = /^\s*(SELECT|WITH|PRAGMA)\b/i.test(sql);
+      const returnsRows = isRead || /\bRETURNING\b/i.test(sql);
+
+      if (returnsRows) {
+        const result = await statement.all<T>();
+        return {
+          rows: result.results ?? [],
+          rowCount: result.meta?.changes ?? result.results?.length ?? 0,
+        };
+      }
+
+      const result = await statement.run();
+      return {
+        rows: [],
+        rowCount: result.meta?.changes ?? 0,
+      };
+    },
+  };
 }
