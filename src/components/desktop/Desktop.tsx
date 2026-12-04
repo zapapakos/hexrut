@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import {
-  Activity, BatteryCharging, BookOpen, BriefcaseBusiness, CalendarDays, Command,
-  Cpu, ExternalLink, Folder, Gauge, Github, Globe2, HardDrive, Image as ImageIcon,
-  LayoutGrid, LockKeyhole, Mail, Maximize2, MessageSquare, Minus, Music2,
-  Search, Settings2, ShieldCheck, Square, UserRound, Wifi, X, Grip, Sparkles
+  Activity, ArrowDownUp, BatteryCharging, BookOpen, BriefcaseBusiness, CalendarDays, Command,
+  Cpu, Droplets, ExternalLink, Fan, Folder, Gauge, Github, Globe2, HardDrive, Image as ImageIcon,
+  LayoutGrid, LockKeyhole, Mail, Maximize2, MemoryStick, MessageSquare, Minus, Monitor, Music2,
+  Radio, Search, Settings2, ShieldCheck, Square, Thermometer, UserRound, Wifi, X, Grip, Sparkles
 } from "lucide-react";
 import AppContent from "./AppContent";
 import ServerMonitorWidget from "./ServerMonitorWidget";
@@ -50,6 +50,97 @@ type PointerAction = {
   width: number;
   height: number;
 };
+
+function HomeServerShowcase() {
+  const [metrics,setMetrics]=useState({
+    cpu:19,ram:40,gpu:90,ssd:61,
+    cpuTemp:74,gpuTemp:56,gpuHotspot:90,vram:20.4,
+    fanRPM:829,pumpRPM:2418,down:73,up:5,
+    history:[34,38,36,42,39,44,40,45,42,37,31,27,22,19,21,18]
+  });
+
+  useEffect(()=>{
+    const timer=window.setInterval(()=>{
+      setMetrics(old=>{
+        const cpu=Math.max(6,Math.min(88,old.cpu+Math.round(Math.random()*10-5)));
+        return {
+          ...old,
+          cpu,
+          ram:Math.max(30,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
+          gpu:Math.max(8,Math.min(96,old.gpu+Math.round(Math.random()*12-6))),
+          cpuTemp:Math.max(48,Math.min(86,old.cpuTemp+Math.round(Math.random()*3-1))),
+          gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*3-1))),
+          gpuHotspot:Math.max(54,Math.min(94,old.gpuHotspot+Math.round(Math.random()*4-2))),
+          vram:Math.max(7.2,Math.min(31.5,old.vram+(Math.random()-.5)*.45)),
+          fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*40-20))),
+          pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*24-12))),
+          down:Math.max(4,Math.min(95,old.down+Math.round(Math.random()*12-6))),
+          up:Math.max(2,Math.min(60,old.up+Math.round(Math.random()*6-3))),
+          history:[...old.history.slice(-15),cpu]
+        };
+      });
+    },1500);
+    return ()=>window.clearInterval(timer);
+  },[]);
+
+  const performance=[
+    {label:"CPU",value:metrics.cpu,icon:Cpu,tone:"red"},
+    {label:"DDR5 RAM",value:metrics.ram,icon:MemoryStick,tone:"gold"},
+    {label:"GPU",value:metrics.gpu,icon:Gauge,tone:"cyan"},
+    {label:"NVMe SSD",value:metrics.ssd,icon:HardDrive,tone:"red"}
+  ];
+  const thermal=[
+    {label:"CPU package",value:metrics.cpuTemp+"°C",icon:Thermometer},
+    {label:"GPU core / hotspot",value:metrics.gpuTemp+"° / "+metrics.gpuHotspot+"°C",icon:Thermometer},
+    {label:"GPU VRAM",value:metrics.vram.toFixed(1)+" / 32 GB",icon:MemoryStick},
+    {label:"Case / radiator fans",value:metrics.fanRPM.toLocaleString()+" RPM",icon:Fan},
+    {label:"AIO pump",value:metrics.pumpRPM.toLocaleString()+" RPM",icon:Droplets},
+    {label:"Network down / up",value:metrics.down+"/"+metrics.up+" Mbps",icon:ArrowDownUp},
+    {label:"Telemetry engine",value:"ACTIVE",icon:Radio}
+  ];
+
+  return <div className="home-server-panels">
+    <section className="home-server-card">
+      <div className="home-server-heading">
+        <span className="home-server-icon"><Activity size={18}/></span>
+        <div><small>SYSTEM OVERVIEW</small><h3>Server Monitor</h3></div>
+      </div>
+      <div className="home-server-rig">
+        <span className="home-server-rig-icon"><Cpu size={23}/><i>PC</i></span>
+        <div><strong>PC Cap Ayam Sahaja</strong><small>SHOWCASE HARDWARE PROFILE</small></div>
+      </div>
+      <div className="home-server-status"><i/> SYSTEM ONLINE</div>
+      <div className="home-server-section-label">LIVE PERFORMANCE</div>
+      <div className="home-server-metrics">
+        {performance.map(item=>{
+          const Icon=item.icon;
+          return <div className="home-server-metric" key={item.label}>
+            <div><span><Icon size={13}/>{item.label}</span><strong>{item.value}<small>%</small></strong></div>
+            <span className={"home-server-track "+item.tone}><i style={{width:item.value+"%"}}/></span>
+          </div>;
+        })}
+      </div>
+      <div className="home-server-chart">
+        <div><span>CPU LOAD HISTORY</span><b>LIVE GRAPH</b></div>
+        <div className="home-server-bars">{metrics.history.map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div>
+        <small><span>LAST 30 SEC</span><span>NOW</span></small>
+      </div>
+      <div className="home-server-demo-label">DEMO TELEMETRY · REFRESHING</div>
+    </section>
+
+    <section className="home-thermal-card">
+      <div className="home-thermal-heading">THERMALS & COOLING</div>
+      <div className="home-thermal-list">
+        {thermal.map(item=>{
+          const Icon=item.icon;
+          return <div className="home-thermal-row" key={item.label}>
+            <span><Icon size={13}/>{item.label}</span><strong className={item.value==="ACTIVE"?"is-active":""}>{item.value}</strong>
+          </div>;
+        })}
+      </div>
+    </section>
+  </div>;
+}
 
 export default function Desktop() {
   const [now, setNow] = useState<Date | null>(null);
@@ -254,11 +345,8 @@ export default function Desktop() {
               <p>Everything you need in one place — your applications, tools and personal workspace, designed around the way you work.</p>
               <button className="primary-action" onClick={() => setLauncher(true)}><LayoutGrid size={17} /> Explore applications <span>↗</span></button>
             </div>
-            <div className="welcome-visual" aria-hidden="true">
-              <div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit-core" />
-              <div className="orbit-tag tag-a"><Activity size={15} /> ACTIVE</div>
-              <div className="orbit-tag tag-b"><ShieldCheck size={15} /> SECURE SPACE</div>
-              <div className="orbit-tag tag-c"><Cpu size={15} /> SYSTEM READY</div>
+            <div className="welcome-visual home-server-visual">
+              <HomeServerShowcase/>
             </div>
           </div>
 
