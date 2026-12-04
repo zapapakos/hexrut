@@ -22,7 +22,7 @@ function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;des
 
 function ServerMonitor() {
   const cpuRef=useRef(23);
-  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,download:38,upload:12,requests:1248,latency:28});
+  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,fanRPM:1380,download:38,upload:12,requests:1248,latency:28,uptimeSeconds:17342});
   const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,23]);
   useEffect(()=>{
     const id=window.setInterval(()=>{
@@ -53,7 +53,7 @@ function ServerMonitor() {
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div><small className="metric-foot">LIVE DEMO VALUE</small></div>;})}</div>
     <div className="monitor-lower">
       <div className="monitor-chart-card"><div className="card-heading"><div><strong>CPU activity</strong><small>Rolling simulated sample</small></div><span className="live-pill">LIVE</span></div><div className="bar-chart">{series.map((v,i)=><span key={i} style={{height:v+"%"}}/>)}</div><div className="chart-axis"><span>OLDER</span><span>NOW</span></div></div>
-      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> Temperature</span><b>{metrics.temp}°C</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><ShieldCheck size={15}/> API status</span><b className="status-good">SIMULATED</b></div></div>
+      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> Temperature</span><b>{metrics.temp}°C</b></div><div className="reading-row"><span><Activity size={15}/> Fan speed</span><b>{metrics.fanRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><ShieldCheck size={15}/> DB / API status</span><b className="status-good">SIMULATED</b></div><div className="reading-row"><span><Activity size={15}/> Uptime</span><b>{uptimeFormatted}</b></div></div>
     </div>
     <p className="demo-disclaimer">DEMO MODE — Values change for visual presentation only. No real CPU, RAM, GPU, storage, temperature, fan or network telemetry is collected.</p>
   </div>;
