@@ -879,7 +879,14 @@ function organiseGameEntries(entry:ExplorerEntry):ExplorerEntry {
   return {...entry,children:entry.children.map(organiseGameEntries)};
 }
 const gamesRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="games");
-if(gamesRoot) gamesRoot.children=gamesRoot.children.map(organiseGameEntries);
+if(gamesRoot) {
+  const organised=gamesRoot.children.map(organiseGameEntries);
+  const onlineGames=organised.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="online-games");
+  // Keep Online Games first so it is the first folder shown whenever Games is opened.
+  gamesRoot.children=onlineGames
+    ? [{...onlineGames,name:"Online Games",description:"Installed online game folders and their client resources"},...organised.filter(item=>item.id!=="online-games")]
+    : organised;
+}
 
 function findExplorerFolder(items:ExplorerEntry[],id:string):ExplorerFolderEntry|null {
   for(const item of items){
