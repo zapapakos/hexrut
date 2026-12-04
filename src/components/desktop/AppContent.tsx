@@ -6,7 +6,8 @@ import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
-  Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound
+  Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
+  ArrowLeft, Database, FileText, Folder, FolderOpen, Home, Search
 } from "lucide-react";
 
 type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
@@ -15,6 +16,210 @@ type SiteSettings = {
  media?: {title?:string;url?:string;type?:string}[];
  theme?: {accent?:string;background?:string;glass?:boolean};
 };
+
+
+type ExplorerFileEntry = {kind:"file";id:string;name:string;detail:string};
+type ExplorerFolderEntry = {kind:"folder";id:string;name:string;description:string;children:ExplorerEntry[]};
+type ExplorerEntry = ExplorerFileEntry | ExplorerFolderEntry;
+const explorerFile=(id:string,name:string,detail:string):ExplorerFileEntry=>({kind:"file",id,name,detail});
+const explorerFolder=(id:string,name:string,description:string,children:ExplorerEntry[]):ExplorerFolderEntry=>({kind:"folder",id,name,description,children});
+const bankSample=(bank:string)=>[
+  explorerFile(bank+"-account","Account_Profile_SAMPLE.txt","Sample filename only · no account details"),
+  explorerFile(bank+"-statement","Monthly_Statement_SAMPLE.pdf","Placeholder document · no real statement"),
+  explorerFile(bank+"-transactions","Transaction_History_SAMPLE.csv","Empty sample listing · no transactions"),
+  explorerFile(bank+"-savings","Savings_Account_Notes_SAMPLE.txt","General notes template only"),
+  explorerFile(bank+"-cards","Card_Information_SAMPLE.txt","No card number or security details")
+];
+const explorerTree:ExplorerEntry[]=[
+  explorerFolder("bank","Data Bank","Sample folder structure for banking documents",[
+    explorerFolder("cimb","CIMB","Sample filenames only · no real banking data",bankSample("cimb")),
+    explorerFolder("maybank","Maybank","Sample filenames only · no real banking data",bankSample("maybank")),
+    explorerFolder("bsn","BSN","Sample filenames only · no real banking data",bankSample("bsn"))
+  ]),
+  explorerFolder("games","Games","A curated game catalogue from classic eras to 2026",[
+    explorerFolder("games-classic","Classics & Arcade","1970s–1999 · arcade, computer and console classics",[
+      explorerFile("g-pacman","Pac-Man · 1980","Arcade · Maze"),explorerFile("g-donkey","Donkey Kong · 1981","Arcade · Platform"),
+      explorerFile("g-tetris","Tetris · 1984","Puzzle"),explorerFile("g-mario","Super Mario Bros. · 1985","Platform"),
+      explorerFile("g-zelda","The Legend of Zelda · 1986","Action Adventure"),explorerFile("g-sonic","Sonic the Hedgehog · 1991","Platform"),
+      explorerFile("g-sf2","Street Fighter II · 1991","Fighting"),explorerFile("g-doom","Doom · 1993","FPS"),
+      explorerFile("g-warcraft2","Warcraft II · 1995","RTS Strategy"),explorerFile("g-tombraider","Tomb Raider · 1996","Action Adventure"),
+      explorerFile("g-residentevil","Resident Evil · 1996","Survival Horror"),explorerFile("g-ff7","Final Fantasy VII · 1997","JRPG"),
+      explorerFile("g-starcraft","StarCraft · 1998","RTS Strategy"),explorerFile("g-half-life","Half-Life · 1998","FPS"),
+      explorerFile("g-counterstrike","Counter-Strike · 1999","Tactical FPS")
+    ]),
+    explorerFolder("games-2000","PC & Console · 2000–2009","A major era for PC, PlayStation, Xbox and handheld games",[
+      explorerFile("g-gta3","Grand Theft Auto III · 2001","Open World"),explorerFile("g-vicecity","Grand Theft Auto: Vice City · 2002","Open World"),
+      explorerFile("g-warcraft3","Warcraft III · 2002","RTS Strategy"),explorerFile("g-nfsu2","Need for Speed: Underground 2 · 2004","Racing"),
+      explorerFile("g-hl2","Half-Life 2 · 2004","FPS"),explorerFile("g-halo2","Halo 2 · 2004","FPS"),
+      explorerFile("g-wow","World of Warcraft · 2004","MMORPG"),explorerFile("g-resi4","Resident Evil 4 · 2005","Action Horror"),
+      explorerFile("g-gta-sa","Grand Theft Auto: San Andreas · 2004","Open World"),explorerFile("g-gow","God of War · 2005","Action"),
+      explorerFile("g-oblivion","The Elder Scrolls IV: Oblivion · 2006","RPG"),explorerFile("g-crysis","Crysis · 2007","FPS"),
+      explorerFile("g-assassins","Assassin’s Creed · 2007","Action Adventure"),explorerFile("g-cod4","Call of Duty 4: Modern Warfare · 2007","FPS"),
+      explorerFile("g-halo3","Halo 3 · 2007","FPS"),explorerFile("g-mw","Need for Speed: Most Wanted · 2005","Racing"),
+      explorerFile("g-l4d","Left 4 Dead · 2008","Co-op FPS"),explorerFile("g-minecraft","Minecraft · 2009","Sandbox")
+    ]),
+    explorerFolder("games-2010","Modern Era · 2010–2019","Online worlds, esports, open worlds and indie hits",[
+      explorerFile("g-skyrim","The Elder Scrolls V: Skyrim · 2011","Open World RPG"),explorerFile("g-dark-souls","Dark Souls · 2011","Action RPG"),
+      explorerFile("g-lol","League of Legends · 2009 / 2010s","MOBA"),explorerFile("g-dota2","Dota 2 · 2013","MOBA"),
+      explorerFile("g-gta5","Grand Theft Auto V · 2013","Open World"),explorerFile("g-csgo","Counter-Strike: Global Offensive · 2012","Tactical FPS"),
+      explorerFile("g-witcher3","The Witcher 3: Wild Hunt · 2015","Open World RPG"),explorerFile("g-rocket","Rocket League · 2015","Sports / Racing"),
+      explorerFile("g-r6","Rainbow Six Siege · 2015","Tactical FPS"),explorerFile("g-overwatch","Overwatch · 2016","Hero Shooter"),
+      explorerFile("g-pubg","PUBG: Battlegrounds · 2017","Battle Royale"),explorerFile("g-fortnite","Fortnite · 2017","Battle Royale"),
+      explorerFile("g-zelda-botw","The Legend of Zelda: Breath of the Wild · 2017","Action Adventure"),explorerFile("g-rdr2","Red Dead Redemption 2 · 2018","Open World"),
+      explorerFile("g-apex","Apex Legends · 2019","Battle Royale FPS"),explorerFile("g-sekiro","Sekiro: Shadows Die Twice · 2019","Action"),
+      explorerFile("g-re2","Resident Evil 2 · 2019","Survival Horror"),explorerFile("g-mhworld","Monster Hunter: World · 2018","Action RPG")
+    ]),
+    explorerFolder("games-2020","Recent Era · 2020–2025","Recent PC, console and mobile releases",[
+      explorerFile("g-cyberpunk","Cyberpunk 2077 · 2020","Open World RPG"),explorerFile("g-hades","Hades · 2020","Roguelike"),
+      explorerFile("g-valheim","Valheim · 2021","Survival / Co-op"),explorerFile("g-forza5","Forza Horizon 5 · 2021","Racing"),
+      explorerFile("g-elden","Elden Ring · 2022","Action RPG"),explorerFile("g-gowr","God of War Ragnarök · 2022","Action Adventure"),
+      explorerFile("g-stray","Stray · 2022","Adventure"),explorerFile("g-hogwarts","Hogwarts Legacy · 2023","Action RPG"),
+      explorerFile("g-bg3","Baldur’s Gate 3 · 2023","CRPG"),explorerFile("g-alanwake","Alan Wake 2 · 2023","Survival Horror"),
+      explorerFile("g-diablo4","Diablo IV · 2023","Action RPG"),explorerFile("g-helldivers","Helldivers 2 · 2024","Co-op Shooter"),
+      explorerFile("g-palworld","Palworld · 2024","Survival / Creature Collection"),explorerFile("g-tekken8","Tekken 8 · 2024","Fighting"),
+      explorerFile("g-wukong","Black Myth: Wukong · 2024","Action RPG"),explorerFile("g-monsterhunterwilds","Monster Hunter Wilds · 2025","Action RPG"),
+      explorerFile("g-kingdom","Kingdom Come: Deliverance II · 2025","RPG"),explorerFile("g-doomdark","Doom: The Dark Ages · 2025","FPS")
+    ]),
+    explorerFolder("games-2026","2026 Releases & Upcoming","Selected 2026 titles · release timing may vary by platform",[
+      explorerFile("g-gta6","Grand Theft Auto VI · 2026","Open World · PS5 / Xbox Series"),
+      explorerFile("g-hela","Hela: Of Mice & Magic · 2026","Adventure · PC / Console"),
+      explorerFile("g-dow4","Warhammer 40,000: Dawn of War IV · 2026","RTS Strategy · PC"),
+      explorerFile("g-edge-memories","Edge of Memories · 2026","Action RPG · PC / Console"),
+      explorerFile("g-aeterna","Aeterna Lucis · 2026","Action Platformer · PC / Console"),
+      explorerFile("g-dragonquest","Dragon Quest Monsters: The Withered World · 2026","RPG · PC / Console"),
+      explorerFile("g-rayman","Rayman Legends Retold · 2026","Platform · PC / Console"),
+      explorerFile("g-monsterhunter-switch2","Monster Hunter Wilds · Switch 2 Edition · 2026","Action RPG · Switch 2"),
+      explorerFile("g-attack-titan3","Attack on Titan 3 · 2026","Action · PC / Console"),
+      explorerFile("g-layton","Professor Layton and the New World of Steam · 2026","Puzzle Adventure"),
+      explorerFile("g-poe2","Path of Exile II · 2026","Action RPG")
+    ]),
+    explorerFolder("games-genre","By Genre","Browse titles by game type",[
+      explorerFolder("genre-action","Action & Adventure","Action, stealth and open-world games",[
+        explorerFile("ga-gta","Grand Theft Auto series","Open world"),explorerFile("ga-assassin","Assassin’s Creed series","Action adventure"),
+        explorerFile("ga-zelda","The Legend of Zelda series","Adventure"),explorerFile("ga-godwar","God of War series","Action"),
+        explorerFile("ga-tomb","Tomb Raider series","Adventure")
+      ]),
+      explorerFolder("genre-rpg","RPG & MMORPG","Role-playing and online worlds",[
+        explorerFile("gr-final","Final Fantasy series","JRPG"),explorerFile("gr-elder","The Elder Scrolls series","Western RPG"),
+        explorerFile("gr-witcher","The Witcher series","Action RPG"),explorerFile("gr-wow","World of Warcraft","MMORPG"),
+        explorerFile("gr-genshin","Genshin Impact","Action RPG")
+      ]),
+      explorerFolder("genre-fps","FPS & Tactical","First-person and tactical shooters",[
+        explorerFile("gf-doom","Doom series","FPS"),explorerFile("gf-cod","Call of Duty series","FPS"),
+        explorerFile("gf-counter","Counter-Strike series","Tactical FPS"),explorerFile("gf-rainbow","Rainbow Six series","Tactical FPS"),
+        explorerFile("gf-apex","Apex Legends","Hero Battle Royale")
+      ]),
+      explorerFolder("genre-racing","Racing & Sports","Racing, football and sports titles",[
+        explorerFile("gs-nfs","Need for Speed series","Street racing"),explorerFile("gs-forza","Forza series","Racing simulation"),
+        explorerFile("gs-gran","Gran Turismo series","Racing simulation"),explorerFile("gs-fifa","EA Sports FC / FIFA series","Football"),
+        explorerFile("gs-pes","Pro Evolution Soccer / eFootball series","Football")
+      ]),
+      explorerFolder("genre-strategy","Strategy & Simulation","Real-time strategy and simulation",[
+        explorerFile("gt-warcraft","Warcraft series","RTS"),explorerFile("gt-starcraft","StarCraft series","RTS"),
+        explorerFile("gt-civil","Civilization series","Turn-based strategy"),explorerFile("gt-sims","The Sims series","Life simulation"),
+        explorerFile("gt-age","Age of Empires series","RTS")
+      ]),
+      explorerFolder("genre-horror","Horror & Survival","Horror, survival and suspense",[
+        explorerFile("gh-resi","Resident Evil series","Survival horror"),explorerFile("gh-silent","Silent Hill series","Psychological horror"),
+        explorerFile("gh-alan","Alan Wake series","Survival horror"),explorerFile("gh-outlast","Outlast series","Horror"),
+        explorerFile("gh-deadspace","Dead Space series","Sci-fi horror")
+      ]),
+      explorerFolder("genre-fighting","Fighting & Arcade","Fighting and arcade classics",[
+        explorerFile("gf-street","Street Fighter series","Fighting"),explorerFile("gf-tekken","Tekken series","Fighting"),
+        explorerFile("gf-mk","Mortal Kombat series","Fighting"),explorerFile("gf-kof","The King of Fighters series","Fighting"),
+        explorerFile("gf-smash","Super Smash Bros. series","Platform fighting")
+      ]),
+      explorerFolder("genre-indie","Indie & Co-op","Independent games and co-operative play",[
+        explorerFile("gi-minecraft","Minecraft","Sandbox"),explorerFile("gi-hades","Hades","Roguelike"),
+        explorerFile("gi-among","Among Us","Social deduction"),explorerFile("gi-stardew","Stardew Valley","Life simulation"),
+        explorerFile("gi-helldivers","Helldivers 2","Co-op shooter")
+      ])
+    ])
+  ]),
+  explorerFolder("hacking","Hacking","Cybersecurity references and ethical practice only",[
+    explorerFolder("hack-basics","Cybersecurity Basics","Foundational security knowledge",[
+      explorerFile("h-cyber","Cybersecurity_Fundamentals.pdf","Learning reference"),explorerFile("h-cia","CIA_Triad_Reference.txt","Confidentiality · Integrity · Availability"),
+      explorerFile("h-password","Password_Safety_Checklist.pdf","Account security basics"),explorerFile("h-privacy","Privacy_And_Encryption_Notes.txt","Privacy and encryption concepts")
+    ]),
+    explorerFolder("hack-labs","Ethical Hacking Labs","Permission-based lab notes and templates",[
+      explorerFile("h-scope","Authorisation_And_Scope_Template.txt","Define written permission and test scope"),
+      explorerFile("h-lab-rules","Lab_Safety_Rules.pdf","Safe practice in isolated labs"),
+      explorerFile("h-method","Penetration_Testing_Methodology_Overview.pdf","High-level assessment lifecycle"),
+      explorerFile("h-report","Vulnerability_Report_Template.docx","Responsible disclosure report template")
+    ]),
+    explorerFolder("hack-network","Network & Web Security","Defensive network and web security references",[
+      explorerFile("h-owasp","OWASP_Top_10_Reference.pdf","Common web application risks"),
+      explorerFile("h-http","HTTP_Basics_Notes.txt","Web protocol fundamentals"),
+      explorerFile("h-network","Network_Protocols_Guide.pdf","Networking fundamentals"),
+      explorerFile("h-linux","Linux_Hardening_Checklist.pdf","Defensive system configuration")
+    ]),
+    explorerFolder("hack-ctf","CTF & Practice","Legal capture-the-flag and training notes",[
+      explorerFile("h-ctf","CTF_Challenge_Index.txt","Practice challenge directory"),
+      explorerFile("h-forensics","Digital_Forensics_Practice_Notes.md","Forensics learning notes"),
+      explorerFile("h-web-lab","Web_Security_Lab_Notes.md","Local training lab notes"),
+      explorerFile("h-glossary","Security_Terms_Glossary.txt","Cybersecurity terminology")
+    ])
+  ])
+];
+function findExplorerFolder(items:ExplorerEntry[],id:string):ExplorerFolderEntry|null {
+  for(const item of items){
+    if(item.kind!=="folder")continue;
+    if(item.id===id)return item;
+    const nested=findExplorerFolder(item.children,id);
+    if(nested)return nested;
+  }
+  return null;
+}
+function getExplorerContents(path:string[]):ExplorerEntry[] {
+  let items=explorerTree;
+  for(const id of path){
+    const folder=items.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id===id);
+    if(!folder)return [];
+    items=folder.children;
+  }
+  return items;
+}
+function FileExplorer(){
+  const [path,setPath]=useState<string[]>([]);
+  const [query,setQuery]=useState("");
+  const currentFolder=path.length?findExplorerFolder(explorerTree,path[path.length-1]):null;
+  const currentItems=getExplorerContents(path);
+  const filtered=currentItems.filter(item=>(item.name+" "+(item.kind==="folder"?item.description:item.detail)).toLowerCase().includes(query.trim().toLowerCase()));
+  const folderCount=filtered.filter(item=>item.kind==="folder").length;
+  const fileCount=filtered.length-folderCount;
+  const breadcrumbs=path.map(id=>findExplorerFolder(explorerTree,id)).filter((item):item is ExplorerFolderEntry=>item!==null);
+  return <div className="app-page explorer-page">
+    <PanelTitle eyebrow="PERSONAL / FILE SYSTEM" title="File Explorer." description="Browse folders and file listings. File previews and opening are disabled."/>
+    <div className="explorer-location">
+      <button type="button" onClick={()=>{setPath([]);setQuery("");}}><Home size={14}/> This PC</button>
+      {breadcrumbs.map((folder,index)=><div className="explorer-crumb" key={folder.id}><ChevronRight size={13}/><button type="button" onClick={()=>{setPath(path.slice(0,index+1));setQuery("");}}>{folder.name}</button></div>)}
+    </div>
+    <div className="explorer-toolbar">
+      <div className="explorer-toolbar-left">
+        {path.length>0?<button className="explorer-back" type="button" onClick={()=>{setPath(path.slice(0,-1));setQuery("");}}><ArrowLeft size={14}/> Back</button>:<span className="explorer-root-label">ROOT DIRECTORY</span>}
+        <span className="explorer-count">{folderCount} folders · {fileCount} files</span>
+      </div>
+      <label className="explorer-search"><Search size={14}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search this folder..." aria-label="Search current folder"/></label>
+    </div>
+    {currentFolder&&<div className="explorer-folder-heading"><FolderOpen size={16}/><div><strong>{currentFolder.name}</strong><small>{currentFolder.description}</small></div></div>}
+    <div className="explorer-grid">
+      {filtered.map(item=>item.kind==="folder"?
+        <button type="button" className="explorer-entry explorer-folder" key={item.id} onClick={()=>{setPath([...path,item.id]);setQuery("");}}>
+          <span className="explorer-entry-icon folder"><Folder size={20}/></span>
+          <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.description}</small><em>{item.children.filter(child=>child.kind==="folder").length} folders · {item.children.filter(child=>child.kind==="file").length} files</em></span>
+          <ChevronRight className="explorer-entry-arrow" size={15}/>
+        </button>:
+        <div className="explorer-entry explorer-file" key={item.id} aria-disabled="true" title="File listing only — opening is disabled">
+          <span className="explorer-entry-icon file"><FileText size={19}/></span>
+          <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.detail}</small><em>LIST ONLY · PREVIEW DISABLED</em></span>
+          <span className="explorer-file-lock">LOCKED</span>
+        </div>
+      )}
+      {filtered.length===0&&<div className="explorer-empty"><FolderOpen size={25}/><strong>No matching items</strong><span>Try another search in this folder.</span></div>}
+    </div>
+    <div className="explorer-footer"><span><Folder size={13}/> FOLDER NAVIGATION ENABLED</span><span><ShieldCheck size={13}/> FILE OPENING DISABLED</span></div>
+  </div>;
+}
 
 function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;description:string}) {
   return <div className="app-panel-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2><p>{description}</p></div>;
@@ -239,7 +444,7 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
   if(appId==="notes") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / NOTES" title="A space for thoughts." description="A quick scratchpad for ideas and reminders."/><textarea className="notes-editor" value={note} onChange={e=>setNote(e.target.value)} /><p className="content-note">Notes are currently held in this open window only.</p></div>;
   if(appId==="music") return <div className="app-page media-center"><div className="album-placeholder"><Activity size={42}/></div><PanelTitle eyebrow="PERSONAL / MUSIC" title="Your listening space." description="A calm place for your favourite tracks."/><button className="app-primary" onClick={()=>setPlaying(v=>!v)}>{playing?"Pause preview":"Play visual preview"}</button><small>{playing?"Visual playback state only. No audio is streamed.":"No track selected."}</small></div>;
   if(appId==="calendar") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / CALENDAR" title="Your calendar." description="Keep track of dates and milestones."/><div className="calendar-preview"><CalendarDays size={30}/><strong>{new Date().toLocaleDateString(undefined,{month:"long",year:"numeric"})}</strong><div className="calendar-days">{["M","T","W","T","F","S","S"].map((d,i)=><b key={i}>{d}</b>)}{Array.from({length:35},(_,i)=><span className={i+1===new Date().getDate()?"today":""} key={i}>{(i+1)<=31?(i+1):""}</span>)}</div></div></div>;
-  if(appId==="files") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / FILES" title="File Explorer." description="Your personal content library."/><div className="empty-state"><HardDrive size={30}/><strong>No files have been added</strong><span>Cloud file storage is not configured yet.</span></div></div>;
+  if(appId==="files") return <FileExplorer/>;
   if(appId==="gallery") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / GALLERY" title="Gallery." description="Images and media published from your Admin workspace."/><div className="gallery-grid">{siteSettings?.media?.filter(item=>item.url).map((item,i)=><a className="gallery-tile" href={item.url} target="_blank" rel="noreferrer" key={item.url+"-"+i}><img src={item.url} alt={item.title||"Gallery image"}/><strong>{item.title||"Media item"}</strong></a>)}</div>{!siteSettings?.media?.length&&<div className="empty-state"><HardDrive size={30}/><strong>No media has been added</strong><span>Add media URLs to the media list in Admin → Profile / Theme.</span></div>}</div>;
   return <div className="app-page"><PanelTitle eyebrow="SYSTEM" title={appName} description="Workspace settings and preferences."/><div className="settings-row"><span><Wifi size={17}/> Desktop environment</span><b className="status-good">ONLINE</b></div><div className="settings-row"><span><ShieldCheck size={17}/> Security status</span><b>ADMIN SETUP REQUIRED</b></div></div>;
 }
