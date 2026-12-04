@@ -6,6 +6,7 @@ This branch normalizes the Phase 2.1 window manager stylesheet integration.
 - Loads `src/app/phase2-window-manager.css` once from `src/app/globals.css`.
 - Removes the duplicate window-manager CSS block from `globals.css`.
 - Keeps the close, minimize, and maximize/restore symbols visible in the red, yellow, and green traffic-light controls.
+- Uses pointer capture for more reliable drag and resize interactions.
 - Retains the existing multi-window implementation in `Desktop.tsx`.
 
 ## Run locally
