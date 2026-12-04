@@ -34,9 +34,12 @@ function ServerMonitor() {
           cpu,ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
           ssd:old.ssd,gpu:Math.max(3,Math.min(75,old.gpu+Math.round(Math.random()*14-7))),
           temp:Math.max(35,Math.min(67,old.temp+Math.round(Math.random()*4-2))),
+          fanRPM:Math.max(900,Math.min(2600,old.fanRPM+Math.round(Math.random()*90-45))),
+          uptimeSeconds:old.uptimeSeconds+1,
           download:Math.max(4,Math.min(95,old.download+Math.round(Math.random()*18-9))),
           upload:Math.max(2,Math.min(60,old.upload+Math.round(Math.random()*10-5))),
-          requests:old.requests+Math.floor(Math.random()*8),latency:Math.max(12,Math.min(75,old.latency+Math.round(Math.random()*10-5)))
+          requests:old.requests+Math.floor(Math.random()*8),
+          latency:Math.max(12,Math.min(75,old.latency+Math.round(Math.random()*10-5)))
         };
       });
     },1400);
