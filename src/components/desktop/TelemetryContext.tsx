@@ -47,10 +47,39 @@ const TelemetryContext = createContext<TelemetryMetrics | null>(null);
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
+const INITIAL_UPTIME_SECONDS = 30 * 24 * 60 * 60;
+const UPTIME_STORAGE_KEY = "hexrut-os-uptime-started-at-v1";
+
 export function TelemetryProvider({ children }: { children: ReactNode }) {
   const [metrics, setMetrics] = useState<TelemetryMetrics>(initialTelemetry);
 
   useEffect(() => {
+    // Store the first start time once. A refresh reuses this timestamp instead
+    // of resetting uptime back to one month.
+    let uptimeStartedAt = Date.now() - INITIAL_UPTIME_SECONDS * 1000;
+
+    try {
+      const stored = window.localStorage.getItem(UPTIME_STORAGE_KEY);
+      const parsed = stored ? Number(stored) : NaN;
+
+      if (Number.isFinite(parsed) && parsed > 0 && parsed <= Date.now()) {
+        uptimeStartedAt = parsed;
+      } else {
+        window.localStorage.setItem(UPTIME_STORAGE_KEY, String(uptimeStartedAt));
+      }
+    } catch {
+      // If browser storage is unavailable, uptime still increases for this session.
+    }
+
+    const getUptimeSeconds = () => Math.max(
+      INITIAL_UPTIME_SECONDS,
+      Math.floor((Date.now() - uptimeStartedAt) / 1000)
+    );
+
+    // Sync immediately after hydration, then derive uptime from the clock on
+    // every tick. This also catches up correctly after the tab was suspended.
+    setMetrics((old) => ({ ...old, uptimeSeconds: getUptimeSeconds() }));
+
     const timer = window.setInterval(() => {
       setMetrics((old) => {
         const cpu = clamp(old.cpu + Math.round(Math.random() * 10 - 5), 4, 92);
@@ -72,7 +101,7 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
           upload: clamp(old.upload + Math.round(Math.random() * 6 - 3), 2, 60),
           requests: old.requests + Math.floor(Math.random() * 8),
           latency: clamp(old.latency + Math.round(Math.random() * 10 - 5), 12, 75),
-          uptimeSeconds: old.uptimeSeconds + 1,
+          uptimeSeconds: getUptimeSeconds(),
           history: [...old.history.slice(-29), cpu]
         };
       });
