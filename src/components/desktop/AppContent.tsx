@@ -1474,10 +1474,10 @@ function ServerMonitor() {
   const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
   const hardware=hardwareProfile;
   const cards=[
-    {label:"CPU load",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
-    {label:"Memory",value:metrics.ram,unit:"%",icon:Activity,color:"violet"},
-    {label:"Storage",value:metrics.ssd,unit:"%",icon:HardDrive,color:"amber"},
-    {label:"GPU load",value:metrics.gpu,unit:"%",icon:Radio,color:"cyan"}
+    {label:"CPU LOAD",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
+    {label:"RAM LOAD",value:metrics.ram,unit:"%",icon:MemoryStick,color:"violet"},
+    {label:"GPU LOAD",value:metrics.gpu,unit:"%",icon:Radio,color:"cyan"},
+    {label:"SSD USAGE",value:metrics.ssd,unit:"%",icon:HardDrive,color:"amber"}
   ];
   return <div className="monitor-page">
     <div className="monitor-banner"><div><h3>System telemetry</h3><p>Hardware performance overview and environment readings</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
