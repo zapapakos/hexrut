@@ -195,8 +195,47 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
       <div className="profile-footnote"><ShieldCheck size={13}/> Public alias: <strong>{alias}</strong><span>Private name is intentionally blurred.</span></div>
     </div>;
   }
-  if(appId==="experience") return <div className="app-page"><PanelTitle eyebrow="PORTFOLIO / EXPERIENCE" title="Experience & skills." description="A timeline of learning, building and experimentation."/><div className="timeline-list">{["Application development · Kotlin / Jetpack Compose","Web interface design · Next.js / TypeScript","System concepts · Desktop UI / dashboards"].map((x,i)=><div className="timeline-row" key={x}><span>{String(i+1).padStart(2,"0")}</span><div><strong>{x}</strong><small>Experience entry placeholder — edit from Admin</small></div></div>)}</div></div>;
-  if(appId==="contact") return <div className="app-page"><PanelTitle eyebrow="CONTACT / CONNECT" title="Let's connect." description="Choose a channel to start a conversation."/><div className="contact-option"><span><Mail size={19}/></span><div><strong>Email</strong><small>Add your public contact email in Admin settings.</small></div><ExternalLink size={16}/></div><div className="contact-option"><span><Github size={19}/></span><div><strong>GitHub</strong><small>github.com/zapapakos</small></div><ExternalLink size={16}/></div></div>;
+  if(appId==="experience") {
+    const journey=[
+      {year:"2012 – 2014",title:"Digital Beginnings & Gaming",category:"GAMING",icon:Gamepad2,tone:"red",description:"Began exploring computers through games, game settings and online communities. Curiosity grew around how games work, how systems behave and how to troubleshoot common issues.",tags:["Gaming","PC Setup","Troubleshooting"]},
+      {year:"2015 – 2017",title:"First Steps into Coding",category:"CODING",icon:Code2,tone:"gold",description:"Started exploring programming logic, simple scripts and small experiments. Learned through practice — testing ideas, fixing errors and understanding how digital tools are put together.",tags:["Programming Logic","Scripting","Problem Solving"]},
+      {year:"2018 – 2020",title:"Game Systems & Custom Tools",category:"GAMING / TOOLS",icon:Wrench,tone:"cyan",description:"Spent time exploring game configuration, utilities and customisation. Focused on understanding the technology behind the experience and using tools responsibly within game rules.",tags:["Game Utilities","Configuration","Technical Research"]},
+      {year:"2021 – 2023",title:"Application & Android Projects",category:"CODING",icon:Smartphone,tone:"gold",description:"Moved into building practical applications and interfaces. Explored Android Studio, Kotlin and Jetpack Compose, including app layouts, calculation logic, editable databases and workshop tools.",tags:["Android Studio","Kotlin","Jetpack Compose","UI Design"]},
+      {year:"2024 – PRESENT",title:"Web Systems & Ethical Hacking",category:"CODING / SECURITY",icon:ShieldCheck,tone:"red",description:"Expanding into web development, desktop-style environments, overlays, OCR concepts and data tools. Continuing to learn cybersecurity and ethical hacking through legal test labs, defensive security fundamentals and systems where permission is granted.",tags:["Next.js","TypeScript","Desktop UI","OCR & Detection","Cybersecurity","Ethical Hacking"]}
+    ];
+    const tracks=[
+      {title:"Coding",detail:"Apps · Web · Desktop tools",icon:Code2,tone:"gold"},
+      {title:"Gaming",detail:"Game systems · Utilities · Optimisation",icon:Gamepad2,tone:"cyan"},
+      {title:"Ethical Hacking",detail:"Security learning · Legal test labs",icon:ShieldCheck,tone:"red"}
+    ];
+    return <div className="app-page experience-page">
+      <PanelTitle eyebrow="JOURNEY / EXPERIENCE" title="My Journey." description="A self-driven journey through coding, gaming and ethical security exploration — from 2012 to today."/>
+      <section className="experience-intro">
+        <div className="experience-start"><small>STARTED IN</small><strong>2012</strong><span>Still learning. Still building.</span></div>
+        <div className="experience-intro-copy"><span>PERSONAL LEARNING JOURNEY</span><h3>Curiosity turns into things you can build.</h3><p>From gaming and computer exploration to coding projects, useful tools and responsible security learning.</p></div>
+      </section>
+      <div className="experience-track-grid">
+        {tracks.map(track=>{const Icon=track.icon;return <div className={"experience-track "+track.tone} key={track.title}><span><Icon size={20}/></span><div><strong>{track.title}</strong><small>{track.detail}</small></div></div>;})}
+      </div>
+      <section className="experience-timeline">
+        <div className="experience-timeline-heading"><div><span>2012 — NOW</span><h3>Milestones</h3></div><b>5 CHAPTERS</b></div>
+        <div className="experience-timeline-list">
+          {journey.map((item,index)=>{const Icon=item.icon;return <article className={"experience-entry "+item.tone} key={item.year}>
+            <div className="experience-marker"><Icon size={17}/></div>
+            <div className="experience-entry-body">
+              <div className="experience-entry-meta"><span>{item.year}</span><b>{item.category}</b></div>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+              <div className="experience-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+            </div>
+            <small className="experience-step">{String(index+1).padStart(2,"0")}</small>
+          </article>;})}
+        </div>
+      </section>
+      <p className="experience-note"><ShieldCheck size={14}/> Ethical hacking means learning and testing only in systems you own or have clear permission to assess.</p>
+    </div>;
+  }
+  if(appId==="contact") return <div className="app-page"><PanelTitle eyebrow="CONTACT / CONNECT" title="Let's connect." description="Choose a channel to start a conversation."/><div className="contact-option"><span><Mail size={19}/></span><div><strong>Email</strong><small>Add your public contact email in Admin settings.</small></div><ExternalLink size={16}/></div><div className="contact-option"><span><Github size={19}/></span><div><strong>GitHub</strong><small aria-label="GitHub address left blank">&nbsp;</small></div></div></div>;
   if(appId==="notes") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / NOTES" title="A space for thoughts." description="A quick scratchpad for ideas and reminders."/><textarea className="notes-editor" value={note} onChange={e=>setNote(e.target.value)} /><p className="content-note">Notes are currently held in this open window only.</p></div>;
   if(appId==="music") return <div className="app-page media-center"><div className="album-placeholder"><Activity size={42}/></div><PanelTitle eyebrow="PERSONAL / MUSIC" title="Your listening space." description="A calm place for your favourite tracks."/><button className="app-primary" onClick={()=>setPlaying(v=>!v)}>{playing?"Pause preview":"Play visual preview"}</button><small>{playing?"Visual playback state only. No audio is streamed.":"No track selected."}</small></div>;
   if(appId==="calendar") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / CALENDAR" title="Your calendar." description="Keep track of dates and milestones."/><div className="calendar-preview"><CalendarDays size={30}/><strong>{new Date().toLocaleDateString(undefined,{month:"long",year:"numeric"})}</strong><div className="calendar-days">{["M","T","W","T","F","S","S"].map((d,i)=><b key={i}>{d}</b>)}{Array.from({length:35},(_,i)=><span className={i+1===new Date().getDate()?"today":""} key={i}>{(i+1)<=31?(i+1):""}</span>)}</div></div></div>;
