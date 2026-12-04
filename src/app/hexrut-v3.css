@@ -1469,3 +1469,85 @@ button{cursor:pointer}
   .profile-interest-list>span{font-size:8px;padding:6px 8px}
   .profile-footnote>span{margin-left:0}
 }
+
+
+
+/* Experience timeline — coding, gaming and ethical security journey */
+.experience-page>.app-panel-title{margin-bottom:15px}
+.experience-intro{
+  display:grid;
+  grid-template-columns:125px minmax(0,1fr);
+  gap:16px;
+  align-items:center;
+  padding:15px 17px;
+  border:1px solid rgba(238,174,74,.42);
+  border-radius:13px;
+  background:radial-gradient(ellipse at 0% 100%,rgba(203,40,55,.2),transparent 48%),linear-gradient(110deg,rgba(49,24,35,.96),rgba(15,37,45,.95));
+}
+.experience-start{display:flex;flex-direction:column;gap:3px;padding-right:13px;border-right:1px solid rgba(236,174,77,.25)}
+.experience-start small,.experience-intro-copy>span{color:#e9b65e;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.experience-start strong{color:#fff1dd;font:800 32px/1 Manrope;letter-spacing:-1px}
+.experience-start span{color:#bcae9f;font-size:8px;line-height:1.4}
+.experience-intro-copy h3{margin:4px 0;color:#fff1e4;font:700 17px Manrope;line-height:1.25}
+.experience-intro-copy p{margin:0;color:#c8bcb5;font-size:10px;line-height:1.6}
+.experience-track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:11px 0 14px}
+.experience-track{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid rgba(232,171,77,.28);border-radius:10px;background:linear-gradient(135deg,rgba(49,27,36,.9),rgba(15,31,40,.94))}
+.experience-track>span{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid rgba(228,172,77,.3);border-radius:9px;background:rgba(191,112,41,.12);color:#f3bd5d}
+.experience-track.cyan>span{border-color:rgba(82,207,221,.35);background:rgba(32,139,159,.16);color:#5fd8e8}
+.experience-track.red>span{border-color:rgba(239,99,105,.34);background:rgba(183,42,56,.16);color:#f47778}
+.experience-track>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.experience-track strong{color:#fff0e2;font-size:10px}
+.experience-track small{color:#b7aaa3;font-size:8px;line-height:1.35}
+.experience-timeline{padding:14px 15px;border:1px solid rgba(232,171,77,.3);border-radius:13px;background:linear-gradient(145deg,rgba(35,25,34,.95),rgba(15,29,38,.96))}
+.experience-timeline-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.experience-timeline-heading>div{display:flex;flex-direction:column;gap:3px}
+.experience-timeline-heading span{color:#e9b65e;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.experience-timeline-heading h3{margin:0;color:#fff1e4;font:700 16px Manrope}
+.experience-timeline-heading>b{padding:5px 7px;border:1px solid rgba(238,174,74,.3);border-radius:6px;color:#f2c36e;font-size:7px;letter-spacing:.8px}
+.experience-timeline-list{position:relative;display:flex;flex-direction:column;gap:0}
+.experience-timeline-list:before{content:"";position:absolute;top:17px;bottom:18px;left:16px;width:1px;background:linear-gradient(to bottom,rgba(232,79,76,.65),rgba(239,181,77,.55),rgba(69,197,218,.55))}
+.experience-entry{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 22px;gap:10px;padding:7px 0 13px}
+.experience-marker{position:relative;z-index:1;display:grid;place-items:center;width:33px;height:33px;border:1px solid rgba(238,174,74,.38);border-radius:10px;background:#211922;color:#f0b951;box-shadow:0 0 0 4px rgba(15,21,29,.86)}
+.experience-entry.cyan .experience-marker{border-color:rgba(76,207,223,.43);color:#62d8e8}
+.experience-entry.red .experience-marker{border-color:rgba(239,96,100,.43);color:#f47778}
+.experience-entry-body{min-width:0;padding:1px 0 2px}
+.experience-entry-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.experience-entry-meta span{color:#f1c269;font-size:8px;font-weight:900;letter-spacing:.7px}
+.experience-entry-meta b{padding:3px 5px;border:1px solid rgba(232,171,77,.2);border-radius:5px;color:#d6b895;font-size:6px;letter-spacing:.7px}
+.experience-entry h4{margin:5px 0;color:#fff0e3;font:700 12px Manrope}
+.experience-entry p{margin:0;color:#c2b6b0;font-size:9px;line-height:1.65}
+.experience-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.experience-tags span{padding:4px 6px;border:1px solid rgba(88,195,211,.2);border-radius:5px;background:rgba(16,118,139,.09);color:#9dd8dc;font-size:7px}
+.experience-step{padding-top:2px;color:#8e827e;font:800 9px Manrope}
+.experience-note{display:flex;align-items:flex-start;gap:7px;margin:11px 1px 0;color:#b8aca4;font-size:8px;line-height:1.55}
+.experience-note svg{flex:none;color:#68d5e5}
+@media(max-width:760px){
+  .experience-intro{grid-template-columns:83px minmax(0,1fr);gap:11px;padding:12px}
+  .experience-start{padding-right:9px}
+  .experience-start strong{font-size:27px}
+  .experience-intro-copy h3{font-size:14px}
+  .experience-intro-copy p{font-size:9px}
+  .experience-track-grid{grid-template-columns:1fr;gap:7px}
+  .experience-track{padding:8px}
+  .experience-track small{font-size:8px}
+  .experience-timeline{padding:11px}
+  .experience-entry{grid-template-columns:30px minmax(0,1fr) 17px;gap:8px}
+  .experience-marker{width:29px;height:29px}
+  .experience-timeline-list:before{left:14px}
+  .experience-entry h4{font-size:11px}
+  .experience-entry p{font-size:9px}
+  .experience-tags span{font-size:7px}
+}
+@media(max-width:420px){
+  .experience-intro{grid-template-columns:1fr}
+  .experience-start{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;border-right:0;border-bottom:1px solid rgba(236,174,77,.25);padding:0 0 8px}
+  .experience-start small{grid-column:1/-1}
+  .experience-start strong{font-size:24px}
+  .experience-start span{font-size:8px}
+  .experience-entry{grid-template-columns:27px minmax(0,1fr);gap:7px}
+  .experience-step{display:none}
+  .experience-marker{width:26px;height:26px}
+  .experience-timeline-list:before{left:12px}
+  .experience-entry p{font-size:8px}
+  .experience-entry-meta span{font-size:7px}
+}
