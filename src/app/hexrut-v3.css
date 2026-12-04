@@ -757,3 +757,64 @@ button{cursor:pointer}
 @media(max-width:760px){
   .server-side-panel{display:none}
 }
+
+
+/* Full Server Monitor hardware inventory */
+.monitor-hardware-card{
+  margin:12px 0;
+  padding:16px;
+  border:1px solid rgba(132,171,239,.19);
+  border-radius:13px;
+  background:linear-gradient(125deg,rgba(28,45,72,.8),rgba(22,27,51,.78));
+}
+.monitor-hardware-heading{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:13px;
+}
+.monitor-hardware-heading>div{display:flex;flex-direction:column;gap:5px}
+.monitor-hardware-heading>div>span{color:#8db4e8;font-size:8px;font-weight:900;letter-spacing:1.35px}
+.monitor-hardware-heading h3{margin:0;color:#f0f5ff;font:600 16px Manrope;letter-spacing:-.4px}
+.monitor-hardware-heading>b{
+  flex:none;
+  padding:6px 8px;
+  border:1px solid rgba(174,225,112,.21);
+  border-radius:6px;
+  background:rgba(147,205,78,.08);
+  color:#c4eb94;
+  font-size:7px;
+  letter-spacing:.7px;
+}
+.monitor-hardware-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.monitor-hardware-item{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+  padding:10px;
+  border:1px solid rgba(151,180,239,.12);
+  border-radius:9px;
+  background:rgba(7,13,24,.35);
+}
+.monitor-hardware-item>span{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:28px;
+  height:28px;
+  border:1px solid rgba(136,177,245,.2);
+  border-radius:8px;
+  background:rgba(82,133,213,.1);
+  color:#9bc5ff;
+}
+.monitor-hardware-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.monitor-hardware-item small{color:#839bbd;font-size:7px;font-weight:900;letter-spacing:.8px}
+.monitor-hardware-item strong{overflow:hidden;color:#edf4ff;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.monitor-hardware-item em{overflow:hidden;color:#8799b4;font-size:8px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){
+ .monitor-hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .monitor-hardware-heading h3{font-size:14px}
+ .monitor-hardware-item strong{font-size:8px}
+}
