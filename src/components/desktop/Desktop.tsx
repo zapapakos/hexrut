@@ -339,7 +339,7 @@ export default function Desktop() {
           <button className="rail-item" onClick={() => openApp(apps.find(app => app.id === "settings")!)}><Settings2 size={17} /><span>Settings</span></button>
           <div className="rail-spacer" />
           <div className="rail-profile">
-            <div className="profile-orb">Z</div><div><strong>HEXRUT USER</strong><small>Personal workspace</small></div>
+            <div className="profile-orb">Z</div><div><strong>hexrut USER</strong><small>Personal workspace</small></div>
           </div>
         </aside>
 
