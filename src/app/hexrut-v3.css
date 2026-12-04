@@ -330,7 +330,7 @@ button{cursor:pointer}
 .admin-empty strong{color:#d9e5f7;font-size:10px}
 .admin-empty span{max-width:340px;color:#8192ab;font-size:8px;line-height:1.6}
 .admin-log-toolbar{display:flex;align-items:center;justify-content:space-between;color:#8ea2c0;font-size:8px}
-.visitor-log{display:grid;grid-template-columns:1.3fr 1.2fr .8fr 1fr;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:9px;background:rgba(19,29,47,.65)}
+.visitor-log{display:grid;grid-template-columns:1.1fr 1.1fr .8fr .7fr 1fr;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:9px;background:rgba(19,29,47,.65)}
 .visitor-log strong{font-size:9px;color:#cfe1ff}
 .visitor-log span,.visitor-log small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8da0bc;font-size:8px}
 .admin-loading{display:grid;place-items:center;min-height:100svh;background:#0a0f19;color:#b7c9e5;font-size:11px}
