@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
+  Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Tv, Code, Shield, BookOpen,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
   Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
@@ -733,6 +733,49 @@ function getExplorerContents(path:string[]):ExplorerEntry[] {
   }
   return items;
 }
+function getExplorerIcon(item:ExplorerEntry) {
+  if(item.kind==="folder"){
+    if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return Film;
+    if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
+    if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return Code;
+    if(item.id==="hacking"||item.id.startsWith("hack-"))return Shield;
+    if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
+    return Folder;
+  }
+  const n=item.name.toLowerCase();
+  if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return Captions;
+  if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return Film;
+  if(n.endsWith(".mp3")||n.endsWith(".aac")||n.endsWith(".wav")||n.endsWith(".m3u8"))return Radio;
+  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js")||n.endsWith(".json"))return Code;
+  return FileText;
+}
+function getExplorerIconTone(item:ExplorerEntry) {
+  if(item.kind==="folder"){
+    if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return "movie";
+    if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return "game";
+    if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return "code";
+    if(item.id==="hacking"||item.id.startsWith("hack-"))return "security";
+    return "folder";
+  }
+  const n=item.name.toLowerCase();
+  if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return "subtitle";
+  if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return "movie";
+  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js"))return "code";
+  return "file";
+}
+function ExplorerEmptyState({folder}:{folder:ExplorerFolderEntry|null}) {
+  const Icon=folder?getExplorerIcon(folder):FolderOpen;
+  const isMovie=folder?.id.startsWith("movie-")||folder?.id==="movies";
+  const isGame=folder?.id.startsWith("ronw-")||folder?.id==="online-ragnarok-new-world";
+  const isCode=folder?.id.startsWith("source-")||folder?.id.startsWith("android-")||folder?.id.startsWith("windows-");
+  const caption=isMovie?"MOVIE ARCHIVE":isGame?"GAME DIRECTORY":isCode?"SOURCE WORKSPACE":"FOLDER DIRECTORY";
+  const detail=isMovie?"Movie artwork, video and subtitle listings can be organised here.":isGame?"This folder is ready for game resources and client assets.":isCode?"Project files and source modules will appear in this workspace.":"This folder is ready for its contents.";
+  return <div className={"explorer-empty-state "+(isMovie?"is-movie":isGame?"is-game":isCode?"is-code":"")}>
+    <div className="explorer-empty-emblem"><span/><Icon size={34}/><i/></div>
+    <b>{caption}</b><strong>{folder?.name||"This PC"}</strong><p>{detail}</p>
+    <small>HEX / DIRECTORY</small>
+  </div>;
+}
 function FileExplorer(){
   const [path,setPath]=useState<string[]>([]);
   const [query,setQuery]=useState("");
@@ -757,19 +800,21 @@ function FileExplorer(){
     </div>
     {currentFolder&&<div className="explorer-folder-heading"><FolderOpen size={16}/><div><strong>{currentFolder.name}</strong><small>{currentFolder.description}</small></div></div>}
     <div className="explorer-grid">
-      {filtered.map(item=>item.kind==="folder"?
-        <button type="button" className="explorer-entry explorer-folder" key={item.id} onClick={()=>{setPath([...path,item.id]);setQuery("");}}>
-          <span className="explorer-entry-icon folder"><Folder size={20}/></span>
-          <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.description}</small><em>{item.children.filter(child=>child.kind==="folder").length} folders · {item.children.filter(child=>child.kind==="file").length} files</em></span>
-          <ChevronRight className="explorer-entry-arrow" size={15}/>
-        </button>:
-        <div className="explorer-entry explorer-file" key={item.id} aria-disabled="true" title="File listing only — opening is disabled">
-          <span className="explorer-entry-icon file"><FileText size={19}/></span>
-          <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.detail}</small><em>LIST ONLY · PREVIEW DISABLED</em></span>
-          <span className="explorer-file-lock">LOCKED</span>
-        </div>
-      )}
-      {filtered.length===0&&<div className="explorer-empty"><FolderOpen size={25}/><strong>No matching items</strong><span>Try another search in this folder.</span></div>}
+      {filtered.map(item=>{
+        const Icon=getExplorerIcon(item);
+        return item.kind==="folder"?
+          <button type="button" className="explorer-entry explorer-folder" key={item.id} onClick={()=>{setPath([...path,item.id]);setQuery("");}}>
+            <span className={"explorer-entry-icon folder tone-"+getExplorerIconTone(item)}><Icon size={20}/></span>
+            <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.description}</small><em>{item.children.filter(child=>child.kind==="folder").length} folders · {item.children.filter(child=>child.kind==="file").length} files</em></span>
+            <ChevronRight className="explorer-entry-arrow" size={15}/>
+          </button>:
+          <div className="explorer-entry explorer-file" key={item.id} aria-disabled="true" title="File listing only — opening is disabled">
+            <span className={"explorer-entry-icon file tone-"+getExplorerIconTone(item)}><Icon size={19}/></span>
+            <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.detail}</small><em>LIST ONLY · PREVIEW DISABLED</em></span>
+            <span className="explorer-file-lock">LOCKED</span>
+          </div>;
+      })}
+      {filtered.length===0&&(query.trim()?<div className="explorer-empty"><Search size={25}/><strong>No matching items</strong><span>Try another search in this folder.</span></div>:<ExplorerEmptyState folder={currentFolder}/>)}
     </div>
     <div className="explorer-footer"><span><Folder size={13}/> FOLDER NAVIGATION ENABLED</span><span><ShieldCheck size={13}/> FILE OPENING DISABLED</span></div>
   </div>;
