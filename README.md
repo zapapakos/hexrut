@@ -1,22 +1,35 @@
-# HEXRUT OS — Phase 2.1 (Window Manager Fix)
+# HEXRUT OS — Phase 2.2
 
-This patch repairs the desktop window manager implementation.
+A personal desktop-style web workspace built with Next.js, React, TypeScript and Tailwind CSS.
 
-## Apply the patch
-1. Replace `src/components/desktop/Desktop.tsx` with the file in this package.
-2. Copy the contents of `src/app/phase2-window-manager.css` to the **bottom** of `src/app/globals.css`.
-3. Save all files.
-4. Stop the dev server with `Ctrl+C`.
-5. Run `npm run dev` and hard-refresh the browser with `Ctrl+Shift+R`.
+## Included in this phase
 
-No new npm packages are required.
+- Interactive File Explorer with folder navigation, search and list/grid view.
+- Games directory samples with a realistic game structure: Binaries, Config, Controller, Settings, Data, Screenshots and Logs.
+- Movies library with genre filters, poster-style cards, year/quality metadata and a selected-title information panel.
+- Hacking & Cybersecurity defensive workspace with 12 subject folders, audit worksheets, report templates and read-only helper scripts.
+- File preview and download for starter text, CSV, JSON, Python, Bash and PowerShell samples.
+- My Journey timeline with nine chapters beginning in 2009 and continuing through 2026.
+- Responsive sizing for narrower desktop and mobile screens.
 
-## Retest
-- Open My Profile, My Projects and Notes: all three should remain open.
-- Drag each window by its title bar.
-- Resize from the lower-right corner.
-- Minimize an app; its icon appears in the dock. Click it to restore.
-- Maximize and restore.
-- Close one app without closing the others.
+## Run locally
 
-This patch only repairs window management. Application contents remain placeholders. Admin authentication and private data are not part of this phase.
+1. Install dependencies with npm install.
+2. Start the development server with npm run dev.
+3. Open the local address shown by Next.js.
+4. For a production check, run npm run build.
+
+No additional packages were added for these app panels.
+
+## Notes about the sample library
+
+The Games folder entries are illustrative directory records, not actual installed game binaries. The Movies panel is a sample catalogue; no movie files or streaming links are bundled.
+
+The Hacking & Cybersecurity area is designed for defensive learning and authorized system administration. Helper scripts are intended for local, read-only inventory and configuration review. Use them only on systems you own or have explicit permission to assess. Do not store passwords, API keys, private keys or recovery codes in the workspace.
+
+## Main components
+
+- src/components/desktop/Desktop.tsx
+- src/components/desktop/FileExplorer.tsx
+- src/components/desktop/JourneyPanel.tsx
+- src/app/globals.css
