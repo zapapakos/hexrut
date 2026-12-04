@@ -1938,6 +1938,11 @@ function getExplorerContents(path:string[]):ExplorerEntry[] {
 function getExplorerIcon(item:ExplorerEntry) {
   if(item.kind==="folder"){
     if(item.id.startsWith("games-android"))return Smartphone;
+    if(item.id.startsWith("source-language-kotlin-android"))return Smartphone;
+    if(item.id.startsWith("source-language-sql-data"))return HardDrive;
+    if(item.id.startsWith("source-language-embedded-c"))return Cpu;
+    if(item.id.startsWith("source-language-shell-automation"))return Code2;
+    if(item.id.startsWith("source-language-"))return Code;
     if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
     if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return Film;
     if(item.id.startsWith("game-dir-")||item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
@@ -1951,7 +1956,16 @@ function getExplorerIcon(item:ExplorerEntry) {
   if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return Captions;
   if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return Film;
   if(n.endsWith(".mp3")||n.endsWith(".aac")||n.endsWith(".wav")||n.endsWith(".m3u8"))return Radio;
-  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js")||n.endsWith(".json")||n.endsWith(".xml")||n.endsWith(".ini")||n.endsWith(".vdf")||n.endsWith(".acf")||n.endsWith(".manifest"))return Code;
+  const sourceExtensions=[
+    ".kt",".kts",".java",".gradle",".cs",".csproj",".sln",".props",".targets",".xaml",
+    ".cpp",".cc",".cxx",".hpp",".hh",".h",".c",".cmake",".py",".pyi",".pyx",
+    ".ts",".tsx",".mts",".cts",".js",".jsx",".mjs",".cjs",".vue",".php",".blade.php",
+    ".go",".rs",".toml",".yaml",".yml",".sql",".dart",".swift",".ps1",".psm1",".psd1",
+    ".sh",".bash",".zsh",".bat",".cmd",".xml",".json",".jsonc",".ini",".cfg",".conf",
+    ".vdf",".acf",".manifest",".properties",".plist",".gradle.kts",".mk",".make",
+    ".proto",".graphql",".gql",".html",".css",".scss",".sass",".less",".mdx"
+  ];
+  if(sourceExtensions.some(ext=>n.endsWith(ext)))return Code;
   if(n.endsWith(".dll")||n.endsWith(".so")||n.endsWith(".pak")||n.endsWith(".ucas")||n.endsWith(".utoc")||n.endsWith(".obb"))return FileText;
   return FileText;
 }
@@ -1972,7 +1986,17 @@ function getExplorerIconTone(item:ExplorerEntry) {
   if(n.endsWith(".dll")||n.endsWith(".so")||n.endsWith(".pak")||n.endsWith(".ucas")||n.endsWith(".utoc"))return "game-binary";
   if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return "subtitle";
   if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return "movie";
-  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js"))return "code";
+  if(n.endsWith(".exe"))return "game-windows";
+  if(n.endsWith(".dll")||n.endsWith(".so")||n.endsWith(".pak")||n.endsWith(".ucas")||n.endsWith(".utoc"))return "game-binary";
+  if([
+    ".kt",".kts",".java",".gradle",".cs",".csproj",".sln",".props",".targets",".xaml",
+    ".cpp",".cc",".cxx",".hpp",".hh",".h",".c",".cmake",".py",".pyi",".pyx",
+    ".ts",".tsx",".mts",".cts",".js",".jsx",".mjs",".cjs",".vue",".php",".blade.php",
+    ".go",".rs",".toml",".yaml",".yml",".sql",".dart",".swift",".ps1",".psm1",".psd1",
+    ".sh",".bash",".zsh",".bat",".cmd",".xml",".json",".jsonc",".ini",".cfg",".conf",
+    ".vdf",".acf",".manifest",".properties",".plist",".gradle.kts",".mk",".make",
+    ".proto",".graphql",".gql",".html",".css",".scss",".sass",".less",".mdx"
+  ].some(ext=>n.endsWith(ext)))return "code";
   return "file";
 }
 function ExplorerEmptyState({folder}:{folder:ExplorerFolderEntry|null}) {
