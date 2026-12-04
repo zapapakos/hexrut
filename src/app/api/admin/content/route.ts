@@ -3,7 +3,7 @@ import { ADMIN_COOKIE, verifyAdminSession } from "@/lib/admin-auth";
 import { ensureDatabase } from "@/lib/db";
 export const runtime="nodejs";
 const defaults={
- profile:{displayName:"HEXRUT",headline:"A space to make things happen.",bio:"Welcome to my personal digital workspace.",email:"",links:[]},
+ profile:{displayName:"hexrut",alias:"hexrut",fakeName:"msms sgafrdjjalh bbj mhds rjslt",headline:"Digital tools · Apps · Systems",bio:"I enjoy exploring technology and building practical digital tools — from mobile apps and desktop utilities to motorcycle and gaming-related systems. I like clean interfaces, useful features and solutions that make everyday tasks easier.",email:"",links:[]},
  theme:{accent:"blue",background:"midnight",glass:true},
  media:[]
 };
