@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureDatabase } from "@/lib/db";
 export const runtime = "nodejs";
+const submissions = new Map<string,{count:number;resetAt:number}>();
+const WINDOW_MS=30*60*1000;
+const MAX_SUBMISSIONS=5;
 
 export async function GET() {
   try {
@@ -14,6 +17,10 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const ip=(request.headers.get("cf-connecting-ip")||request.headers.get("x-real-ip")||(request.headers.get("x-forwarded-for")||"unknown").split(",")[0]).trim();
+  const now=Date.now();
+  const current=submissions.get(ip);
+  if(current&&current.resetAt>now&&current.count>=MAX_SUBMISSIONS)return NextResponse.json({error:"Terlalu banyak kiriman. Cuba semula kemudian."},{status:429});
   try {
     const body = await request.json();
     if (typeof body.website === "string" && body.website.trim()) return NextResponse.json({ ok: true });
@@ -23,6 +30,8 @@ export async function POST(request: NextRequest) {
     const db = await ensureDatabase();
     if (!db) return NextResponse.json({ error: "Guestbook belum disambungkan. Tetapkan DATABASE_URL dahulu." }, { status: 503 });
     await db.query("INSERT INTO hexrut_guestbook(name,message,status) VALUES($1,$2,'pending')",[name,message]);
+    const entry=current&&current.resetAt>now?current:{count:0,resetAt:now+WINDOW_MS};
+    entry.count+=1;submissions.set(ip,entry);
     return NextResponse.json({ ok: true, status: "pending" }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Tidak dapat menyimpan mesej." }, { status: 503 });
