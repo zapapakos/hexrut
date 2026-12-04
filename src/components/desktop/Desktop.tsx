@@ -250,12 +250,12 @@ export default function Desktop() {
           <div className="welcome-panel">
             <div className="welcome-copy">
               <span className="eyebrow"><Sparkles size={13} /> YOUR DIGITAL ENVIRONMENT</span>
-              <h1>A space to<br /><span>make things happen.</span></h1>
-              <p>Welcome to hexrut OS. Your personal digital workspace for ideas and everything you create.</p>
+              <h1>Your digital space.<br /><span>Made for what matters.</span></h1>
+              <p>Everything you need in one place — your applications, tools and personal workspace, designed around the way you work.</p>
               <button className="primary-action" onClick={() => setLauncher(true)}><LayoutGrid size={17} /> Explore applications <span>↗</span></button>
             </div>
             <div className="welcome-visual" aria-hidden="true">
-              <div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit-core"><span>H</span></div>
+              <div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit-core" />
               <div className="orbit-tag tag-a"><Activity size={15} /> ACTIVE</div>
               <div className="orbit-tag tag-b"><ShieldCheck size={15} /> SECURE SPACE</div>
               <div className="orbit-tag tag-c"><Cpu size={15} /> SYSTEM READY</div>
