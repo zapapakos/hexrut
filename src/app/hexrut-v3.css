@@ -3384,3 +3384,33 @@ button{cursor:pointer}
     grid-template-columns:minmax(0,1fr) !important;
   }
 }
+
+
+/* Distinctive device-name typography for the PC identity. */
+.pc-device-name{
+  display:block;
+  max-width:100%;
+  color:#ffe3b8 !important;
+  font-family:"Manrope",sans-serif !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  letter-spacing:.18px !important;
+  line-height:1.28 !important;
+  text-shadow:0 1px 10px rgba(236,177,91,.12);
+  overflow-wrap:anywhere;
+}
+.home-server-rig .pc-device-name{
+  font-size:12px !important;
+}
+.server-rig-copy .pc-device-name{
+  font-size:12px !important;
+}
+.monitor-hardware-heading .pc-device-name{
+  font-size:15px !important;
+  font-weight:800 !important;
+  letter-spacing:.22px !important;
+}
+@media(max-width:760px){
+  .pc-device-name{font-size:11px !important}
+  .monitor-hardware-heading .pc-device-name{font-size:14px !important}
+}
