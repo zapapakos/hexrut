@@ -1,4 +1,4 @@
-/* HEXRUT OS v3 — premium desktop */
+/* hexrut OS v3 — premium desktop */
 :root{--bg:#080b12;--panel:#111724;--panel-2:#151e2e;--line:rgba(172,194,230,.13);--muted:#8c9ab0;--text:#f4f7ff;--blue:#55a9ff;--violet:#a78bfa;--cyan:#5ee7f4;--green:#55d6a4;--amber:#ffc36c;--pink:#fb8bbd;--shadow:0 28px 80px rgba(0,0,0,.48)}
 html,body{background:var(--bg)!important;color:var(--text);overflow:hidden}
 button,input,textarea{font:inherit}
@@ -150,7 +150,8 @@ button{cursor:pointer}
 .window-heading>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .window-app-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid currentColor;border-radius:8px;background:rgba(255,255,255,.045)}
 .window-drag-hint{justify-self:end;color:#7a8ca7;pointer-events:none}
-.window-content{flex:1;min-height:0;overflow:auto;padding:22px;background:radial-gradient(ellipse at 80% 0%,rgba(70,105,196,.08),transparent 50%),#0d1421}
+.window-content{display:block;flex:1;min-width:0;min-height:0;overflow:auto;padding:22px;text-align:left;background:radial-gradient(ellipse at 80% 0%,rgba(70,105,196,.08),transparent 50%),#0d1421}
+.window-content>.app-page{display:block;width:100%;min-width:0;text-align:left}
 .window-maximized{border-radius:12px}
 .resize-handle{position:absolute;right:2px;bottom:2px;z-index:2;display:grid;place-items:center;width:25px;height:25px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:#8798b4;cursor:nwse-resize;touch-action:none}
 .resize-handle:hover{background:rgba(255,255,255,.08);color:#dfeaff}
@@ -538,7 +539,7 @@ button{cursor:pointer}
 }
 
 
-/* HEXRUT OS readability pass — slightly larger global typography */
+/* hexrut OS readability pass — slightly larger global typography */
 .brand strong{font-size:13px}
 .brand small{font-size:12px}
 .system-pill{font-size:9px}
@@ -778,10 +779,12 @@ button{cursor:pointer}
 }
 .monitor-hardware-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .monitor-hardware-item small{color:#839bbd;font-size:7px;font-weight:900;letter-spacing:.8px}
-.monitor-hardware-item strong{overflow:hidden;color:#edf4ff;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
-.monitor-hardware-item em{overflow:hidden;color:#8799b4;font-size:8px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.monitor-hardware-item strong{color:#edf4ff;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+.monitor-hardware-item em{color:#8799b4;font-size:8px;font-style:normal;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:760px){
  .monitor-hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .monitor-hardware-heading h3{font-size:14px}
  .monitor-hardware-item strong{font-size:8px}
 }
+
+@media(max-width:1100px){.monitor-hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
