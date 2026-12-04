@@ -381,7 +381,6 @@ export default function Desktop() {
                   onClick={() => focusWindow(item.id)}>
                   <span className={"dock-app-icon accent-" + app.accent}><app.Icon size={17} /></span>
                   <span className="dock-app-label">{app.name}</span>
-                  <span className={"dock-state " + (minimized ? "state-minimized" : "state-open")}>{minimized ? "MINIMIZED" : "OPEN"}</span>
                 </button>
               );
             })}
