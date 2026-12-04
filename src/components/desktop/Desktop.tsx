@@ -56,10 +56,10 @@ function HomeServerShowcase() {
   const metrics = useTelemetry();
 
   const performance=[
-    {label:"CPU",value:metrics.cpu,icon:Cpu,tone:"red"},
-    {label:"DDR5 RAM",value:metrics.ram,icon:MemoryStick,tone:"gold"},
-    {label:"GPU",value:metrics.gpu,icon:Gauge,tone:"cyan"},
-    {label:"NVMe SSD",value:metrics.ssd,icon:HardDrive,tone:"red"}
+    {label:"CPU LOAD",value:metrics.cpu,icon:Cpu,tone:"red"},
+    {label:"RAM LOAD",value:metrics.ram,icon:MemoryStick,tone:"gold"},
+    {label:"GPU LOAD",value:metrics.gpu,icon:Gauge,tone:"cyan"},
+    {label:"SSD USAGE",value:metrics.ssd,icon:HardDrive,tone:"red"}
   ];
   const thermal=[
     {label:"CPU package",value:metrics.cpuTemp+"°C",icon:Thermometer},
@@ -67,7 +67,7 @@ function HomeServerShowcase() {
     {label:"GPU VRAM",value:metrics.vram.toFixed(1)+" / 16 GB",icon:MemoryStick},
     {label:"Case / radiator fans",value:metrics.fanRPM.toLocaleString()+" RPM",icon:Fan},
     {label:"AIO pump",value:metrics.pumpRPM.toLocaleString()+" RPM",icon:Droplets},
-    {label:"Network down / up",value:metrics.down+"/"+metrics.up+" Mbps",icon:ArrowDownUp},
+    {label:"Network down / up",value:metrics.download+"/"+metrics.upload+" Mbps",icon:ArrowDownUp},
     {label:"Telemetry engine",value:"ACTIVE",icon:Radio}
   ];
 
