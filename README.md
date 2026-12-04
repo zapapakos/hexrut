@@ -1,6 +1,6 @@
-# HEXRUT OS — Build 03.0
+# hexrut OS — Build 03.0
 
-HEXRUT OS is a browser-based personal desktop environment built with Next.js, React and TypeScript.
+hexrut OS is a browser-based personal desktop environment built with Next.js, React and TypeScript.
 
 ## Implemented in this branch
 
@@ -68,7 +68,7 @@ The database tables are created automatically by the API when `DATABASE_URL` is 
 
 ## Routes
 
-- `/` — public HEXRUT OS desktop
+- `/` — public hexrut OS desktop
 - `/admin/login` — administrator login
 - `/admin` — authenticated guestbook moderation and visitor log viewer
 - `/privacy` — visitor privacy notice
