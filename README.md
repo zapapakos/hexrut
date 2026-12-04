@@ -1,26 +1,90 @@
-# HEXRUT OS — Window Manager Integration Fix
+# HEXRUT OS — Build 03.0
 
-This branch normalizes the Phase 2.1 window manager stylesheet integration.
+HEXRUT OS is a browser-based personal desktop environment built with Next.js, React and TypeScript.
 
-## Changes
-- Loads `src/app/phase2-window-manager.css` once from `src/app/globals.css`.
-- Removes the duplicate window-manager CSS block from `globals.css`.
-- Keeps the close, minimize, and maximize/restore symbols visible in the red, yellow, and green traffic-light controls.
-- Uses pointer capture for more reliable drag and resize interactions.
-- Retains the existing multi-window implementation in `Desktop.tsx`.
+## Implemented in this branch
 
-## Run locally
+- Premium dark desktop with electric blue, violet, cyan, emerald, amber and rose accents.
+- Application Library, quick-access cards and workspace sidebar.
+- Multi-window manager: open multiple apps, focus, drag, resize, maximize/restore, close and minimize.
+- Minimized apps remain in the dock as clearly labelled **MINIMIZED** items and restore with one click.
+- Red / yellow / green window controls with their symbols centered inside each circle.
+- Server Monitor with changing **simulated visual values only**. It does not read physical or cloud hardware telemetry.
+- Guestbook submissions are stored as pending and only approved entries appear publicly.
+- Admin login uses server-side password verification and an HMAC-signed HttpOnly session cookie.
+- Visitor page-view tracking stores IP address, visit time, page path, user-agent, device category, approximate country when supplied by the host, referrer and a session identifier.
+- Visitor logs are admin-only, include a 90-day retention cleanup, and can be cleared by an administrator.
+- Public privacy notice at `/privacy`.
+
+## Requirements
+
+- Node.js 20+
+- PostgreSQL database
+- Admin credentials configured as environment variables
+
+## Configure environment
+
+Create a local `.env.local` file. Do not commit it.
+
+1. Set `DATABASE_URL` to your PostgreSQL connection string.
+2. Generate a password hash:
+
+   ```bash
+   node scripts/hash-admin-password.mjs 'a-long-unique-password'
+   ```
+
+   Copy the printed `HEXRUT_ADMIN_PASSWORD_HASH` value into `.env.local`.
+
+3. Generate a signing secret:
+
+   ```bash
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+   ```
+
+4. Add these values to `.env.local`:
+
+   ```env
+   DATABASE_URL=postgresql://...
+   HEXRUT_ADMIN_USERNAME=your-admin-username
+   HEXRUT_ADMIN_PASSWORD_HASH=salt:64-character-hash-value
+   HEXRUT_SESSION_SECRET=long-random-secret
+   ```
+
+In GitHub Codespaces, these can be supplied through repository or Codespaces Secrets. Restart the dev server after changing environment values.
+
+## Run
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Verify
-- Open My Profile, My Projects, and Notes at the same time.
-- Drag windows by their title bars.
-- Resize windows from the lower-right corner.
-- Minimize an app and restore it from the dock.
-- Maximize and restore a window.
-- Close one window without affecting the others.
+Open port 3000.
 
-The app content remains placeholders in this branch. Admin authentication, guestbook moderation, visitor/IP logging, and server-monitor simulation are not implemented by this window-manager fix.
+The database tables are created automatically by the API when `DATABASE_URL` is available. The application creates:
+
+- `hexrut_guestbook`
+- `hexrut_visitor_logs`
+
+## Routes
+
+- `/` — public HEXRUT OS desktop
+- `/admin/login` — administrator login
+- `/admin` — authenticated guestbook moderation and visitor log viewer
+- `/privacy` — visitor privacy notice
+
+## API
+
+- `POST /api/admin/login`, `GET /api/admin/session`, `POST /api/admin/logout`
+- `GET /api/guestbook`, `POST /api/guestbook`
+- `POST /api/visitor`
+- `GET/PATCH/DELETE /api/admin/guestbook`
+- `GET/DELETE /api/admin/visitors`
+
+## Important implementation notes
+
+- No admin username, password or signing secret is hard-coded.
+- Rate limiting for admin login and public guestbook submissions is process-local; a multi-instance production deployment should move rate-limit counters to a shared store such as Redis.
+- Visitor IP addresses are personal data. Keep the privacy notice visible, restrict database access, review applicable local privacy requirements, and configure a retention policy before publishing.
+- The Server Monitor is explicitly a UI simulation. All CPU, memory, GPU, storage, temperature, network and request values are generated for presentation only.
+- Profile, project, media and theme content-management tools remain a follow-up implementation; the visible desktop cards are currently starter content.
