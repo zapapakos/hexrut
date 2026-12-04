@@ -1,4 +1,5 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 const COOKIE_NAME = "hexrut_admin_session";
 const SESSION_SECONDS = 8 * 60 * 60;
@@ -9,10 +10,35 @@ function safeEqual(a: string, b: string) {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
+/**
+ * Read a secret at request time.
+ * OpenNext exposes Worker bindings through getCloudflareContext().env.
+ * Cloudflare also exposes runtime secrets on process.env when
+ * nodejs_compat_populate_process_env is enabled.
+ */
+function runtimeSetting(name: string): string | undefined {
+  try {
+    const context = getCloudflareContext();
+    const boundValue = (context.env as unknown as Record<string, unknown>)[name];
+    if (typeof boundValue === "string" && boundValue.length > 0) return boundValue;
+  } catch {
+    // The Cloudflare context is unavailable during ordinary local Node.js execution.
+  }
+
+  try {
+    const processValue = (process.env as Record<string, string | undefined>)[name];
+    if (typeof processValue === "string" && processValue.length > 0) return processValue;
+  } catch {
+    // Keep the caller's configuration check explicit and safe.
+  }
+
+  return undefined;
+}
+
 export function getAdminConfig() {
-  const username = process.env.HEXRUT_ADMIN_USERNAME;
-  const passwordHash = process.env.HEXRUT_ADMIN_PASSWORD_HASH;
-  const secret = process.env.HEXRUT_SESSION_SECRET;
+  const username = runtimeSetting("HEXRUT_ADMIN_USERNAME");
+  const passwordHash = runtimeSetting("HEXRUT_ADMIN_PASSWORD_HASH");
+  const secret = runtimeSetting("HEXRUT_SESSION_SECRET");
   if (!username || !passwordHash || !secret || secret.length < 32) return null;
   const [salt, hash] = passwordHash.split(":");
   if (!salt || !hash || !/^[a-f0-9]{128}$/i.test(hash)) return null;
