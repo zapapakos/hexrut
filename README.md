@@ -1,22 +1,90 @@
-# HEXRUT OS — Phase 2.1 (Window Manager Fix)
+# hexrut OS — Build 03.0
 
-This patch repairs the desktop window manager implementation.
+hexrut OS is a browser-based personal desktop environment built with Next.js, React and TypeScript.
 
-## Apply the patch
-1. Replace `src/components/desktop/Desktop.tsx` with the file in this package.
-2. Copy the contents of `src/app/phase2-window-manager.css` to the **bottom** of `src/app/globals.css`.
-3. Save all files.
-4. Stop the dev server with `Ctrl+C`.
-5. Run `npm run dev` and hard-refresh the browser with `Ctrl+Shift+R`.
+## Implemented in this branch
 
-No new npm packages are required.
+- Premium dark desktop with electric blue, violet, cyan, emerald, amber and rose accents.
+- Application Library, quick-access cards and workspace sidebar.
+- Multi-window manager: open multiple apps, focus, drag, resize, maximize/restore, close and minimize.
+- Minimized apps remain in the dock as clearly labelled **MINIMIZED** items and restore with one click.
+- Red / yellow / green window controls with their symbols centered inside each circle.
+- Server Monitor with changing **simulated visual values only**. It does not read physical or cloud hardware telemetry.
+- Guestbook submissions are stored as pending and only approved entries appear publicly.
+- Admin login uses server-side password verification and an HMAC-signed HttpOnly session cookie.
+- Visitor page-view tracking stores IP address, visit time, page path, user-agent, device category, approximate country when supplied by the host, referrer and a session identifier.
+- Visitor logs are admin-only, include IP, page, device, browser user-agent, country when supplied by the host, referrer and timestamp; 90-day retention cleanup and manual clearing are supported.\n- Admin can edit profile, theme and media URL lists through the secured content editor. Public profile and gallery panels read the saved settings.
+- Public privacy notice at `/privacy`.
 
-## Retest
-- Open My Profile, My Projects and Notes: all three should remain open.
-- Drag each window by its title bar.
-- Resize from the lower-right corner.
-- Minimize an app; its icon appears in the dock. Click it to restore.
-- Maximize and restore.
-- Close one app without closing the others.
+## Requirements
 
-This patch only repairs window management. Application contents remain placeholders. Admin authentication and private data are not part of this phase.
+- Node.js 20+
+- PostgreSQL database
+- Admin credentials configured as environment variables
+
+## Configure environment
+
+Create a local `.env.local` file. Do not commit it.
+
+1. Set `DATABASE_URL` to your PostgreSQL connection string.
+2. Generate a password hash:
+
+   ```bash
+   node scripts/hash-admin-password.mjs 'a-long-unique-password'
+   ```
+
+   Copy the printed `HEXRUT_ADMIN_PASSWORD_HASH` value into `.env.local`.
+
+3. Generate a signing secret:
+
+   ```bash
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+   ```
+
+4. Add these values to `.env.local`:
+
+   ```env
+   DATABASE_URL=postgresql://...
+   HEXRUT_ADMIN_USERNAME=your-admin-username
+   HEXRUT_ADMIN_PASSWORD_HASH=salt:64-character-hash-value
+   HEXRUT_SESSION_SECRET=long-random-secret
+   ```
+
+In GitHub Codespaces, these can be supplied through repository or Codespaces Secrets. Restart the dev server after changing environment values.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Open port 3000.
+
+The database tables are created automatically by the API when `DATABASE_URL` is available. The application creates:
+
+- `hexrut_guestbook`
+- `hexrut_visitor_logs`\n- `hexrut_site_content`
+
+## Routes
+
+- `/` — public hexrut OS desktop
+- `/admin/login` — administrator login
+- `/admin` — authenticated guestbook moderation and visitor log viewer
+- `/privacy` — visitor privacy notice
+
+## API
+
+- `POST /api/admin/login`, `GET /api/admin/session`, `POST /api/admin/logout`
+- `GET /api/guestbook`, `POST /api/guestbook`
+- `POST /api/visitor`
+- `GET/PATCH/DELETE /api/admin/guestbook`
+- `GET/DELETE /api/admin/visitors`
+
+## Important implementation notes
+
+- No admin username, password or signing secret is hard-coded.
+- Rate limiting for admin login and public guestbook submissions is process-local; a multi-instance production deployment should move rate-limit counters to a shared store such as Redis.
+- Visitor IP addresses are personal data. Keep the privacy notice visible, restrict database access, review applicable local privacy requirements, and configure a retention policy before publishing.
+- The Server Monitor is explicitly a UI simulation. All CPU, memory, GPU, storage, temperature, network and request values are generated for presentation only.
+- Content management uses JSON in Admin → Profile / Theme; media entries currently use externally hosted image URLs. Direct file uploads and cloud object storage are not connected yet.

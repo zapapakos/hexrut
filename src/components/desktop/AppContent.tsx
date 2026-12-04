@@ -1,0 +1,1349 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import {
+  Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Code, Shield,
+  Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
+  Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
+  Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
+  ArrowLeft, FileText, Folder, FolderOpen, Home, Search, Play, Pause, Volume2, VolumeX, Signal
+} from "lucide-react";
+
+type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
+type SiteSettings = {
+ profile?: {displayName?:string;alias?:string;fakeName?:string;headline?:string;bio?:string;email?:string;links?:{label:string;url:string}[]};
+ media?: {title?:string;url?:string;type?:string}[];
+ theme?: {accent?:string;background?:string;glass?:boolean};
+};
+
+
+type ExplorerFileEntry = {kind:"file";id:string;name:string;detail:string};
+type ExplorerFolderEntry = {kind:"folder";id:string;name:string;description:string;children:ExplorerEntry[]};
+type ExplorerEntry = ExplorerFileEntry | ExplorerFolderEntry;
+const explorerFile=(id:string,name:string,detail:string):ExplorerFileEntry=>({kind:"file",id,name,detail});
+const explorerFolder=(id:string,name:string,description:string,children:ExplorerEntry[]):ExplorerFolderEntry=>({kind:"folder",id,name,description,children});
+type MovieRecord={id:string;title:string;year:number;genre:string};
+const movieFolder=(m:MovieRecord):ExplorerFolderEntry=>explorerFolder("movie-"+m.id,m.title+" ("+m.year+")",m.year+" · "+m.genre+" · movie catalogue",[
+  explorerFile("movie-"+m.id+"-video",m.title+" ("+m.year+").mkv","Video catalogue entry · media file not included"),
+  explorerFile("movie-"+m.id+"-poster",m.title+" ("+m.year+")_poster.jpg","Poster listing · image file not included"),
+  explorerFile("movie-"+m.id+"-info","movie-info.nfo","Movie information listing"),
+  explorerFolder("movie-"+m.id+"-subtitles","Subtitles","Subtitle tracks listed by language",[
+    explorerFile("movie-"+m.id+"-en",m.title+" ("+m.year+").en.srt","English subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-ms",m.title+" ("+m.year+").ms.srt","Malay subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-id",m.title+" ("+m.year+").id.srt","Indonesian subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-zh",m.title+" ("+m.year+").zh.srt","Chinese subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-ass",m.title+" ("+m.year+").en.ass","Styled English subtitles · ASS")
+  ])
+]);
+const movieCollection=(id:string,name:string,description:string,rows:[string,string,number,string][]):ExplorerFolderEntry=>
+  explorerFolder(id,name,description,rows.map(([movieId,title,year,genre])=>movieFolder({id:movieId,title,year,genre})));
+type SecurityCatalogRow=[string,string,string];
+const securityFiles=(group:string,rows:SecurityCatalogRow[]):ExplorerEntry[]=>rows.map(([id,name,detail])=>explorerFile("hc-"+group+"-"+id,name,detail));
+const hackingCatalogue=explorerFolder("hacking","Hacking & Cybersecurity","Security learning catalogue · authorised labs, defensive analysis and incident response",[
+  explorerFolder("hack-basics","Cybersecurity Basics","Core security principles, privacy and safe computing",securityFiles("basics",[
+    ["fundamentals","Cybersecurity_Fundamentals.pdf","Security foundations and terminology"],["cia","CIA_Triad_Reference.txt","Confidentiality · Integrity · Availability"],["threat-model","Threat_Modelling_Workbook.docx","Identify assets, threats and mitigations"],["privacy","Privacy_Encryption_And_Data_Protection.pdf","Privacy, encryption and data protection"],["ethics","Responsible_Security_Research_Code.md","Ethics and responsible disclosure"],["glossary","Cybersecurity_Glossary_AZ.pdf","Security glossary and concepts"],["passwords","Password_Safety_Checklist.pdf","Unique passwords and password managers"],["mfa","Multi_Factor_Authentication_Guide.md","Protect accounts with MFA"]
+  ])),
+  explorerFolder("hack-labs","Ethical Hacking & Penetration Testing Labs","Written permission and isolated training systems only",securityFiles("labs",[
+    ["scope","Authorisation_And_Scope_Template.docx","Document ownership, written permission and test boundaries"],["rules","Isolated_Lab_Safety_Rules.pdf","Safe practice in a private lab"],["method","Penetration_Testing_Methodology_Overview.pdf","Assessment lifecycle and reporting"],["report","Vulnerability_Report_Template.docx","Responsible disclosure report template"],["topology","Private_Lab_Network_Diagram.drawio","Isolated training network layout"],["checklist","Before_Testing_Authorisation_Checklist.md","Confirm approved scope before testing"],["notes","Lab_Observation_Log.md","Record observations from owned lab systems"],["ctf","CTF_Challenge_Tracker.xlsx","Track legal capture-the-flag exercises"]
+  ])),
+  explorerFolder("hack-rat-malware","RAT & Malware Analysis","Remote-access trojans, spyware and malware · detection and safe investigation",[
+    explorerFolder("hack-rat-triage","RAT Detection & Triage","Recognise suspicious remote-control behaviour",securityFiles("rat",[
+      ["indicators","RAT_Behaviour_Indicators.md","Unexpected remote access, persistence and network indicators"],["triage","Remote_Access_Trojan_Triage_Checklist.pdf","Defensive triage checklist"],["processes","Suspicious_Process_Review_Notes.md","Review unknown processes and parent-child relationships"],["connections","Unexpected_Remote_Connection_Review.csv","Incident review template"],["containment","RAT_Containment_Runbook.md","Isolate affected devices and preserve evidence"],["accounts","Compromised_Account_Recovery.md","Revoke sessions and rotate credentials"]
+    ])),
+    explorerFolder("hack-malware-static","Static Malware Analysis","Inspect suspicious files without executing them",securityFiles("malstatic",[
+      ["hashes","File_Hash_And_Reputation_Report.csv","Record cryptographic hashes and reputation checks"],["pe","PE_Metadata_And_Signature_Review.pdf","Executable metadata and signature review"],["strings","Strings_And_Imports_Review.md","Static indicators and imported-function review"],["yara","Defensive_YARA_Rule_Template.yar","Template for defensive file detection"],["ioc","Malware_IOC_Collection_Template.json","Indicators of compromise record"],["apk","Android_APK_Static_Analysis_Notes.md","Review Android app permissions and package metadata"]
+    ])),
+    explorerFolder("hack-malware-families","Malware Families & Threat Notes","Threat research and defensive recognition",securityFiles("families",[
+      ["trojan","Trojan_And_Backdoor_Reference.pdf","Trojan and backdoor behaviour"],["spyware","Spyware_And_Stalkerware_Awareness.md","Detection and personal-device protection"],["ransomware","Ransomware_Indicators_And_Recovery.pdf","Recognise incidents and protect backups"],["rootkit","Rootkit_Detection_Concepts.md","Host integrity and rootkit warning signs"],["botnet","Botnet_Traffic_Indicators.md","Identify suspicious command-and-control patterns"],["loader","Malware_Loader_And_Dropper_Notes.md","Threat taxonomy and detection clues"]
+    ])),
+    explorerFolder("hack-malware-sandbox","Sandbox & Behaviour Reports","Controlled analysis in an isolated disposable environment",securityFiles("sandbox",[
+      ["policy","Malware_Sandbox_Safety_Policy.pdf","Isolation and containment requirements"],["report","Sandbox_Behaviour_Report_Template.docx","Document observed behaviour"],["network","Sandbox_Network_Observations.csv","Record outbound indicators for defenders"],["cleanup","Analysis_VM_Reset_Checklist.md","Reset disposable analysis environment"]
+    ])),
+    explorerFolder("hack-malware-recovery","Malware Cleanup & Recovery","Contain, eradicate and recover compromised endpoints",securityFiles("recovery",[
+      ["plan","Malware_Removal_And_Recovery_Plan.md","Defensive response and recovery steps"],["persistence","Persistence_Check_Reference.pdf","Review common persistence locations"],["lessons","Malware_Incident_Lessons_Learned.docx","Post-incident review"]
+    ]))
+  ]),
+  explorerFolder("hack-bruteforce","Brute Force & Password Auditing","Credential-attack awareness, detection and account protection",[
+    explorerFolder("hack-password-audit","Password Audit","Review password policy and exposed credentials safely",securityFiles("pw-audit",[
+      ["policy","Password_Policy_Assessment.xlsx","Password policy assessment worksheet"],["strength","Password_Strength_Guidance.pdf","Length, uniqueness and password-manager guidance"],["breach","Breached_Credential_Response.md","Response guidance · never store real passwords here"],["mfa","MFA_Deployment_Checklist.pdf","Multi-factor authentication rollout"],["vault","Password_Vault_And_Secrets_Handling.md","Secure secrets storage and rotation"]
+    ])),
+    explorerFolder("hack-bruteforce-detection","Brute Force Detection","Detect repeated failed logins and abnormal authentication activity",securityFiles("bf-detect",[
+      ["logs","Authentication_Log_Review_Template.csv","Failed-login event review fields"],["patterns","Repeated_Login_Failure_Detection_Notes.md","Defensive detection patterns"],["alerts","Credential_Attack_Alert_Playbook.md","Triage and escalation workflow"],["dashboard","Authentication_Monitoring_Dashboard_Spec.docx","Monitoring dashboard requirements"],["spray","Password_Spraying_Awareness_And_Response.md","Recognise and respond to password spraying"]
+    ])),
+    explorerFolder("hack-bruteforce-prevention","Brute Force Prevention","Layered controls against automated password guessing",securityFiles("bf-prevent",[
+      ["lockout","Account_Lockout_And_Throttling_Policy.md","Lockout, cooldown and rate-limit policy"],["rate","Authentication_Rate_Limit_Configuration_Guide.md","Defensive rate-limiting concepts"],["captcha","Risk_Based_Login_Challenge_Guidance.pdf","Challenge suspicious automated sign-ins"],["credential-stuffing","Credential_Stuffing_Defence_Checklist.md","Mitigate reused-password attacks"]
+    ]))
+  ]),
+  explorerFolder("hack-linux-termux","Linux & Termux","Linux administration, Android Termux and secure lab environments",[
+    explorerFolder("hack-linux-admin","Linux Administration","Users, permissions, processes and service management",securityFiles("linux-admin",[
+      ["filesystem","Linux_Filesystem_And_Permissions.pdf","Filesystem, ownership and permissions"],["users","Linux_User_And_Group_Audit.md","Review local accounts and privileges"],["services","Linux_Service_Inventory.csv","Service inventory template"],["processes","Linux_Process_And_Resource_Review.md","Process monitoring and troubleshooting"],["hardening","Linux_Server_Hardening_Checklist.pdf","Defensive host-hardening checklist"],["firewall","Linux_Firewall_Policy_Notes.md","Host firewall policy and rule review"],["updates","Linux_Patch_And_Update_Management.md","Secure update management"]
+    ])),
+    explorerFolder("hack-termux","Termux Android Lab","Termux setup and legitimate local learning on Android",securityFiles("termux",[
+      ["setup","Termux_Initial_Setup_Guide.md","App setup, storage permissions and package hygiene"],["packages","Termux_Package_Inventory.txt","Package inventory template"],["shell","Termux_Shell_Scripting_Basics.pdf","Shell fundamentals and safe local automation"],["storage","Termux_Storage_And_Backup_Notes.md","Manage local files and backups"],["ssh","Termux_OpenSSH_Secure_Configuration.md","Secure remote administration of owned devices"],["proot","Termux_Proot_Distro_Lab_Notes.md","Disposable Linux userland learning environment"],["python","Termux_Python_Development_Notes.md","Python environment for local scripts"],["git","Termux_Git_And_Project_Backup.md","Version control and project backup"]
+    ])),
+    explorerFolder("hack-linux-monitoring","Linux Logs & Monitoring","Audit logs, system events and host monitoring",securityFiles("linux-monitor",[
+      ["auth","Linux_Authentication_Log_Review.md","Review authentication events"],["auditd","Linux_Auditd_Reference.pdf","Linux audit framework concepts"],["fail2ban","Fail2ban_Defensive_Configuration_Notes.md","Automated defence against repeated login failures"],["integrity","Linux_File_Integrity_Monitoring.md","Detect unexpected system-file changes"],["ssh","SSH_Server_Security_Checklist.pdf","Secure remote administration"]
+    ]))
+  ]),
+  explorerFolder("hack-exploit","Exploit & Vulnerability Research","CVE awareness, secure validation and patch management in authorised labs",[
+    explorerFolder("hack-exploit-concepts","Exploit Concepts","High-level vulnerability concepts and secure design",securityFiles("exploit",[
+      ["lifecycle","Exploit_Lifecycle_Overview.pdf","Conceptual overview for defenders"],["memory","Memory_Safety_Vulnerability_Notes.md","Memory-safety concepts and secure coding"],["web","Web_Vulnerability_Reference.pdf","Common web application weakness categories"],["privilege","Privilege_Escalation_Risk_Review.md","Identify and remediate excessive privileges"],["mitre","MITRE_ATT_CK_Reference_Index.txt","Threat behaviour reference index"]
+    ])),
+    explorerFolder("hack-cve","CVE & Patch Tracking","Track advisories, affected versions and remediation status",securityFiles("cve",[
+      ["register","CVE_Tracking_Register.xlsx","Vulnerability register template"],["advisory","Security_Advisory_Collection.md","Vendor advisory index"],["priority","CVSS_Risk_Prioritisation_Guide.pdf","Risk-based remediation planning"],["patch","Patch_Verification_Checklist.md","Confirm fixes in controlled test environments"],["dependencies","Dependency_Vulnerability_Review.md","Review vulnerable software components"]
+    ])),
+    explorerFolder("hack-exploit-lab","Controlled Validation Lab","Document approved test plans and non-destructive verification",securityFiles("exploit-lab",[
+      ["scope","Lab_Only_Test_Plan_Template.docx","Approved lab target and scope record"],["evidence","Vulnerability_Evidence_Log.md","Record minimal non-destructive evidence"],["fix","Mitigation_And_Regression_Test_Report.docx","Document remediation and regression checks"],["disclosure","Coordinated_Disclosure_Template.md","Responsible vulnerability disclosure"]
+    ]))
+  ]),
+  explorerFolder("hack-defacement","Defacement Detection & Recovery","Detect unauthorised website changes and restore websites you own",securityFiles("deface",[
+    ["baseline","Website_File_Integrity_Baseline.md","Record trusted website file hashes"],["detection","Web_Defacement_Detection_Checklist.pdf","Spot unexpected page and asset changes"],["logs","Web_Server_Access_Log_Review.csv","Incident log review template"],["backup","Website_Backup_And_Restore_Runbook.md","Restore clean and verified backups"],["credentials","CMS_And_Admin_Credential_Recovery.md","Rotate credentials and revoke unknown sessions"],["hardening","CMS_Website_Hardening_Checklist.pdf","Updates, least privilege and file permissions"],["report","Website_Defacement_Incident_Report.docx","Incident timeline and recovery record"],["integrity","Website_Content_Integrity_Monitoring.md","Monitor unexpected content modifications"]
+  ])),
+  explorerFolder("hack-hijacking","Hijacking & Session Security","Protect accounts, sessions, DNS and network traffic",[
+    explorerFolder("hack-session","Session Hijacking Prevention","Secure authentication tokens and browser sessions",securityFiles("session",[
+      ["concepts","Session_Security_Concepts.pdf","Session lifecycle and hijacking risk overview"],["cookies","Secure_Cookie_Flags_Reference.md","HttpOnly, Secure and SameSite guidance"],["rotation","Session_Rotation_And_Revocation_Policy.md","Rotate tokens and revoke suspicious sessions"],["takeover","Account_Takeover_Response_Checklist.pdf","Secure accounts after suspected compromise"],["oauth","OAuth_And_Token_Security_Notes.md","Protect delegated access and API tokens"]
+    ])),
+    explorerFolder("hack-network-hijack","Network Hijacking Awareness","Recognise DNS, ARP and rogue access-point risks",securityFiles("hijack-net",[
+      ["dns","DNS_Hijacking_Detection_Notes.md","Review unexpected DNS changes"],["arp","ARP_Spoofing_Detection_Reference.pdf","Defensive network monitoring concepts"],["wifi","Rogue_Access_Point_Response.md","Wireless network incident response"],["tls","TLS_Certificate_And_HTTPS_Validation.md","Validate encrypted connections and certificates"],["browser","Browser_Hijack_And_Extension_Cleanup.md","Remove unwanted extensions and restore settings"]
+    ]))
+  ]),
+  explorerFolder("hack-network","Network & Web Security","Secure network services, web applications and infrastructure",securityFiles("network",[
+    ["owasp","OWASP_Top_10_Reference.pdf","Common web application risks"],["http","HTTP_Basics_Notes.txt","Web protocol fundamentals"],["protocols","Network_Protocols_Guide.pdf","Networking fundamentals"],["firewall","Firewall_Rule_Review.xlsx","Firewall review worksheet"],["segmentation","Network_Segmentation_Design.pdf","Separate trusted and untrusted zones"],["headers","Web_Security_Headers_Checklist.md","CSP, HSTS and related controls"],["auth","Web_Authentication_Security_Review.md","Review login and access-control design"],["api","API_Security_Checklist.pdf","Secure API access and input handling"],["wireless","Wireless_Network_Security_Checklist.pdf","Protect home and office Wi-Fi"]
+  ])),
+  explorerFolder("hack-forensics","Digital Forensics & Incident Response","Evidence handling, investigation timelines and recovery",[
+    explorerFolder("hack-forensics-evidence","Digital Forensics","Preserve and document digital evidence",securityFiles("forensics",[
+      ["custody","Evidence_Chain_Of_Custody.docx","Evidence handling and custody template"],["timeline","Incident_Timeline_Worksheet.xlsx","Build an event timeline"],["disk","Disk_Image_Handling_Guide.pdf","Preserve forensic copies safely"],["memory","Memory_Analysis_Reference.md","Memory forensics concepts"],["ioc","IOC_Investigation_Worksheet.csv","Correlate indicators across evidence"]
+    ])),
+    explorerFolder("hack-incident-response","Incident Response","Prepare, contain, eradicate and recover",securityFiles("incident",[
+      ["plan","Incident_Response_Plan.docx","Organisation response plan"],["severity","Incident_Severity_Matrix.xlsx","Severity and escalation matrix"],["containment","Containment_Decision_Checklist.md","Containment decision record"],["recovery","System_Recovery_Validation.md","Verify recovery and monitoring"],["postmortem","Post_Incident_Review_Template.docx","Lessons learned and follow-up actions"]
+    ]))
+  ]),
+  explorerFolder("hack-tools","Security Tools & References","Defensive tool inventory and analysis references · catalogue entries only",securityFiles("tools",[
+    ["wazuh","Wazuh_SIEM_Reference.txt","Endpoint monitoring and security event analysis"],["sysmon","Sysmon_Event_Reference.txt","Windows endpoint telemetry"],["wireshark","Wireshark_Network_Analysis_Notes.pdf","Inspect authorised lab traffic"],["zeek","Zeek_Network_Monitoring_Reference.txt","Network security telemetry"],["suricata","Suricata_IDS_Reference.txt","Network intrusion detection"],["yara","YARA_Malware_Detection_Notes.md","Defensive file identification rules"],["clamav","ClamAV_Defensive_Scanning_Notes.md","Malware detection and quarantine"],["ghidra","Ghidra_Static_Analysis_Reference.md","Reverse-engineering concepts for defensive analysis"],["jadx","JADX_Android_App_Inspection_Notes.md","Inspect Android application structure"],["zap","OWASP_ZAP_Authorised_Web_Assessment.md","Authorised web security assessment reference"],["inventory","Security_Tool_Inventory.xlsx","Tool purpose, owner and approved-use register"]
+  ])),
+  explorerFolder("hack-ctf","CTF & Practice","Legal capture-the-flag and sandbox training notes",securityFiles("ctf",[
+    ["tracker","CTF_Challenge_Tracker.xlsx","Track legal practice challenges"],["web","Web_CTF_Learning_Notes.md","Web-security exercises in a sandbox"],["linux","Linux_CTF_Learning_Notes.md","Linux fundamentals in training challenges"],["crypto","Cryptography_CTF_Reference.md","Cryptography learning exercises"],["forensics","Digital_Forensics_Practice_Notes.md","Forensics learning notes"],["writeups","CTF_Writeup_Template.md","Document learning outcomes"],["glossary","Security_Terms_Glossary.txt","Cybersecurity terminology"]
+  ])),
+  explorerFolder("hack-game-trainers","Game Cheats & Trainers · Offline","Trainer catalogue for single-player games only · use offline and respect each game's rules",[
+    explorerFolder("hack-trainer-notes","Trainer Guide & Safety","Understand trainer versions, offline mode and safe backups",securityFiles("trainer-guide",[
+      ["readme","Offline_Trainer_Catalogue_README.md","Catalogue only · no trainer executables included"],["safety","Single_Player_Trainer_Safety_Checklist.pdf","Back up saves, scan downloads and disconnect online sessions"],["version","Trainer_Game_Version_Compatibility.csv","Record game build, platform and trainer version"],["options","Offline_Trainer_Options_Reference.md","Examples: health, stamina, ammo, resources, currency, skill points and time controls where supported"],["restore","Restore_Game_Files_And_Saves.md","Verify game files and restore clean saves"],["policy","No_Multiplayer_Cheats_Policy.txt","Do not use trainers in online, ranked or anti-cheat protected sessions"]
+    ])),
+    explorerFolder("hack-trainer-action","Action & Open-World Trainers","Examples of games with trainer listings · single-player story mode only",[
+      explorerFile("hc-trainer-cyberpunk","Cyberpunk_2077_Trainer_Profile.txt","WeMod listing currently shows 53 cheat options · verify build compatibility"),
+      explorerFile("hc-trainer-rdr2","Red_Dead_Redemption_2_Trainer_Profile.txt","WeMod listing currently shows 11 cheat options · story mode only"),
+      explorerFile("hc-trainer-witcher3","The_Witcher_3_Wild_Hunt_Remastered_Trainer_Profile.txt","WeMod listing currently shows 59 cheat options · verify edition"),
+      explorerFile("hc-trainer-hogwarts","Hogwarts_Legacy_Trainer_Profile.txt","WeMod listing currently shows 60 cheat options · single-player"),
+      explorerFile("hc-trainer-gta4","Grand_Theft_Auto_IV_Trainer_Profile.txt","WeMod listing currently shows 7 cheat options · single-player mode"),
+      explorerFile("hc-trainer-ghost","Ghost_of_Tsushima_Directors_Cut_Trainer_Profile.txt","WeMod listing currently shows 33 cheat options · story mode"),
+      explorerFile("hc-trainer-gowr","God_of_War_Ragnarok_Trainer_Profile.txt","WeMod listing currently shows 26 cheat options · single-player"),
+      explorerFile("hc-trainer-daysgone","Days_Gone_Trainer_Profile.txt","WeMod listing currently shows 34 cheat options · story mode")
+    ]),
+    explorerFolder("hack-trainer-rpg","RPG & Strategy Trainers","Examples for offline campaigns and solo saves",[
+      explorerFile("hc-trainer-skyrim","Skyrim_Special_Edition_Trainer_Profile.txt","WeMod listing currently shows 13 cheat options · offline save"),
+      explorerFile("hc-trainer-fallout4","Fallout_4_Trainer_Profile.txt","WeMod listing currently shows 16 cheat options · single-player"),
+      explorerFile("hc-trainer-bg3","Baldurs_Gate_3_Trainer_Profile.txt","WeMod listing currently shows 25 cheat options · solo campaign"),
+      explorerFile("hc-trainer-mountblade","Mount_And_Blade_II_Bannerlord_Trainer_Profile.txt","WeMod listing currently shows 33 cheat options · single-player campaign"),
+      explorerFile("hc-trainer-totalwar","Total_War_Warhammer_III_Trainer_Profile.txt","WeMod listing currently shows 41 cheat options · campaign only"),
+      explorerFile("hc-trainer-kcd2","Kingdom_Come_Deliverance_II_Trainer_Profile.txt","WeMod listing currently shows 51 cheat options · single-player"),
+      explorerFile("hc-trainer-stardew","Stardew_Valley_Trainer_Profile.txt","WeMod listing currently shows 63 cheat options · solo farm")
+    ]),
+    explorerFolder("hack-trainer-survival","Survival & Adventure Trainers","Use only in solo worlds or private offline saves",[
+      explorerFile("hc-trainer-re4","Resident_Evil_4_Trainer_Profile.txt","WeMod listing currently shows 57 cheat options · campaign only"),
+      explorerFile("hc-trainer-wukong","Black_Myth_Wukong_Trainer_Profile.txt","WeMod listing currently shows 44 cheat options · single-player"),
+      explorerFile("hc-trainer-valheim","Valheim_Trainer_Profile.txt","WeMod listing currently shows 95 cheat options · private solo world only"),
+      explorerFile("hc-trainer-dyinglight","Dying_Light_Trainer_Profile.txt","WeMod listing currently shows 38 cheat options · solo/offline only"),
+      explorerFile("hc-trainer-terraria","Terraria_Trainer_Profile.txt","WeMod listing currently shows 10 cheat options · solo world only")
+    ]),
+    explorerFolder("hack-trainer-reference","Trainer Feature Reference","Examples of trainer features; availability depends on each game",securityFiles("trainer-ref",[
+      ["health","Health_And_Stamina_Options.md","Health, stamina and damage options where supported"],["inventory","Inventory_And_Resource_Options.md","Inventory capacity, crafting resources and item counts"],["currency","Currency_And_Economy_Options.md","In-game currency and economy options"],["skills","Skill_And_Experience_Options.md","Experience, skill points and progression"],["world","World_Time_And_Movement_Options.md","Time, movement and world-state options"],["compatibility","Trainer_Compatibility_Troubleshooting.md","Game updates, platform versions and save backups"]
+    ]))
+  ])
+]);
+const explorerTree:ExplorerEntry[]=[
+  explorerFolder("games","Games","A curated game catalogue from classic eras to 2026",[
+    explorerFolder("games-classic","Classics & Arcade","1970s–1999 · arcade, computer and console classics",[
+      explorerFile("g-pacman","Pac-Man · 1980","Arcade · Maze"),explorerFile("g-donkey","Donkey Kong · 1981","Arcade · Platform"),
+      explorerFile("g-tetris","Tetris · 1984","Puzzle"),explorerFile("g-mario","Super Mario Bros. · 1985","Platform"),
+      explorerFile("g-zelda","The Legend of Zelda · 1986","Action Adventure"),explorerFile("g-sonic","Sonic the Hedgehog · 1991","Platform"),
+      explorerFile("g-sf2","Street Fighter II · 1991","Fighting"),explorerFile("g-doom","Doom · 1993","FPS"),
+      explorerFile("g-warcraft2","Warcraft II · 1995","RTS Strategy"),explorerFile("g-tombraider","Tomb Raider · 1996","Action Adventure"),
+      explorerFile("g-residentevil","Resident Evil · 1996","Survival Horror"),explorerFile("g-ff7","Final Fantasy VII · 1997","JRPG"),
+      explorerFile("g-starcraft","StarCraft · 1998","RTS Strategy"),explorerFile("g-half-life","Half-Life · 1998","FPS"),
+      explorerFile("g-counterstrike","Counter-Strike · 1999","Tactical FPS")
+    ]),
+    explorerFolder("games-2000","PC & Console · 2000–2009","A major era for PC, PlayStation, Xbox and handheld games",[
+      explorerFile("g-gta3","Grand Theft Auto III · 2001","Open World"),explorerFile("g-vicecity","Grand Theft Auto: Vice City · 2002","Open World"),
+      explorerFile("g-warcraft3","Warcraft III · 2002","RTS Strategy"),explorerFile("g-nfsu2","Need for Speed: Underground 2 · 2004","Racing"),
+      explorerFile("g-hl2","Half-Life 2 · 2004","FPS"),explorerFile("g-halo2","Halo 2 · 2004","FPS"),
+      explorerFile("g-wow","World of Warcraft · 2004","MMORPG"),explorerFile("g-resi4","Resident Evil 4 · 2005","Action Horror"),
+      explorerFile("g-gta-sa","Grand Theft Auto: San Andreas · 2004","Open World"),explorerFile("g-gow","God of War · 2005","Action"),
+      explorerFile("g-oblivion","The Elder Scrolls IV: Oblivion · 2006","RPG"),explorerFile("g-crysis","Crysis · 2007","FPS"),
+      explorerFile("g-assassins","Assassin’s Creed · 2007","Action Adventure"),explorerFile("g-cod4","Call of Duty 4: Modern Warfare · 2007","FPS"),
+      explorerFile("g-halo3","Halo 3 · 2007","FPS"),explorerFile("g-mw","Need for Speed: Most Wanted · 2005","Racing"),
+      explorerFile("g-l4d","Left 4 Dead · 2008","Co-op FPS"),explorerFile("g-minecraft","Minecraft · 2009","Sandbox")
+    ]),
+    explorerFolder("games-2010","Modern Era · 2010–2019","Online worlds, esports, open worlds and indie hits",[
+      explorerFile("g-skyrim","The Elder Scrolls V: Skyrim · 2011","Open World RPG"),explorerFile("g-dark-souls","Dark Souls · 2011","Action RPG"),
+      explorerFile("g-lol","League of Legends · 2009 / 2010s","MOBA"),explorerFile("g-dota2","Dota 2 · 2013","MOBA"),
+      explorerFile("g-gta5","Grand Theft Auto V · 2013","Open World"),explorerFile("g-csgo","Counter-Strike: Global Offensive · 2012","Tactical FPS"),
+      explorerFile("g-witcher3","The Witcher 3: Wild Hunt · 2015","Open World RPG"),explorerFile("g-rocket","Rocket League · 2015","Sports / Racing"),
+      explorerFile("g-r6","Rainbow Six Siege · 2015","Tactical FPS"),explorerFile("g-overwatch","Overwatch · 2016","Hero Shooter"),
+      explorerFile("g-pubg","PUBG: Battlegrounds · 2017","Battle Royale"),explorerFile("g-fortnite","Fortnite · 2017","Battle Royale"),
+      explorerFile("g-zelda-botw","The Legend of Zelda: Breath of the Wild · 2017","Action Adventure"),explorerFile("g-rdr2","Red Dead Redemption 2 · 2018","Open World"),
+      explorerFile("g-apex","Apex Legends · 2019","Battle Royale FPS"),explorerFile("g-sekiro","Sekiro: Shadows Die Twice · 2019","Action"),
+      explorerFile("g-re2","Resident Evil 2 · 2019","Survival Horror"),explorerFile("g-mhworld","Monster Hunter: World · 2018","Action RPG")
+    ]),
+    explorerFolder("games-2020","Recent Era · 2020–2025","Recent PC, console and mobile releases",[
+      explorerFile("g-cyberpunk","Cyberpunk 2077 · 2020","Open World RPG"),explorerFile("g-hades","Hades · 2020","Roguelike"),
+      explorerFile("g-valheim","Valheim · 2021","Survival / Co-op"),explorerFile("g-forza5","Forza Horizon 5 · 2021","Racing"),
+      explorerFile("g-elden","Elden Ring · 2022","Action RPG"),explorerFile("g-gowr","God of War Ragnarök · 2022","Action Adventure"),
+      explorerFile("g-stray","Stray · 2022","Adventure"),explorerFile("g-hogwarts","Hogwarts Legacy · 2023","Action RPG"),
+      explorerFile("g-bg3","Baldur’s Gate 3 · 2023","CRPG"),explorerFile("g-alanwake","Alan Wake 2 · 2023","Survival Horror"),
+      explorerFile("g-diablo4","Diablo IV · 2023","Action RPG"),explorerFile("g-helldivers","Helldivers 2 · 2024","Co-op Shooter"),
+      explorerFile("g-palworld","Palworld · 2024","Survival / Creature Collection"),explorerFile("g-tekken8","Tekken 8 · 2024","Fighting"),
+      explorerFile("g-wukong","Black Myth: Wukong · 2024","Action RPG"),explorerFile("g-monsterhunterwilds","Monster Hunter Wilds · 2025","Action RPG"),
+      explorerFile("g-kingdom","Kingdom Come: Deliverance II · 2025","RPG"),explorerFile("g-doomdark","Doom: The Dark Ages · 2025","FPS")
+    ]),
+    explorerFolder("games-2026","2026 Releases & Upcoming","Selected 2026 titles · release timing may vary by platform",[
+      explorerFile("g-gta6","Grand Theft Auto VI · 2026","Open World · PS5 / Xbox Series"),
+      explorerFile("g-hela","Hela: Of Mice & Magic · 2026","Adventure · PC / Console"),
+      explorerFile("g-dow4","Warhammer 40,000: Dawn of War IV · 2026","RTS Strategy · PC"),
+      explorerFile("g-edge-memories","Edge of Memories · 2026","Action RPG · PC / Console"),
+      explorerFile("g-aeterna","Aeterna Lucis · 2026","Action Platformer · PC / Console"),
+      explorerFile("g-dragonquest","Dragon Quest Monsters: The Withered World · 2026","RPG · PC / Console"),
+      explorerFile("g-rayman","Rayman Legends Retold · 2026","Platform · PC / Console"),
+      explorerFile("g-monsterhunter-switch2","Monster Hunter Wilds · Switch 2 Edition · 2026","Action RPG · Switch 2"),
+      explorerFile("g-attack-titan3","Attack on Titan 3 · 2026","Action · PC / Console"),
+      explorerFile("g-layton","Professor Layton and the New World of Steam · 2026","Puzzle Adventure"),
+      explorerFile("g-poe2","Path of Exile II · 2026","Action RPG")
+    ]),
+    explorerFolder("online-games","Online Game","Installed online game folders",[
+      explorerFolder("online-ragnarok-new-world","Ragnarok The New World","Game folder · based on the roworldsea directory shown",[
+        explorerFolder("ronw-resource","resource","Game resource directory",[]),
+        explorerFolder("ronw-roworld","roworld","Game client directory",[]),
+        explorerFile("ronw-curlib","curlib.dll","Application extension · 199 KB"),
+        explorerFile("ronw-custom-config","customgameconfig.ini","Configuration settings · 1 KB"),
+        explorerFile("ronw-downloader","downloader.exe","Application · 1,232 KB"),
+        explorerFile("ronw-libeay","libeay32.dll","Application extension · 1,249 KB"),
+        explorerFile("ronw-libsasl","libsasl.dll","Application extension · 76 KB"),
+        explorerFile("ronw-msvcp","msvcp120.dll","Application extension · 438 KB"),
+        explorerFile("ronw-msvcr","msvcr120.dll","Application extension · 942 KB"),
+        explorerFile("ronw-openldap","openldap.dll","Application extension · 117 KB"),
+        explorerFile("ronw-ssleay","ssleay32.dll","Application extension · 279 KB"),
+        explorerFile("ronw-uconfig","uconfig.ini","Configuration settings · 1 KB"),
+        explorerFile("ronw-uninstaller","uninst.exe","Application · 4,220 KB"),
+        explorerFile("ronw-zlib","zlib.dll","Application extension · 173 KB")
+      ])
+    ]),
+    explorerFolder("games-pc-library","PC & Console Library","Expanded catalogue of PC and console favourites",[
+      explorerFile("pc-ghost-tsushima","Ghost of Tsushima Director's Cut","Action adventure · Open world"),
+      explorerFile("pc-horizon-zero","Horizon Zero Dawn Complete Edition","Action RPG · Open world"),
+      explorerFile("pc-horizon-west","Horizon Forbidden West Complete Edition","Action RPG · Open world"),
+      explorerFile("pc-spiderman","Marvel's Spider-Man Remastered","Action adventure"),
+      explorerFile("pc-spiderman-miles","Marvel's Spider-Man: Miles Morales","Action adventure"),
+      explorerFile("pc-uncharted","Uncharted: Legacy of Thieves Collection","Action adventure"),
+      explorerFile("pc-daysgone","Days Gone","Open world · Survival"),
+      explorerFile("pc-control","Control Ultimate Edition","Action · Supernatural"),
+      explorerFile("pc-deathstranding","Death Stranding Director's Cut","Action adventure"),
+      explorerFile("pc-mgs5","Metal Gear Solid V: The Phantom Pain","Stealth action"),
+      explorerFile("pc-mass-effect","Mass Effect Legendary Edition","Sci-fi RPG"),
+      explorerFile("pc-dragonage","Dragon Age: Inquisition","Fantasy RPG"),
+      explorerFile("pc-fallout4","Fallout 4","Open world RPG"),
+      explorerFile("pc-falloutnv","Fallout: New Vegas","Open world RPG"),
+      explorerFile("pc-starfield","Starfield","Sci-fi RPG"),
+      explorerFile("pc-dishonored2","Dishonored 2","Stealth action"),
+      explorerFile("pc-prey","Prey","Sci-fi immersive sim"),
+      explorerFile("pc-metroexodus","Metro Exodus","FPS · Survival"),
+      explorerFile("pc-farcry3","Far Cry 3","Open world FPS"),
+      explorerFile("pc-farcry5","Far Cry 5","Open world FPS"),
+      explorerFile("pc-farcry6","Far Cry 6","Open world FPS"),
+      explorerFile("pc-borderlands3","Borderlands 3","Looter shooter"),
+      explorerFile("pc-titanfall2","Titanfall 2","FPS · Mecha"),
+      explorerFile("pc-outerworlds","The Outer Worlds","Sci-fi RPG")
+    ]),
+    explorerFolder("games-online-mmorpg","Online Games & MMORPG","Online worlds, co-op adventures and persistent game services",[
+      explorerFile("on-ffxiv","Final Fantasy XIV Online"," MMORPG · PC / Console"),
+      explorerFile("on-eso","The Elder Scrolls Online"," MMORPG · PC / Console"),
+      explorerFile("on-gw2","Guild Wars 2"," MMORPG · PC"),
+      explorerFile("on-lostark","Lost Ark","Action MMORPG · PC"),
+      explorerFile("on-bdo","Black Desert Online"," MMORPG · PC / Console"),
+      explorerFile("on-newworld","New World"," MMORPG · PC"),
+      explorerFile("on-throne","Throne and Liberty"," MMORPG · PC / Console"),
+      explorerFile("on-albion","Albion Online","Sandbox MMORPG · PC / Mobile"),
+      explorerFile("on-runescape","RuneScape"," MMORPG · PC / Mobile"),
+      explorerFile("on-osrs","Old School RuneScape"," MMORPG · PC / Mobile"),
+      explorerFile("on-eve","EVE Online","Space MMORPG · PC"),
+      explorerFile("on-maplestory","MapleStory","2D MMORPG · PC"),
+      explorerFile("on-warframe","Warframe","Online action · Co-op"),
+      explorerFile("on-destiny2","Destiny 2","Online FPS · Co-op"),
+      explorerFile("on-division2","Tom Clancy's The Division 2","Online looter shooter"),
+      explorerFile("on-monsterhunterrise","Monster Hunter Rise","Online co-op · Action RPG"),
+      explorerFile("on-phantasy","Phantasy Star Online 2: New Genesis","Online action RPG"),
+      explorerFile("on-neverwinter","Neverwinter","Fantasy MMORPG · PC / Console"),
+      explorerFile("on-star-trek","Star Trek Online","Sci-fi MMORPG · PC / Console")
+    ]),
+    explorerFolder("games-mobile-library","Mobile Games","Mobile action, RPG, strategy and competitive games",[
+      explorerFile("mob-mlbb","Mobile Legends: Bang Bang","MOBA · Android / iOS"),
+      explorerFile("mob-pubgm","PUBG Mobile","Battle royale · Android / iOS"),
+      explorerFile("mob-codm","Call of Duty: Mobile","FPS · Android / iOS"),
+      explorerFile("mob-freefire","Garena Free Fire","Battle royale · Android / iOS"),
+      explorerFile("mob-hok","Honor of Kings","MOBA · Android / iOS"),
+      explorerFile("mob-aov","Arena of Valor","MOBA · Android / iOS"),
+      explorerFile("mob-wildrift","League of Legends: Wild Rift","MOBA · Android / iOS"),
+      explorerFile("mob-clashroyale","Clash Royale","Strategy · Android / iOS"),
+      explorerFile("mob-clashclans","Clash of Clans","Strategy · Android / iOS"),
+      explorerFile("mob-pokemon-go","Pokémon GO","Location-based · Android / iOS"),
+      explorerFile("mob-roblox","Roblox","Online platform · Android / iOS / PC"),
+      explorerFile("mob-genshin","Genshin Impact","Action RPG · Mobile / PC / Console"),
+      explorerFile("mob-hsr","Honkai: Star Rail","Turn-based RPG · Mobile / PC"),
+      explorerFile("mob-zzz","Zenless Zone Zero","Action RPG · Mobile / PC"),
+      explorerFile("mob-wuwa","Wuthering Waves","Action RPG · Mobile / PC"),
+      explorerFile("mob-reverse1999","Reverse: 1999","Strategy RPG · Mobile / PC"),
+      explorerFile("mob-arknights","Arknights","Tower defense RPG · Mobile"),
+      explorerFile("mob-bluearchive","Blue Archive","RPG · Mobile"),
+      explorerFile("mob-cookie","CookieRun: Kingdom","Strategy RPG · Mobile"),
+      explorerFile("mob-asphalt","Asphalt Legends","Arcade racing · Mobile / PC / Console"),
+      explorerFile("mob-brawlstars","Brawl Stars","Arena action · Mobile"),
+      explorerFile("mob-stumble","Stumble Guys","Party game · Mobile / PC")
+    ]),
+    explorerFolder("games-racing-library","Racing & Driving","Sim racing, street racing, rally and driving games",[
+      explorerFile("race-assetto","Assetto Corsa","Racing simulation · PC / Console"),
+      explorerFile("race-acc","Assetto Corsa Competizione","GT racing simulation"),
+      explorerFile("race-f1-23","F1 23","Formula racing"),
+      explorerFile("race-f1-24","F1 24","Formula racing"),
+      explorerFile("race-dirt2","DiRT Rally 2.0","Rally simulation"),
+      explorerFile("race-wrc","EA Sports WRC","Rally simulation"),
+      explorerFile("race-pcars2","Project CARS 2","Motorsport simulation"),
+      explorerFile("race-auto2","Automobilista 2","Racing simulation"),
+      explorerFile("race-iracing","iRacing","Online motorsport simulation"),
+      explorerFile("race-beamng","BeamNG.drive","Vehicle simulation"),
+      explorerFile("race-carx","CarX Drift Racing Online","Drifting · Online"),
+      explorerFile("race-crew","The Crew Motorfest","Open-world racing"),
+      explorerFile("race-tdusc","Test Drive Unlimited Solar Crown","Open-world racing"),
+      explorerFile("race-gt7","Gran Turismo 7","Console racing simulation"),
+      explorerFile("race-forza-motorsport","Forza Motorsport","Racing simulation"),
+      explorerFile("race-nfsheat","Need for Speed Heat","Street racing"),
+      explorerFile("race-nfsunbound","Need for Speed Unbound","Street racing"),
+      explorerFile("race-burnout","Burnout Paradise Remastered","Arcade racing"),
+      explorerFile("race-trackmania","Trackmania","Time attack · Racing"),
+      explorerFile("race-hotwheels","Hot Wheels Unleashed 2: Turbocharged","Arcade racing")
+    ]),
+    explorerFolder("games-shooter-library","FPS & Shooter Collection","Competitive, tactical, military and co-operative shooters",[
+      explorerFile("fps-valorant","Valorant","Tactical FPS · Online"),
+      explorerFile("fps-cs2","Counter-Strike 2","Tactical FPS · Online"),
+      explorerFile("fps-finals","The Finals","Arena FPS · Online"),
+      explorerFile("fps-tarkov","Escape from Tarkov","Extraction FPS"),
+      explorerFile("fps-readyornot","Ready or Not","Tactical FPS · Co-op"),
+      explorerFile("fps-insurgency","Insurgency: Sandstorm","Tactical FPS"),
+      explorerFile("fps-arma3","Arma 3","Military simulation"),
+      explorerFile("fps-squad","Squad","Team-based tactical FPS"),
+      explorerFile("fps-hellletloose","Hell Let Loose","WWII tactical FPS"),
+      explorerFile("fps-battlefield1","Battlefield 1","Military FPS"),
+      explorerFile("fps-battlefield2042","Battlefield 2042","Modern warfare FPS"),
+      explorerFile("fps-doom-eternal","Doom Eternal","Fast-paced FPS"),
+      explorerFile("fps-wolf2","Wolfenstein II: The New Colossus","Story FPS"),
+      explorerFile("fps-tf2","Team Fortress 2","Class-based FPS"),
+      explorerFile("fps-left4dead2","Left 4 Dead 2","Co-op zombie FPS"),
+      explorerFile("fps-payday2","PAYDAY 2","Co-op heist FPS"),
+      explorerFile("fps-deeprock","Deep Rock Galactic","Co-op sci-fi FPS"),
+      explorerFile("fps-killingfloor2","Killing Floor 2","Co-op survival FPS")
+    ]),
+    explorerFolder("games-survival-library","Survival, Horror & Sandbox","Survival crafting, exploration and horror experiences",[
+      explorerFile("surv-subnautica","Subnautica","Underwater survival"),
+      explorerFile("surv-belowzero","Subnautica: Below Zero","Underwater survival"),
+      explorerFile("surv-forest","The Forest","Survival horror · Co-op"),
+      explorerFile("surv-sonsforest","Sons of the Forest","Survival horror"),
+      explorerFile("surv-greenhell","Green Hell","Jungle survival"),
+      explorerFile("surv-raft","Raft","Ocean survival · Co-op"),
+      explorerFile("surv-rust","Rust","Online survival"),
+      explorerFile("surv-dayz","DayZ","Open-world survival"),
+      explorerFile("surv-7days","7 Days to Die","Survival crafting"),
+      explorerFile("surv-ark","ARK: Survival Ascended","Dinosaur survival"),
+      explorerFile("surv-terraria","Terraria","2D sandbox adventure"),
+      explorerFile("surv-starbound","Starbound","Sandbox exploration"),
+      explorerFile("surv-satisfactory","Satisfactory","Factory building"),
+      explorerFile("surv-factorio","Factorio","Automation strategy"),
+      explorerFile("surv-dontstarve","Don't Starve Together","Survival · Co-op"),
+      explorerFile("surv-phasmophobia","Phasmophobia","Co-op paranormal horror"),
+      explorerFile("surv-amnesia","Amnesia: The Dark Descent","Psychological horror"),
+      explorerFile("surv-outlast2","Outlast 2","Survival horror"),
+      explorerFile("surv-deadbydaylight","Dead by Daylight","Asymmetric horror · Online"),
+      explorerFile("surv-little nightmares","Little Nightmares","Atmospheric adventure")
+    ]),
+    explorerFolder("games-strategy-library","Strategy & Simulation","Management, tactical strategy, building and simulation games",[
+      explorerFile("str-civ6","Sid Meier's Civilization VI","Turn-based strategy"),
+      explorerFile("str-civ7","Sid Meier's Civilization VII","Turn-based strategy"),
+      explorerFile("str-totalwar","Total War: Three Kingdoms","Grand strategy · RTS"),
+      explorerFile("str-warhammer3","Total War: Warhammer III","Fantasy strategy"),
+      explorerFile("str-eu4","Europa Universalis IV","Grand strategy"),
+      explorerFile("str-ck3","Crusader Kings III","Grand strategy"),
+      explorerFile("str-hoi4","Hearts of Iron IV","World War strategy"),
+      explorerFile("str-stellaris","Stellaris","Space grand strategy"),
+      explorerFile("str-frostpunk","Frostpunk","City survival management"),
+      explorerFile("str-frostpunk2","Frostpunk 2","City survival management"),
+      explorerFile("str-cities2","Cities: Skylines II","City builder"),
+      explorerFile("str-planetzoo","Planet Zoo","Management simulation"),
+      explorerFile("str-jurassic","Jurassic World Evolution 2","Park management"),
+      explorerFile("str-two-point","Two Point Hospital","Management simulation"),
+      explorerFile("str-houseflipper","House Flipper 2","Renovation simulation"),
+      explorerFile("str-msfs","Microsoft Flight Simulator","Flight simulation"),
+      explorerFile("str-dcs","DCS World","Combat flight simulation"),
+      explorerFile("str-eurotruck","Euro Truck Simulator 2","Driving simulation"),
+      explorerFile("str-ats","American Truck Simulator","Driving simulation"),
+      explorerFile("str-powerwash","PowerWash Simulator","Relaxing simulation")
+    ]),
+    explorerFolder("games-indie-library","Indie & Co-op Collection","Independent, creative and co-operative games",[
+      explorerFile("ind-stardew","Stardew Valley","Farming simulation"),
+      explorerFile("ind-celeste","Celeste","Precision platformer"),
+      explorerFile("ind-dead-cells","Dead Cells","Roguelite action"),
+      explorerFile("ind-hollowknight","Hollow Knight","Metroidvania"),
+      explorerFile("ind-silksong","Hollow Knight: Silksong","Metroidvania"),
+      explorerFile("ind-cuphead","Cuphead","Run-and-gun platformer"),
+      explorerFile("ind-undertale","Undertale","Story RPG"),
+      explorerFile("ind-omori","OMORI","Psychological RPG"),
+      explorerFile("ind-inside","INSIDE","Puzzle platformer"),
+      explorerFile("ind-limbo","LIMBO","Puzzle platformer"),
+      explorerFile("ind-it-takes-two","It Takes Two","Co-op adventure"),
+      explorerFile("ind-a-way-out","A Way Out","Co-op story"),
+      explorerFile("ind-unravel2","Unravel Two","Co-op platformer"),
+      explorerFile("ind-overcooked2","Overcooked! 2","Co-op party game"),
+      explorerFile("ind-humanfallflat","Human: Fall Flat","Physics puzzle · Co-op"),
+      explorerFile("ind-astroneer","Astroneer","Space sandbox · Co-op"),
+      explorerFile("ind-grounded","Grounded","Survival adventure · Co-op"),
+      explorerFile("ind-it-takes-two-friends","Unrailed!","Co-op railway builder")
+    ]),
+    explorerFolder("games-genre","By Genre","Browse titles by game type",[
+      explorerFolder("genre-action","Action & Adventure","Action, stealth and open-world games",[
+        explorerFile("ga-gta","Grand Theft Auto series","Open world"),explorerFile("ga-assassin","Assassin’s Creed series","Action adventure"),
+        explorerFile("ga-zelda","The Legend of Zelda series","Adventure"),explorerFile("ga-godwar","God of War series","Action"),
+        explorerFile("ga-tomb","Tomb Raider series","Adventure")
+      ]),
+      explorerFolder("genre-rpg","RPG & MMORPG","Role-playing and online worlds",[
+        explorerFile("gr-final","Final Fantasy series","JRPG"),explorerFile("gr-elder","The Elder Scrolls series","Western RPG"),
+        explorerFile("gr-witcher","The Witcher series","Action RPG"),explorerFile("gr-wow","World of Warcraft","MMORPG"),
+        explorerFile("gr-genshin","Genshin Impact","Action RPG")
+      ]),
+      explorerFolder("genre-fps","FPS & Tactical","First-person and tactical shooters",[
+        explorerFile("gf-doom","Doom series","FPS"),explorerFile("gf-cod","Call of Duty series","FPS"),
+        explorerFile("gf-counter","Counter-Strike series","Tactical FPS"),explorerFile("gf-rainbow","Rainbow Six series","Tactical FPS"),
+        explorerFile("gf-apex","Apex Legends","Hero Battle Royale")
+      ]),
+      explorerFolder("genre-racing","Racing & Sports","Racing, football and sports titles",[
+        explorerFile("gs-nfs","Need for Speed series","Street racing"),explorerFile("gs-forza","Forza series","Racing simulation"),
+        explorerFile("gs-gran","Gran Turismo series","Racing simulation"),explorerFile("gs-fifa","EA Sports FC / FIFA series","Football"),
+        explorerFile("gs-pes","Pro Evolution Soccer / eFootball series","Football")
+      ]),
+      explorerFolder("genre-strategy","Strategy & Simulation","Real-time strategy and simulation",[
+        explorerFile("gt-warcraft","Warcraft series","RTS"),explorerFile("gt-starcraft","StarCraft series","RTS"),
+        explorerFile("gt-civil","Civilization series","Turn-based strategy"),explorerFile("gt-sims","The Sims series","Life simulation"),
+        explorerFile("gt-age","Age of Empires series","RTS")
+      ]),
+      explorerFolder("genre-horror","Horror & Survival","Horror, survival and suspense",[
+        explorerFile("gh-resi","Resident Evil series","Survival horror"),explorerFile("gh-silent","Silent Hill series","Psychological horror"),
+        explorerFile("gh-alan","Alan Wake series","Survival horror"),explorerFile("gh-outlast","Outlast series","Horror"),
+        explorerFile("gh-deadspace","Dead Space series","Sci-fi horror")
+      ]),
+      explorerFolder("genre-fighting","Fighting & Arcade","Fighting and arcade classics",[
+        explorerFile("gf-street","Street Fighter series","Fighting"),explorerFile("gf-tekken","Tekken series","Fighting"),
+        explorerFile("gf-mk","Mortal Kombat series","Fighting"),explorerFile("gf-kof","The King of Fighters series","Fighting"),
+        explorerFile("gf-smash","Super Smash Bros. series","Platform fighting")
+      ]),
+      explorerFolder("genre-indie","Indie & Co-op","Independent games and co-operative play",[
+        explorerFile("gi-minecraft","Minecraft","Sandbox"),explorerFile("gi-hades","Hades","Roguelike"),
+        explorerFile("gi-among","Among Us","Social deduction"),explorerFile("gi-stardew","Stardew Valley","Life simulation"),
+        explorerFile("gi-helldivers","Helldivers 2","Co-op shooter")
+      ]),
+      explorerFolder("ragnarok-series","Ragnarok Online Series","Online MMORPG titles from the Ragnarok universe",[
+        explorerFolder("ragnarok-classic","Ragnarok Online","Classic PC MMORPG and related releases",[
+          explorerFile("ro-classic","Ragnarok Online (Classic)","PC MMORPG · Classic Midgard"),
+          explorerFile("ro2","Ragnarok Online 2","PC MMORPG · 3D world"),
+          explorerFile("rom-eternal-love","Ragnarok M: Eternal Love","Mobile MMORPG"),
+          explorerFile("ro-origin","Ragnarok Origin","Mobile / PC MMORPG"),
+          explorerFile("ro-x","Ragnarok X: Next Generation","Mobile / PC MMORPG")
+        ]),
+        explorerFolder("ragnarok-new-world","Ragnarok: The New World","Southeast Asia launch · 16 July 2026 · Mobile and PC",[
+          explorerFile("ronw-game","Ragnarok_The_New_World_Catalogue.txt","Open-world MMORPG · Mobile / PC"),
+          explorerFile("ronw-classes","Class_And_Job_Reference.txt","Class and job directory · listing only"),
+          explorerFile("ronw-world","Midgard_World_Reference.txt","World and map directory · listing only"),
+          explorerFile("ronw-guides","Gameplay_Guide_Index.txt","Guide catalogue · listing only")
+        ]),
+        explorerFolder("ragnarok-ro3","Ragnarok Online 3 (RO3)","Official game listing · release date to be announced",[
+          explorerFile("ro3-overview","Ragnarok_Online_3_Overview.txt","RO3 · Fantasy MMORPG · PC / iOS / Android listing"),
+          explorerFile("ro3-classes","RO3_Class_Reference.txt","Class and profession index · listing only"),
+          explorerFile("ro3-midgard","RO3_Midgard_Exploration.txt","World exploration reference · listing only"),
+          explorerFile("ro3-combat","RO3_Combat_System_Notes.txt","Combat and progression reference · listing only")
+        ])
+      ])
+    ])
+  ]),
+  explorerFolder("movies","Movies","Movie archive · classics, popular films and recent cinema",[
+    movieCollection("movies-classics","Classics · 1920–1999","Classic cinema and landmark films",[
+      ["metropolis","Metropolis",1927,"Sci-Fi"],["casablanca","Casablanca",1942,"Romance · Drama"],["wonderful-life","It's a Wonderful Life",1946,"Drama"],["bicycle-thieves","Bicycle Thieves",1948,"Drama"],["sunset-blvd","Sunset Boulevard",1950,"Drama · Noir"],["singin-rain","Singin' in the Rain",1952,"Musical"],["seven-samurai","Seven Samurai",1954,"Action · Drama"],["12-angry-men","12 Angry Men",1957,"Drama"],["vertigo","Vertigo",1958,"Mystery"],["psycho","Psycho",1960,"Horror"],["lawrence-arabia","Lawrence of Arabia",1962,"Adventure"],["good-bad-ugly","The Good, the Bad and the Ugly",1966,"Western"],["2001-space","2001: A Space Odyssey",1968,"Sci-Fi"],["godfather","The Godfather",1972,"Crime · Drama"],["jaws","Jaws",1975,"Thriller"],["star-wars","Star Wars: A New Hope",1977,"Sci-Fi"],["alien","Alien",1979,"Sci-Fi · Horror"],["shining","The Shining",1980,"Horror"],["blade-runner","Blade Runner",1982,"Sci-Fi"],["back-future","Back to the Future",1985,"Sci-Fi · Comedy"],["die-hard","Die Hard",1988,"Action"],["goodfellas","Goodfellas",1990,"Crime"],["terminator2","Terminator 2: Judgment Day",1991,"Sci-Fi · Action"],["jurassic-park","Jurassic Park",1993,"Adventure"],["shawshank","The Shawshank Redemption",1994,"Drama"],["pulp-fiction","Pulp Fiction",1994,"Crime"],["matrix","The Matrix",1999,"Sci-Fi · Action"]
+    ]),
+    movieCollection("movies-2000s","2000–2009","Blockbusters, animation, action and award-winning films",[
+      ["gladiator","Gladiator",2000,"Action · Drama"],["memento","Memento",2000,"Mystery"],["lotr-fellowship","The Lord of the Rings: The Fellowship of the Ring",2001,"Fantasy"],["harry-potter-1","Harry Potter and the Philosopher's Stone",2001,"Fantasy"],["city-of-god","City of God",2002,"Crime"],["finding-nemo","Finding Nemo",2003,"Animation"],["lotr-return","The Lord of the Rings: The Return of the King",2003,"Fantasy"],["eternal-sunshine","Eternal Sunshine of the Spotless Mind",2004,"Romance · Sci-Fi"],["batman-begins","Batman Begins",2005,"Action"],["prestige","The Prestige",2006,"Mystery"],["departed","The Departed",2006,"Crime"],["ratatouille","Ratatouille",2007,"Animation"],["no-country","No Country for Old Men",2007,"Crime"],["dark-knight","The Dark Knight",2008,"Superhero"],["wall-e","WALL·E",2008,"Animation"],["slumdog","Slumdog Millionaire",2008,"Drama"],["avatar","Avatar",2009,"Sci-Fi"],["up","Up",2009,"Animation"]
+    ]),
+    movieCollection("movies-2010s","2010–2019","Modern cinema, global hits and popular franchises",[
+      ["inception","Inception",2010,"Sci-Fi"],["social-network","The Social Network",2010,"Drama"],["intouchables","The Intouchables",2011,"Comedy · Drama"],["avengers","The Avengers",2012,"Superhero"],["interstellar","Interstellar",2014,"Sci-Fi"],["whiplash","Whiplash",2014,"Drama · Music"],["mad-max","Mad Max: Fury Road",2015,"Action"],["inside-out","Inside Out",2015,"Animation"],["arrival","Arrival",2016,"Sci-Fi"],["la-la-land","La La Land",2016,"Musical"],["your-name","Your Name",2016,"Anime · Romance"],["dunkirk","Dunkirk",2017,"War"],["get-out","Get Out",2017,"Horror"],["coco","Coco",2017,"Animation"],["spiderverse","Spider-Man: Into the Spider-Verse",2018,"Animation"],["green-book","Green Book",2018,"Drama"],["parasite","Parasite",2019,"Thriller"],["joker","Joker",2019,"Crime · Drama"],["endgame","Avengers: Endgame",2019,"Superhero"]
+    ]),
+    movieCollection("movies-2020s","2020–2026","Recent releases and upcoming cinema selections",[
+      ["tenet","Tenet",2020,"Sci-Fi"],["soul","Soul",2020,"Animation"],["dune","Dune",2021,"Sci-Fi"],["spider-no-way","Spider-Man: No Way Home",2021,"Superhero"],["everything-everywhere","Everything Everywhere All at Once",2022,"Sci-Fi · Comedy"],["top-gun","Top Gun: Maverick",2022,"Action"],["the-batman","The Batman",2022,"Crime"],["puss-boots","Puss in Boots: The Last Wish",2022,"Animation"],["oppenheimer","Oppenheimer",2023,"Biography"],["barbie","Barbie",2023,"Comedy"],["spiderverse2","Spider-Man: Across the Spider-Verse",2023,"Animation"],["godzilla-minus-one","Godzilla Minus One",2023,"Sci-Fi"],["dune2","Dune: Part Two",2024,"Sci-Fi"],["inside-out2","Inside Out 2",2024,"Animation"],["deadpool-wolverine","Deadpool & Wolverine",2024,"Superhero"],["wild-robot","The Wild Robot",2024,"Animation"],["minecraft-movie","A Minecraft Movie",2025,"Adventure"],["superman-2025","Superman",2025,"Superhero"],["zootopia2","Zootopia 2",2025,"Animation"],["avatar-fire-ash","Avatar: Fire and Ash",2025,"Sci-Fi"],["project-hail-mary","Project Hail Mary",2026,"Sci-Fi"],["super-mario-galaxy","The Super Mario Galaxy Movie",2026,"Animation"],["toy-story5","Toy Story 5",2026,"Animation"],["avengers-doomsday","Avengers: Doomsday",2026,"Superhero"]
+    ])
+  ]),
+  hackingCatalogue,
+  explorerFolder("source-code","Source Code","Expanded development catalogue · project and filename listings",[
+    explorerFolder("source-android","Android Projects","Native and cross-platform Android development",[
+      explorerFolder("android-kotlin","Kotlin / Jetpack Compose","Native Android · modern UI and app architecture",[
+        explorerFile("and-kotlin-main","MainActivity.kt","Application entry point"),
+        explorerFile("and-kotlin-compose","MainScreen.kt","Jetpack Compose screen"),
+        explorerFile("and-kotlin-viewmodel","MainViewModel.kt","UI state and business logic"),
+        explorerFile("and-kotlin-repository","AppRepository.kt","Data access layer"),
+        explorerFile("and-kotlin-database","AppDatabase.kt","Room database"),
+        explorerFile("and-kotlin-dao","AppDao.kt","Room data access object"),
+        explorerFile("and-kotlin-model","Motorcycle.kt","Data model"),
+        explorerFile("and-kotlin-navigation","AppNavigation.kt","Navigation graph"),
+        explorerFile("and-kotlin-theme","Theme.kt","Material theme"),
+        explorerFile("and-kotlin-network","ApiService.kt","Network service interface"),
+        explorerFile("and-kotlin-gradle","build.gradle.kts","Gradle Kotlin DSL"),
+        explorerFile("and-kotlin-manifest","AndroidManifest.xml","App manifest")
+      ]),
+      explorerFolder("android-java","Java","Native Android · Java and XML layouts",[
+        explorerFile("and-java-main","MainActivity.java","Activity entry point"),
+        explorerFile("and-java-app","MainApplication.java","Application class"),
+        explorerFile("and-java-fragment","HomeFragment.java","UI fragment"),
+        explorerFile("and-java-adapter","ItemAdapter.java","RecyclerView adapter"),
+        explorerFile("and-java-model","Motorcycle.java","Data model"),
+        explorerFile("and-java-database","DatabaseHelper.java","SQLite helper"),
+        explorerFile("and-java-layout","activity_main.xml","Android layout"),
+        explorerFile("and-java-values","strings.xml","String resources"),
+        explorerFile("and-java-gradle","build.gradle","Gradle build file"),
+        explorerFile("and-java-manifest","AndroidManifest.xml","App manifest")
+      ]),
+      explorerFolder("android-flutter","Dart / Flutter","Cross-platform mobile application",[
+        explorerFile("and-dart-main","main.dart","Flutter entry point"),
+        explorerFile("and-dart-home","home_page.dart","Home screen"),
+        explorerFile("and-dart-model","app_model.dart","Application data model"),
+        explorerFile("and-dart-router","app_router.dart","Navigation routes"),
+        explorerFile("and-dart-provider","app_provider.dart","State management"),
+        explorerFile("and-dart-api","api_client.dart","REST API client"),
+        explorerFile("and-dart-widget","custom_button.dart","Reusable widget"),
+        explorerFile("and-dart-test","widget_test.dart","Widget test"),
+        explorerFile("and-dart-pubspec","pubspec.yaml","Flutter dependencies")
+      ]),
+      explorerFolder("android-react-native","TypeScript / React Native","Cross-platform mobile application",[
+        explorerFile("and-rn-app","App.tsx","React Native app entry"),
+        explorerFile("and-rn-screen","HomeScreen.tsx","Application screen"),
+        explorerFile("and-rn-navigation","RootNavigator.tsx","Navigation setup"),
+        explorerFile("and-rn-store","appStore.ts","Application state"),
+        explorerFile("and-rn-api","api.ts","API client"),
+        explorerFile("and-rn-types","types.ts","Type definitions"),
+        explorerFile("and-rn-test","App.test.tsx","Component tests"),
+        explorerFile("and-rn-package","package.json","Node dependencies"),
+        explorerFile("and-rn-config","app.json","Application configuration")
+      ]),
+      explorerFolder("android-cpp","C++ / Android NDK","Native C++ modules and JNI integration",[
+        explorerFile("and-cpp-native","native-lib.cpp","Native implementation"),
+        explorerFile("and-cpp-header","native-lib.h","Native declarations"),
+        explorerFile("and-cpp-jni","jni_bridge.cpp","JNI bridge"),
+        explorerFile("and-cpp-cmake","CMakeLists.txt","Native build configuration"),
+        explorerFile("and-cpp-gradle","build.gradle.kts","Android Gradle configuration")
+      ]),
+      explorerFolder("android-testing","Testing & Build","Android test suites and build configuration",[
+        explorerFile("and-test-unit","ExampleUnitTest.kt","Local unit test"),
+        explorerFile("and-test-instrumented","ExampleInstrumentedTest.kt","Device test"),
+        explorerFile("and-test-proguard","proguard-rules.pro","Release shrinker rules"),
+        explorerFile("and-test-settings","settings.gradle.kts","Gradle project settings"),
+        explorerFile("and-test-ci","android.yml","CI build workflow")
+      ])
+    ]),
+    explorerFolder("source-windows","Windows Projects","Desktop software, utilities and Windows automation",[
+      explorerFolder("windows-csharp","C# / .NET","Windows desktop · WPF / WinUI / .NET",[
+        explorerFile("win-cs-program","Program.cs","Application entry point"),
+        explorerFile("win-cs-window","MainWindow.xaml","WPF window layout"),
+        explorerFile("win-cs-code","MainWindow.xaml.cs","Window logic"),
+        explorerFile("win-cs-viewmodel","MainViewModel.cs","MVVM view model"),
+        explorerFile("win-cs-model","AppSettings.cs","Application settings"),
+        explorerFile("win-cs-service","FileService.cs","File system service"),
+        explorerFile("win-cs-project","DesktopApp.csproj",".NET project file"),
+        explorerFile("win-cs-sln","DesktopApp.sln","Solution file")
+      ]),
+      explorerFolder("windows-cpp","C++","Native Windows desktop application",[
+        explorerFile("win-cpp-main","main.cpp","Application entry point"),
+        explorerFile("win-cpp-window","MainWindow.cpp","Window implementation"),
+        explorerFile("win-cpp-header","MainWindow.h","Window declarations"),
+        explorerFile("win-cpp-resource","resource.h","Resource identifiers"),
+        explorerFile("win-cpp-cmake","CMakeLists.txt","CMake build configuration")
+      ]),
+      explorerFolder("windows-python","Python","Python desktop tools and utilities",[
+        explorerFile("win-py-main","main.py","Application entry point"),
+        explorerFile("win-py-ui","window.py","Desktop UI"),
+        explorerFile("win-py-model","models.py","Application models"),
+        explorerFile("win-py-db","database.py","Database access"),
+        explorerFile("win-py-config","config.json","Application configuration"),
+        explorerFile("win-py-requirements","requirements.txt","Python packages"),
+        explorerFile("win-py-test","test_main.py","Automated tests")
+      ]),
+      explorerFolder("windows-java","Java","Java desktop application",[
+        explorerFile("win-java-main","Main.java","Application entry point"),
+        explorerFile("win-java-frame","MainWindow.java","Swing / JavaFX window"),
+        explorerFile("win-java-controller","MainController.java","UI controller"),
+        explorerFile("win-java-model","AppModel.java","Application model"),
+        explorerFile("win-java-pom","pom.xml","Maven project file")
+      ]),
+      explorerFolder("windows-electron","TypeScript / Electron","Cross-platform desktop shell for Windows",[
+        explorerFile("win-electron-main","main.ts","Electron main process"),
+        explorerFile("win-electron-preload","preload.ts","Secure preload bridge"),
+        explorerFile("win-electron-renderer","renderer.tsx","Desktop UI"),
+        explorerFile("win-electron-store","store.ts","Application state"),
+        explorerFile("win-electron-package","package.json","Node project file"),
+        explorerFile("win-electron-vite","vite.config.ts","Build configuration")
+      ]),
+      explorerFolder("windows-powershell","PowerShell","Windows automation and administration scripts",[
+        explorerFile("win-ps-build","Build.ps1","Build automation"),
+        explorerFile("win-ps-setup","Setup-Environment.ps1","Development environment setup"),
+        explorerFile("win-ps-maint","Maintenance.ps1","Local maintenance tasks"),
+        explorerFile("win-ps-backup","Backup-Project.ps1","Local project backup"),
+        explorerFile("win-ps-check","System-Check.ps1","System information report")
+      ])
+    ]),
+    explorerFolder("source-web","Web Development","Frontend, backend and full-stack web applications",[
+      explorerFolder("web-nextjs","Next.js / React / TypeScript","Full-stack React application structure",[
+        explorerFile("web-next-layout","app/layout.tsx","Root application layout"),
+        explorerFile("web-next-page","app/page.tsx","Home page"),
+        explorerFile("web-next-components","components/Header.tsx","Reusable UI component"),
+        explorerFile("web-next-dashboard","components/Dashboard.tsx","Dashboard interface"),
+        explorerFile("web-next-api","app/api/route.ts","API route handler"),
+        explorerFile("web-next-types","types/index.ts","Shared TypeScript types"),
+        explorerFile("web-next-style","app/globals.css","Global styles"),
+        explorerFile("web-next-config","next.config.ts","Next.js configuration"),
+        explorerFile("web-next-package","package.json","Project dependencies")
+      ]),
+      explorerFolder("web-vue","Vue / Nuxt","Component-based frontend development",[
+        explorerFile("web-vue-app","app.vue","Application root"),
+        explorerFile("web-vue-page","pages/index.vue","Home page"),
+        explorerFile("web-vue-component","components/AppCard.vue","Vue component"),
+        explorerFile("web-vue-store","stores/app.ts","State management"),
+        explorerFile("web-vue-config","nuxt.config.ts","Nuxt configuration")
+      ]),
+      explorerFolder("web-angular","Angular","Structured TypeScript web application",[
+        explorerFile("web-ng-main","main.ts","Application bootstrap"),
+        explorerFile("web-ng-component","app.component.ts","Root component"),
+        explorerFile("web-ng-service","app.service.ts","Application service"),
+        explorerFile("web-ng-routing","app.routes.ts","Route definitions"),
+        explorerFile("web-ng-config","angular.json","Angular workspace")
+      ]),
+      explorerFolder("web-html","HTML / CSS / JavaScript","Static websites and browser interfaces",[
+        explorerFile("web-html-index","index.html","Website entry page"),
+        explorerFile("web-html-style","styles.css","Responsive style sheet"),
+        explorerFile("web-html-script","app.js","Browser application logic"),
+        explorerFile("web-html-assets","assets.json","Asset index"),
+        explorerFile("web-html-readme","README.md","Project documentation")
+      ]),
+      explorerFolder("web-node","Node.js / Express","Backend services and REST APIs",[
+        explorerFile("web-node-server","server.ts","HTTP server"),
+        explorerFile("web-node-routes","routes/index.ts","API routes"),
+        explorerFile("web-node-controller","controllers/user.ts","Request controller"),
+        explorerFile("web-node-middleware","middleware/auth.ts","Authentication middleware"),
+        explorerFile("web-node-config","config/database.ts","Database configuration"),
+        explorerFile("web-node-env",".env.example","Environment variable template")
+      ])
+    ]),
+    explorerFolder("source-backend","Backend & API","Server applications and service development",[
+      explorerFolder("backend-python","Python · FastAPI / Django","Python web services and APIs",[
+        explorerFile("back-py-main","main.py","Service entry point"),
+        explorerFile("back-py-router","routers/api.py","API routes"),
+        explorerFile("back-py-schema","schemas.py","Request and response schemas"),
+        explorerFile("back-py-model","models.py","Data models"),
+        explorerFile("back-py-service","services.py","Business services"),
+        explorerFile("back-py-requirements","requirements.txt","Python dependencies")
+      ]),
+      explorerFolder("backend-php","PHP / Laravel","PHP web application structure",[
+        explorerFile("back-php-routes","routes/web.php","Web routes"),
+        explorerFile("back-php-api","routes/api.php","API routes"),
+        explorerFile("back-php-controller","app/Http/Controllers/Controller.php","Controller"),
+        explorerFile("back-php-model","app/Models/User.php","Eloquent model"),
+        explorerFile("back-php-migration","database/migrations/create_users_table.php","Database migration"),
+        explorerFile("back-php-composer","composer.json","Composer dependencies")
+      ]),
+      explorerFolder("backend-go","Go","Go service and API project",[
+        explorerFile("back-go-main","main.go","Service entry point"),
+        explorerFile("back-go-handler","handler.go","HTTP handlers"),
+        explorerFile("back-go-model","model.go","Data structures"),
+        explorerFile("back-go-module","go.mod","Go module definition"),
+        explorerFile("back-go-test","handler_test.go","Unit tests")
+      ]),
+      explorerFolder("backend-rust","Rust","Rust service and systems project",[
+        explorerFile("back-rust-main","main.rs","Application entry point"),
+        explorerFile("back-rust-lib","lib.rs","Library module"),
+        explorerFile("back-rust-config","config.rs","Configuration module"),
+        explorerFile("back-rust-cargo","Cargo.toml","Cargo manifest")
+      ])
+    ]),
+    explorerFolder("source-game-dev","Game Development","Game prototypes, gameplay systems and engine projects",[
+      explorerFolder("gamedev-unity","Unity / C#","Unity game project structure",[
+        explorerFile("gd-unity-player","PlayerController.cs","Player movement"),
+        explorerFile("gd-unity-camera","CameraController.cs","Camera behaviour"),
+        explorerFile("gd-unity-enemy","EnemyAI.cs","Enemy logic"),
+        explorerFile("gd-unity-game","GameManager.cs","Game state manager"),
+        explorerFile("gd-unity-scene","MainScene.unity","Game scene"),
+        explorerFile("gd-unity-project","ProjectSettings.asset","Project settings")
+      ]),
+      explorerFolder("gamedev-unreal","Unreal Engine / C++","Unreal Engine gameplay modules",[
+        explorerFile("gd-ue-character","MyCharacter.cpp","Character implementation"),
+        explorerFile("gd-ue-header","MyCharacter.h","Character declarations"),
+        explorerFile("gd-ue-mode","MyGameMode.cpp","Game mode"),
+        explorerFile("gd-ue-build","MyGame.Build.cs","Module build rules"),
+        explorerFile("gd-ue-config","DefaultEngine.ini","Engine configuration")
+      ]),
+      explorerFolder("gamedev-godot","Godot / GDScript","Godot game project structure",[
+        explorerFile("gd-godot-main","main.tscn","Main scene"),
+        explorerFile("gd-godot-player","player.gd","Player script"),
+        explorerFile("gd-godot-enemy","enemy.gd","Enemy script"),
+        explorerFile("gd-godot-project","project.godot","Project configuration"),
+        explorerFile("gd-godot-input","input_map.cfg","Input map")
+      ]),
+      explorerFolder("gamedev-assets","Game Assets & Design","Reusable game assets and data references",[
+        explorerFile("gd-assets-items","items.json","Item catalogue"),
+        explorerFile("gd-assets-levels","levels.json","Level definitions"),
+        explorerFile("gd-assets-dialogue","dialogue.json","Dialogue data"),
+        explorerFile("gd-assets-ui","ui-atlas.png","UI atlas placeholder"),
+        explorerFile("gd-assets-readme","README.md","Asset and folder guide")
+      ])
+    ]),
+    explorerFolder("source-data","Database & Data","Database schemas, migrations and data access examples",[
+      explorerFolder("data-sql","SQL / PostgreSQL / MySQL","Relational database examples",[
+        explorerFile("data-sql-schema","schema.sql","Database schema"),
+        explorerFile("data-sql-users","users.sql","User table definition"),
+        explorerFile("data-sql-migrations","migrations.sql","Schema migrations"),
+        explorerFile("data-sql-seed","seed.sql","Development seed data"),
+        explorerFile("data-sql-index","indexes.sql","Index definitions")
+      ]),
+      explorerFolder("data-sqlite","SQLite / Room","Embedded database examples",[
+        explorerFile("data-sqlite-db","app.db","Database placeholder"),
+        explorerFile("data-sqlite-schema","schema.sql","SQLite schema"),
+        explorerFile("data-sqlite-room","AppDatabase.kt","Room database class"),
+        explorerFile("data-sqlite-dao","AppDao.kt","Data access object")
+      ]),
+      explorerFolder("data-nosql","MongoDB / Redis","Document and in-memory data stores",[
+        explorerFile("data-mongo-model","user.model.ts","Document model"),
+        explorerFile("data-mongo-seed","seed-data.js","Development seed script"),
+        explorerFile("data-redis-cache","cache.ts","Cache access layer"),
+        explorerFile("data-redis-config","redis.config.ts","Redis connection config")
+      ])
+    ]),
+    explorerFolder("source-embedded","Embedded & IoT","Microcontroller, electronics and sensor projects",[
+      explorerFolder("embedded-arduino","Arduino / C++","Arduino sketches and hardware interfaces",[
+        explorerFile("emb-arduino-main","main.ino","Arduino sketch"),
+        explorerFile("emb-arduino-sensor","sensor.cpp","Sensor reader"),
+        explorerFile("emb-arduino-display","display.cpp","Display driver"),
+        explorerFile("emb-arduino-config","platformio.ini","PlatformIO configuration")
+      ]),
+      explorerFolder("embedded-esp32","ESP32 / MicroPython","ESP32 firmware and connected devices",[
+        explorerFile("emb-esp-main","boot.py","MicroPython boot file"),
+        explorerFile("emb-esp-app","main.py","Firmware entry point"),
+        explorerFile("emb-esp-wifi","wifi_manager.py","Wi-Fi connection helper"),
+        explorerFile("emb-esp-sensor","sensor_reader.py","Sensor interface"),
+        explorerFile("emb-esp-platform","platformio.ini","Build configuration")
+      ])
+    ]),
+    explorerFolder("source-scripting","Scripts & Automation","Developer utilities, command-line tools and automation",[
+      explorerFolder("scripts-python","Python Scripts","Small utilities and automation helpers",[
+        explorerFile("scr-py-organizer","file_organizer.py","Folder organisation utility"),
+        explorerFile("scr-py-image","image_batch.py","Image processing helper"),
+        explorerFile("scr-py-report","generate_report.py","Report generator"),
+        explorerFile("scr-py-logging","logging_config.py","Logging configuration"),
+        explorerFile("scr-py-requirements","requirements.txt","Script dependencies")
+      ]),
+      explorerFolder("scripts-shell","Shell / Bash","Linux and macOS shell scripts",[
+        explorerFile("scr-sh-install","install.sh","Setup script"),
+        explorerFile("scr-sh-backup","backup.sh","Backup helper"),
+        explorerFile("scr-sh-deploy","deploy.sh","Deployment script"),
+        explorerFile("scr-sh-env","environment.sh","Environment variables")
+      ]),
+      explorerFolder("scripts-powershell","PowerShell","Windows developer scripts",[
+        explorerFile("scr-ps-build","build-all.ps1","Build helper"),
+        explorerFile("scr-ps-clean","clean-cache.ps1","Cache cleanup"),
+        explorerFile("scr-ps-backup","backup-workspace.ps1","Workspace backup"),
+        explorerFile("scr-ps-diagnostics","diagnostics.ps1","Diagnostic report")
+      ])
+    ]),
+    explorerFolder("source-personal-projects","Personal Project Structures","Named project layouts for the hexrut and ZP workspace",[
+      explorerFolder("project-hexrut-os","hexrut OS","Next.js · React · TypeScript desktop-style web workspace",[
+        explorerFile("proj-hexrut-package","package.json","Project dependencies"),
+        explorerFile("proj-hexrut-app","src/app/page.tsx","Main application page"),
+        explorerFile("proj-hexrut-content","src/components/desktop/AppContent.tsx","Desktop application content"),
+        explorerFile("proj-hexrut-desktop","src/components/desktop/Desktop.tsx","Desktop shell"),
+        explorerFile("proj-hexrut-style","src/app/hexrut-v3.css","Workspace theme and styles"),
+        explorerFile("proj-hexrut-api","src/app/api/","API route directory"),
+        explorerFile("proj-hexrut-config","next.config.ts","Next.js configuration")
+      ]),
+      explorerFolder("project-zp-engine","ZP MOTOR ENGINE PRO","Android · Kotlin · Jetpack Compose project layout",[
+        explorerFile("proj-zp-engine-main","MainActivity.kt","Android entry point"),
+        explorerFile("proj-zp-engine-calc","TargetCrCalculator.kt","Target CR calculation screen"),
+        explorerFile("proj-zp-engine-model","MotorcycleSpec.kt","Motorcycle specification model"),
+        explorerFile("proj-zp-engine-db","MotorcycleDatabase.kt","Editable motorcycle database"),
+        explorerFile("proj-zp-engine-history","CalculationHistory.kt","Calculation history"),
+        explorerFile("proj-zp-engine-gradle","build.gradle.kts","Gradle configuration")
+      ]),
+      explorerFolder("project-zp-bill","ZP BILL","Android · Kotlin · Jetpack Compose billing project layout",[
+        explorerFile("proj-zp-bill-main","MainActivity.kt","Application entry point"),
+        explorerFile("proj-zp-bill-items","ItemCatalog.kt","Workshop item catalogue"),
+        explorerFile("proj-zp-bill-invoice","InvoiceScreen.kt","Invoice creation screen"),
+        explorerFile("proj-zp-bill-customer","Customer.kt","Customer data model"),
+        explorerFile("proj-zp-bill-history","BillHistory.kt","Bill history and search"),
+        explorerFile("proj-zp-bill-export","InvoiceExport.kt","Text / PDF export"),
+        explorerFile("proj-zp-bill-db","BillDatabase.kt","Local database")
+      ]),
+      explorerFolder("project-moto-diag","MOTO DIAG","Android · live ECU diagnostic application layout",[
+        explorerFile("proj-moto-main","MainActivity.kt","Application entry point"),
+        explorerFile("proj-moto-connection","EcuConnection.kt","Diagnostic connection layer"),
+        explorerFile("proj-moto-protocol","DiagnosticProtocol.kt","Protocol handling"),
+        explorerFile("proj-moto-codes","FaultCodeDatabase.kt","Fault code reference"),
+        explorerFile("proj-moto-scan","LiveScannerScreen.kt","Scanner UI"),
+        explorerFile("proj-moto-history","ScanHistory.kt","Diagnostic history")
+      ]),
+      explorerFolder("project-hexrut-detector","HEXRUT Element Detector","Desktop overlay and detection project layout",[
+        explorerFile("proj-detector-main","main.py","Application entry point"),
+        explorerFile("proj-detector-overlay","overlay.py","Overlay window logic"),
+        explorerFile("proj-detector-ocr","ocr_engine.py","OCR processing module"),
+        explorerFile("proj-detector-elements","element_database.json","Element reference data"),
+        explorerFile("proj-detector-config","settings.json","User settings"),
+        explorerFile("proj-detector-requirements","requirements.txt","Python dependencies")
+      ])
+    ])
+  ])
+];
+
+// Turn game catalogue titles into navigable game-directory layouts.
+// These are Explorer catalogue structures, not physical game installation files.
+function buildGameDirectory(entry:ExplorerFileEntry):ExplorerFolderEntry {
+  const base="gamepath-"+entry.id;
+  const slug=entry.name.split(" · ")[0].replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48)||"Game";
+  return explorerFolder(
+    "game-dir-"+entry.id,
+    entry.name,
+    "Game directory template · "+entry.detail,
+    [
+      explorerFolder(base+"-binaries","Binaries","Executable files and runtime libraries",[
+        explorerFolder(base+"-win64","Win64","64-bit Windows client files",[
+          explorerFile(base+"-exe",slug+".exe","Main game executable · catalogue entry"),
+          explorerFile(base+"-launcher",slug+"_Launcher.exe","Game launcher · catalogue entry"),
+          explorerFile(base+"-steam","steam_api64.dll","Platform runtime library · catalogue entry"),
+          explorerFile(base+"-crash","crashhandler64.dll","Crash handler · catalogue entry")
+        ])
+      ]),
+      explorerFolder(base+"-content","Content","Game assets, archives and localization",[
+        explorerFolder(base+"-paks","Paks","Packed game data",[
+          explorerFile(base+"-pak0","pakchunk0-Windows.pak","Asset package · catalogue entry"),
+          explorerFile(base+"-pak1","pakchunk1-Windows.pak","Asset package · catalogue entry"),
+          explorerFile(base+"-manifest","asset_manifest.json","Asset index · catalogue entry")
+        ]),
+        explorerFolder(base+"-assets","Assets","Shared content assets",[
+          explorerFile(base+"-textures","Textures.bundle","Texture resources · catalogue entry"),
+          explorerFile(base+"-audio","Audio.bundle","Audio resources · catalogue entry"),
+          explorerFile(base+"-locales","Localization.bundle","Language resources · catalogue entry")
+        ])
+      ]),
+      explorerFolder(base+"-config","Config","Game and user configuration",[
+        explorerFile(base+"-default","DefaultGame.ini","Default game settings · catalogue entry"),
+        explorerFile(base+"-video","GameUserSettings.ini","Display and graphics settings · catalogue entry"),
+        explorerFile(base+"-input","Input.ini","Keyboard and controller bindings · catalogue entry"),
+        explorerFile(base+"-audio-config","Audio.ini","Sound settings · catalogue entry")
+      ]),
+      explorerFolder(base+"-saved","Saved","Profiles, saved games, logs and crash reports",[
+        explorerFolder(base+"-savegames","SaveGames","Player progress and save slots",[
+          explorerFile(base+"-save1","SaveSlot_01.sav","Save slot placeholder"),
+          explorerFile(base+"-profile","PlayerProfile.dat","Player profile placeholder")
+        ]),
+        explorerFolder(base+"-logs","Logs","Runtime and diagnostic logs",[
+          explorerFile(base+"-log","Game.log","Runtime log placeholder"),
+          explorerFile(base+"-session","Session.log","Session log placeholder")
+        ]),
+        explorerFolder(base+"-crashes","Crashes","Crash dumps and diagnostic reports",[
+          explorerFile(base+"-crashlog","CrashReport.txt","Crash report placeholder")
+        ])
+      ]),
+      explorerFolder(base+"-support","Support","Version, manifest and support files",[
+        explorerFile(base+"-version","version.txt","Game version reference"),
+        explorerFile(base+"-readme","README.txt","Directory notes"),
+        explorerFile(base+"-install","install-manifest.json","Installation manifest placeholder")
+      ])
+    ]
+  );
+}
+function organiseGameEntries(entry:ExplorerEntry):ExplorerEntry {
+  if(entry.kind==="file") return buildGameDirectory(entry);
+  // Keep the separately modelled online Ragnarok client directory intact.
+  if(entry.id==="online-games"||entry.id==="ragnarok-series") return entry;
+  return {...entry,children:entry.children.map(organiseGameEntries)};
+}
+const gamesRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="games");
+if(gamesRoot) gamesRoot.children=gamesRoot.children.map(organiseGameEntries);
+
+function findExplorerFolder(items:ExplorerEntry[],id:string):ExplorerFolderEntry|null {
+  for(const item of items){
+    if(item.kind!=="folder")continue;
+    if(item.id===id)return item;
+    const nested=findExplorerFolder(item.children,id);
+    if(nested)return nested;
+  }
+  return null;
+}
+function getExplorerContents(path:string[]):ExplorerEntry[] {
+  let items=explorerTree;
+  for(const id of path){
+    const folder=items.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id===id);
+    if(!folder)return [];
+    items=folder.children;
+  }
+  return items;
+}
+function getExplorerIcon(item:ExplorerEntry) {
+  if(item.kind==="folder"){
+    if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
+    if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return Film;
+    if(item.id.startsWith("game-dir-")||item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
+    if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return Code;
+    if(item.id==="hacking"||item.id.startsWith("hack-"))return Shield;
+    return Folder;
+  }
+  const n=item.name.toLowerCase();
+  if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return Captions;
+  if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return Film;
+  if(n.endsWith(".mp3")||n.endsWith(".aac")||n.endsWith(".wav")||n.endsWith(".m3u8"))return Radio;
+  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js")||n.endsWith(".json"))return Code;
+  return FileText;
+}
+function getExplorerIconTone(item:ExplorerEntry) {
+  if(item.kind==="folder"){
+    if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return "movie";
+    if(item.id.startsWith("game-dir-"))return "game";
+    if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return "game";
+    if(item.id==="source-code"||item.id.startsWith("source-")||item.id.startsWith("android-")||item.id.startsWith("windows-")||item.id.startsWith("web-")||item.id.startsWith("backend-")||item.id.startsWith("gamedev-")||item.id.startsWith("project-"))return "code";
+    if(item.id==="hacking"||item.id.startsWith("hack-"))return "security";
+    return "folder";
+  }
+  const n=item.name.toLowerCase();
+  if(n.endsWith(".srt")||n.endsWith(".ass")||n.endsWith(".vtt"))return "subtitle";
+  if(n.endsWith(".mkv")||n.endsWith(".mp4")||n.endsWith(".avi")||n.endsWith(".mov"))return "movie";
+  if(n.endsWith(".kt")||n.endsWith(".java")||n.endsWith(".ts")||n.endsWith(".tsx")||n.endsWith(".py")||n.endsWith(".cpp")||n.endsWith(".cs")||n.endsWith(".js"))return "code";
+  return "file";
+}
+function ExplorerEmptyState({folder}:{folder:ExplorerFolderEntry|null}) {
+  const Icon=folder?getExplorerIcon(folder):FolderOpen;
+  const isMovie=folder?.id.startsWith("movie-")||folder?.id==="movies";
+  const isGame=folder?.id.startsWith("ronw-")||folder?.id==="online-ragnarok-new-world";
+  const isCode=folder?.id.startsWith("source-")||folder?.id.startsWith("android-")||folder?.id.startsWith("windows-");
+  const caption=isMovie?"MOVIE ARCHIVE":isGame?"GAME DIRECTORY":isCode?"SOURCE WORKSPACE":"FOLDER DIRECTORY";
+  const detail=isMovie?"Movie artwork, video and subtitle listings can be organised here.":isGame?"This folder is ready for game resources and client assets.":isCode?"Project files and source modules will appear in this workspace.":"This folder is ready for its contents.";
+  return <div className={"explorer-empty-state "+(isMovie?"is-movie":isGame?"is-game":isCode?"is-code":"")}>
+    <div className="explorer-empty-emblem"><span/><Icon size={34}/><i/></div>
+    <b>{caption}</b><strong>{folder?.name||"This PC"}</strong><p>{detail}</p>
+    <small>HEX / DIRECTORY</small>
+  </div>;
+}
+function FileExplorer(){
+  const [path,setPath]=useState<string[]>([]);
+  const [query,setQuery]=useState("");
+  const currentFolder=path.length?findExplorerFolder(explorerTree,path[path.length-1]):null;
+  const currentItems=getExplorerContents(path);
+  const filtered=currentItems.filter(item=>(item.name+" "+(item.kind==="folder"?item.description:item.detail)).toLowerCase().includes(query.trim().toLowerCase()));
+  const folderCount=filtered.filter(item=>item.kind==="folder").length;
+  const fileCount=filtered.length-folderCount;
+  const breadcrumbs=path.map(id=>findExplorerFolder(explorerTree,id)).filter((item):item is ExplorerFolderEntry=>item!==null);
+  return <div className="app-page explorer-page">
+    <PanelTitle eyebrow="PERSONAL / FILE SYSTEM" title="File Explorer." description="Browse folders and file listings. File previews and opening are disabled."/>
+    <div className="explorer-location">
+      <button type="button" onClick={()=>{setPath([]);setQuery("");}}><Home size={14}/> This PC</button>
+      {breadcrumbs.map((folder,index)=><div className="explorer-crumb" key={folder.id}><ChevronRight size={13}/><button type="button" onClick={()=>{setPath(path.slice(0,index+1));setQuery("");}}>{folder.name}</button></div>)}
+    </div>
+    <div className="explorer-toolbar">
+      <div className="explorer-toolbar-left">
+        {path.length>0?<button className="explorer-back" type="button" onClick={()=>{setPath(path.slice(0,-1));setQuery("");}}><ArrowLeft size={14}/> Back</button>:<span className="explorer-root-label">ROOT DIRECTORY</span>}
+        <span className="explorer-count">{folderCount} folders · {fileCount} files</span>
+      </div>
+      <label className="explorer-search"><Search size={14}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search this folder..." aria-label="Search current folder"/></label>
+    </div>
+    {currentFolder&&<div className="explorer-folder-heading"><FolderOpen size={16}/><div><strong>{currentFolder.name}</strong><small>{currentFolder.description}</small></div></div>}
+    <div className="explorer-grid">
+      {filtered.map(item=>{
+        const Icon=getExplorerIcon(item);
+        return item.kind==="folder"?
+          <button type="button" className="explorer-entry explorer-folder" key={item.id} onClick={()=>{setPath([...path,item.id]);setQuery("");}}>
+            <span className={"explorer-entry-icon folder tone-"+getExplorerIconTone(item)}><Icon size={20}/></span>
+            <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.description}</small><em>{item.children.filter(child=>child.kind==="folder").length} folders · {item.children.filter(child=>child.kind==="file").length} files</em></span>
+            <ChevronRight className="explorer-entry-arrow" size={15}/>
+          </button>:
+          <div className="explorer-entry explorer-file" key={item.id} aria-disabled="true" title="File listing only — opening is disabled">
+            <span className={"explorer-entry-icon file tone-"+getExplorerIconTone(item)}><Icon size={19}/></span>
+            <span className="explorer-entry-copy"><strong>{item.name}</strong><small>{item.detail}</small><em>LIST ONLY · PREVIEW DISABLED</em></span>
+            <span className="explorer-file-lock">LOCKED</span>
+          </div>;
+      })}
+      {filtered.length===0&&(query.trim()?<div className="explorer-empty"><Search size={25}/><strong>No matching items</strong><span>Try another search in this folder.</span></div>:<ExplorerEmptyState folder={currentFolder}/>)}
+    </div>
+    <div className="explorer-footer"><span><Folder size={13}/> FOLDER NAVIGATION ENABLED</span><span><ShieldCheck size={13}/> FILE OPENING DISABLED</span></div>
+  </div>;
+}
+
+
+type RadioStation={id:string;name:string;genre:string;language:string;stream:string;quality:string;accent:string};
+const radioStations:RadioStation[]=[
+  {id:"terengganu-fm",name:"Terengganu FM",genre:"Local · News · Music",language:"Malay",stream:"https://22243.live.streamtheworld.com/TERENGGANU_FMAAC_SC",quality:"AAC+ · 64 kbps",accent:"cyan"},
+  {id:"988",name:"988 FM",genre:"Chinese Music · Talk · News",language:"Chinese",stream:"https://28103.live.streamtheworld.com/988_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"red"},
+  {id:"ai-fm",name:"Ai FM",genre:"Chinese Music · Variety",language:"Chinese",stream:"https://28153.live.streamtheworld.com/AI_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"gold"},
+  {id:"traxx-fm",name:"TraXX FM",genre:"English · Music · Lifestyle",language:"English",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/TRAXX_FMAAC_SC",quality:"AAC+ · 64 kbps",accent:"cyan"},
+  {id:"kelantan-fm",name:"Kelantan FM",genre:"Regional · Local Music",language:"Malay",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/KELANTAN_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"cyan"},
+  {id:"sabah-fm",name:"Sabah FM",genre:"Regional · News · Music",language:"Malay",stream:"https://playerservices.streamtheworld.com/api/livestream-redirect/SABAH_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"cyan"},
+  {id:"pahang-fm",name:"Pahang FM",genre:"Regional · News · Music",language:"Malay",stream:"https://28163.live.streamtheworld.com/PAHANG_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"cyan"},
+  {id:"red-fm",name:"REDfm",genre:"Sarawak · Adult Contemporary",language:"English",stream:"https://22273.live.streamtheworld.com/RED_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"red"},
+  {id:"gegar-muzik",name:"Gegar Muzik FM",genre:"Malay Hits · Music",language:"Malay",stream:"https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1",quality:"AAC+ · 128 kbps",accent:"red"},
+  {id:"radio-rosak",name:"Radio Rosak",genre:"Alternative Rock · Jazz · Pop",language:"Mixed",stream:"https://radiorosak.radioca.st/stream",quality:"AAC+ · 48 kbps",accent:"violet"},
+  {id:"myfriends",name:"MyFriends Station",genre:"Classic Rock · Local Music",language:"Mixed",stream:"https://cast3.asurahosting.com/proxy/myfriend/stream",quality:"MP3 · 128 kbps",accent:"gold"},
+  {id:"jei-fm",name:"Jei FM Klang",genre:"Tamil · Kollywood",language:"Tamil",stream:"https://usa3.fastcast4u.com/proxy/jeifm?mp=/1",quality:"MP3 · 320 kbps",accent:"red"},
+  {id:"slow-rock-90",name:"Slow Rock 90s",genre:"90s · Classic Rock",language:"Mixed",stream:"https://stream.zeno.fm/hiut6cwfoneuv",quality:"MP3 · 128 kbps",accent:"violet"},
+  {id:"minnal-fm",name:"Minnal FM",genre:"Tamil · News · Music",language:"Tamil",stream:"https://28153.live.streamtheworld.com/MINNAL_FMAAC.aac",quality:"AAC+ · 64 kbps",accent:"gold"}
+];
+
+function OnlineRadioPlayer(){
+  const audioRef=useRef<HTMLAudioElement|null>(null);
+  const [stationId,setStationId]=useState("terengganu-fm");
+  const [playing,setPlaying]=useState(false);
+  const [volume,setVolume]=useState(0.8);
+  const [status,setStatus]=useState("READY");
+  const [error,setError]=useState("");
+  const [filter,setFilter]=useState("ALL");
+  const activeStation=radioStations.find(station=>station.id===stationId)||radioStations[0];
+  const visibleStations=radioStations.filter(station=>filter==="ALL"||station.language.toUpperCase()===filter);
+
+  useEffect(()=>{
+    const audio=audioRef.current;
+    if(!audio)return;
+    audio.pause();
+    audio.src=activeStation.stream;
+    audio.load();
+    setPlaying(false);
+    setStatus("READY");
+    setError("");
+  },[stationId,activeStation.stream]);
+
+  useEffect(()=>{
+    if(audioRef.current)audioRef.current.volume=volume;
+  },[volume]);
+
+  const togglePlayback=async()=>{
+    const audio=audioRef.current;
+    if(!audio)return;
+    if(playing){
+      audio.pause();
+      setPlaying(false);
+      setStatus("PAUSED");
+      return;
+    }
+    setError("");
+    setStatus("CONNECTING");
+    try{
+      await audio.play();
+    }catch{
+      setPlaying(false);
+      setStatus("UNAVAILABLE");
+      setError("This direct stream could not be started. Check your connection or choose another station.");
+    }
+  };
+
+  const selectStation=(id:string)=>{
+    if(id===stationId)return;
+    audioRef.current?.pause();
+    setPlaying(false);
+    setStationId(id);
+  };
+
+  return <div className="app-page radio-page">
+    <PanelTitle eyebrow="MALAYSIA / DIRECT RADIO" title="hexrut Radio." description="Direct-play Malaysian radio streams only. Select a station and press Play."/>
+    <audio
+      ref={audioRef}
+      preload="none"
+      onPlaying={()=>{setPlaying(true);setStatus("ON AIR");setError("");}}
+      onPause={()=>setPlaying(false)}
+      onWaiting={()=>setStatus("BUFFERING")}
+      onStalled={()=>setStatus("BUFFERING")}
+      onError={()=>{setPlaying(false);setStatus("UNAVAILABLE");setError("The station stream is offline or could not be reached. Please select another direct stream.");}}
+    />
+    <section className="radio-now-card">
+      <div className="radio-now-top">
+        <span><Signal size={14}/> DIRECT STREAM · {radioStations.length} STATIONS</span>
+        <b className={playing?"radio-status-live":"radio-status-ready"}><i/>{status}</b>
+      </div>
+      <div className="radio-now-main">
+        <div className={"radio-art radio-art-"+activeStation.accent}><span className="radio-art-orbit"/><Radio size={38}/><small>HEX / FM</small></div>
+        <div className="radio-now-copy">
+          <small>NOW SELECTED</small>
+          <h3>{activeStation.name}</h3>
+          <p>{activeStation.genre}</p>
+          <div className="radio-tags"><span>{activeStation.language}</span><span>{activeStation.quality}</span><span>DIRECT AUDIO</span></div>
+        </div>
+      </div>
+      <div className="radio-controls">
+        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":"Play radio"}>
+          {playing?<Pause size={20} fill="currentColor"/>:<Play size={20} fill="currentColor"/>}
+          {playing?"Pause":"Play Live Radio"}
+        </button>
+        <label className="radio-volume">
+          {volume===0?<VolumeX size={17}/>:<Volume2 size={17}/>}
+          <input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>setVolume(Number(event.target.value))}/>
+          <span>{Math.round(volume*100)}%</span>
+        </label>
+      </div>
+      {error&&<p className="radio-error" role="status">{error}</p>}
+      <div className="radio-equalizer" aria-hidden="true">{Array.from({length:thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}}/>)}</div>
+    </section>
+    <div className="radio-list-header">
+      <div><span>DIRECT STREAM DIRECTORY</span><h3>Choose a station</h3><small>{visibleStations.length} playable stream entries</small></div>
+      <label className="radio-filter"><select value={filter} onChange={event=>setFilter(event.target.value)}>
+        <option value="ALL">All languages</option>
+        <option value="MALAY">Malay</option>
+        <option value="ENGLISH">English</option>
+        <option value="CHINESE">Chinese</option>
+        <option value="TAMIL">Tamil</option>
+        <option value="MIXED">Mixed</option>
+      </select></label>
+    </div>
+    <div className="radio-station-grid">
+      {visibleStations.map(station=><button type="button" key={station.id} className={"radio-station-card "+(station.id===stationId?"selected":"")} onClick={()=>selectStation(station.id)}>
+        <span className={"radio-station-mark "+station.accent}><Radio size={17}/></span>
+        <span className="radio-station-copy"><strong>{station.name}</strong><small>{station.genre}</small><em>{station.language} · {station.quality}</em></span>
+        <span className="radio-station-select">{station.id===stationId?"SELECTED":"PLAY"}</span>
+      </button>)}
+    </div>
+    <p className="radio-disclaimer">Only direct audio stream URLs are listed here. Broadcaster website links and web-player-only stations are excluded. Third-party stream availability can still change.</p>
+  </div>;
+}
+const thirtyBars=24;
+
+function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;description:string}) {
+  return <div className="app-panel-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2><p>{description}</p></div>;
+}
+
+function ServerMonitor() {
+  const cpuRef=useRef(23);
+  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,cpuTemp:63,gpuTemp:54,gpuHotspot:66,vram:18.4,fanRPM:1380,pumpRPM:2460,download:38,upload:12,requests:1248,latency:28,uptimeSeconds:17342});
+  const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,23]);
+  useEffect(()=>{
+    const id=window.setInterval(()=>{
+      const cpu=Math.max(4,Math.min(88,cpuRef.current+Math.round(Math.random()*16-8)));
+      cpuRef.current=cpu;
+      setSeries(oldSeries=>[...oldSeries.slice(-20),cpu]);
+      setMetrics(old=>{
+        return {
+          cpu,ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
+          ssd:old.ssd,gpu:Math.max(3,Math.min(75,old.gpu+Math.round(Math.random()*14-7))),
+          temp:Math.max(35,Math.min(67,old.temp+Math.round(Math.random()*4-2))),
+          cpuTemp:Math.max(48,Math.min(84,old.cpuTemp+Math.round(Math.random()*4-2))),
+          gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*4-2))),
+          gpuHotspot:Math.max(54,Math.min(92,old.gpuHotspot+Math.round(Math.random()*5-2))),
+          vram:Math.max(7.2,Math.min(29.5,old.vram+Math.random()*1.2-.6)),
+          fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*70-35))),
+          pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*28-14))),
+          uptimeSeconds:old.uptimeSeconds+1,
+          download:Math.max(4,Math.min(95,old.download+Math.round(Math.random()*18-9))),
+          upload:Math.max(2,Math.min(60,old.upload+Math.round(Math.random()*10-5))),
+          requests:old.requests+Math.floor(Math.random()*8),
+          latency:Math.max(12,Math.min(75,old.latency+Math.round(Math.random()*10-5)))
+        };
+      });
+    },1400);
+    return ()=>window.clearInterval(id);
+  },[]);
+  const uptimeHours=Math.floor(metrics.uptimeSeconds/3600);
+  const uptimeMinutes=Math.floor((metrics.uptimeSeconds%3600)/60);
+  const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
+  const hardware=[
+    {label:"PROCESSOR",value:"AMD Ryzen 9 9950X3D2",detail:"16 cores · 32 threads",icon:Cpu},
+    {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32GB GDDR7 · Lightning Z class",icon:Gauge},
+    {label:"MOTHERBOARD",value:"ASRock X870E Taichi",detail:"AM5 · PCIe 5.0 · Wi-Fi 7",icon:CircuitBoard},
+    {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64GB DDR5 · Dual channel",icon:MemoryStick},
+    {label:"STORAGE",value:"5TB · 3 Drives",detail:"1TB Samsung 990 PRO (Gen4) · 2TB WD_BLACK SN8100 + 2TB Crucial T705 (Gen5)",icon:HardDrive},
+    {label:"COOLING",value:"360mm liquid cooling",detail:"AIO radiator · Pump monitored",icon:Droplets},
+    {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600W · Titanium-class efficiency",icon:Zap},
+    {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD showcase panel",icon:Monitor}
+  ];
+  const cards=[
+    {label:"CPU load",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
+    {label:"Memory",value:metrics.ram,unit:"%",icon:Activity,color:"violet"},
+    {label:"Storage",value:metrics.ssd,unit:"%",icon:HardDrive,color:"amber"},
+    {label:"GPU load",value:metrics.gpu,unit:"%",icon:Radio,color:"cyan"}
+  ];
+  return <div className="monitor-page">
+    <div className="monitor-banner"><div><h3>System telemetry</h3><p>Hardware performance overview and environment readings</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
+    <section className="monitor-hardware-card">
+      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>PC Cap Ayam Sahaja</h3></div><b>SHOWCASE BUILD</b></div>
+      <div className="monitor-hardware-grid">{hardware.map(part=>{const Icon=part.icon;return <div className="monitor-hardware-item" key={part.label}><span><Icon size={16}/></span><div><small>{part.label}</small><strong>{part.value}</strong><em>{part.detail}</em></div></div>;})}</div>
+    </section>
+    <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div></div>;})}</div>
+    <div className="monitor-lower">
+      <div className="monitor-chart-card"><div className="card-heading"><div><strong>CPU activity</strong><small>Activity trend</small></div><span className="live-pill">TREND</span></div><div className="bar-chart">{series.map((v,i)=><span key={i} style={{height:v+"%"}}/>)}</div><div className="chart-axis"><span>OLDER</span><span>NOW</span></div></div>
+      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> CPU package</span><b>{metrics.cpuTemp}°C</b></div><div className="reading-row"><span><Thermometer size={15}/> GPU core / hotspot</span><b>{metrics.gpuTemp}° / {metrics.gpuHotspot}°C</b></div><div className="reading-row"><span><MemoryStick size={15}/> GPU VRAM</span><b>{metrics.vram.toFixed(1)} / 32 GB</b></div><div className="reading-row"><span><Fan size={15}/> Case / radiator fans</span><b>{metrics.fanRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><Droplets size={15}/> AIO pump</span><b>{metrics.pumpRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><Activity size={15}/> Uptime</span><b>{uptimeFormatted}</b></div></div>
+    </div></div>;
+}
+
+function Guestbook() {
+  const [name,setName]=useState("");
+  const [message,setMessage]=useState("");
+  const [entries,setEntries]=useState<{id:number;name:string;message:string;created_at:string}[]>([]);
+  const [sent,setSent]=useState(false);
+  const [error,setError]=useState("");
+  const [loading,setLoading]=useState(false);
+  useEffect(()=>{
+    let cancelled=false;
+    fetch("/api/guestbook",{cache:"no-store"}).then(async response=>{
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Guestbook storage is not ready.");
+      if(!cancelled)setEntries(data.entries||[]);
+    }).catch(e=>{if(!cancelled)setError(e instanceof Error?e.message:"Guestbook is not available.");});
+    return ()=>{cancelled=true;};
+  },[]);
+  const submit=async(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();setError("");setSent(false);setLoading(true);
+    try{
+      const response=await fetch("/api/guestbook",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,message})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Unable to submit message.");
+      setName("");setMessage("");setSent(true);
+    }catch(e){setError(e instanceof Error?e.message:"Unable to submit message.");}
+    finally{setLoading(false);}
+  };
+  return <div className="app-page"><PanelTitle eyebrow="COMMUNITY / GUESTBOOK" title="Leave a mark." description="A small note from you makes this digital space more personal."/>
+    <div className="guestbook-layout"><form className="guest-form" onSubmit={submit}><div className="form-heading"><MessageSquare size={18}/><strong>Write a message</strong></div><label>Your name</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="How should we call you?" maxLength={60} minLength={2} required/><label>Message</label><textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder="Leave a friendly message..." rows={4} maxLength={500} minLength={3} required/><div className="form-bottom"><small>{message.length}/500 characters</small><button className="app-primary" type="submit" disabled={loading}><Plus size={15}/>{loading?"Submitting...":"Submit message"}</button></div>{sent&&<p className="inline-success"><Check size={14}/> Submitted. Your message is awaiting Admin approval.</p>}{error&&<p className="inline-error"><X size={14}/>{error}</p>}</form>
+    <div className="guest-entries"><div className="card-heading"><div><strong>Approved messages</strong><small>{entries.length} public messages</small></div><span className="pending-pill">MODERATED</span></div>{entries.length?entries.map(e=><div className="guest-entry" key={e.id}><div className="guest-avatar">{e.name.slice(0,1).toUpperCase()}</div><div><strong>{e.name}</strong><small>{new Date(e.created_at).toLocaleDateString()}</small><p>{e.message}</p></div></div>):<div className="empty-state"><MessageSquare size={26}/><strong>No public messages yet</strong><span>Approved Guestbook entries will appear here.</span></div>}
+    </div></div>
+    <p className="content-note">All submissions are stored as pending and remain private until an administrator approves them. <a href="/privacy">Read the privacy notice.</a></p>
+  </div>;
+}
+function VisitorLogs(){
+  return <div className="app-page"><PanelTitle eyebrow="ADMIN / VISITORS" title="Visitor activity" description="A private view of incoming website sessions and page activity."/>
+    <div className="visitor-summary"><div><small>SESSIONS TODAY</small><strong>—</strong><span>Waiting for database</span></div><div><small>UNIQUE VISITORS</small><strong>—</strong><span>Waiting for database</span></div><div><small>COUNTRIES</small><strong>—</strong><span>Waiting for database</span></div></div>
+    <div className="visitor-table"><div className="visitor-table-head"><strong>Recent visitor records</strong><span className="setup-pill">DATABASE NOT CONFIGURED</span></div><div className="empty-state"><ShieldCheck size={27}/><strong>No real visitor data is being recorded yet</strong><span>IP logging remains disabled. Configure persistent storage and review the privacy notice before enabling it.</span></div></div>
+    <p className="content-note">Privacy controls planned: clear purpose notice, limited retention, admin-only access and deletion controls. No browser fingerprinting.</p>
+  </div>;
+}
+
+export default function AppContent({appId,appName}:{appId:AppId;appName:string}) {
+  const [note,setNote]=useState("Capture ideas, workshop notes and things to build next...");
+  const [siteSettings,setSiteSettings]=useState<SiteSettings|null>(null);
+  useEffect(()=>{
+    let cancelled=false;
+    fetch("/api/site-content",{cache:"no-store"}).then(async response=>{
+      if(!response.ok)return null;
+      return response.json();
+    }).then(data=>{if(!cancelled&&data?.settings)setSiteSettings(data.settings as SiteSettings);}).catch(()=>undefined);
+    return ()=>{cancelled=true;};
+  },[]);
+  if(appId==="monitor") return <ServerMonitor/>;
+  if(appId==="guestbook") return <Guestbook/>;
+  if(appId==="visitors") return <VisitorLogs/>;
+  if(appId==="admin") return <div className="app-page admin-launch"><span className="admin-lock"><ShieldCheck size={30}/></span><PanelTitle eyebrow="SECURITY / ADMINISTRATION" title="Control centre access" description="Sign in to manage your hexrut OS workspace, guestbook moderation and private visitor records."/><a className="app-primary" href="/admin/login">Open secure admin login <ExternalLink size={15}/></a><small>Admin authentication is configured separately from the public desktop.</small></div>;
+  if(appId==="profile") {
+    const alias=siteSettings?.profile?.alias?.trim()||"hexrut";
+    const fakeName=siteSettings?.profile?.fakeName?.trim()||"msms sgafrdjjalh bbj mhds rjslt";
+    const bio=siteSettings?.profile?.bio?.trim()||"I enjoy exploring technology and building practical digital tools — from mobile apps and desktop utilities to motorcycle and gaming-related systems. I like clean interfaces, useful features and solutions that make everyday tasks easier.";
+    const focus=[
+      {title:"App Development",detail:"Android · Kotlin · Jetpack Compose",icon:Smartphone,tone:"cyan"},
+      {title:"Desktop & Web",detail:"Next.js · TypeScript · UI tools",icon:Code2,tone:"gold"},
+      {title:"System Utilities",detail:"Diagnostics · Data · Automation",icon:Wrench,tone:"red"},
+      {title:"Gaming Tools",detail:"Game overlays · Detection utilities",icon:Gamepad2,tone:"violet"}
+    ];
+    const interests=["App Development","PC Hardware","Motorcycle Technology","Gaming Utilities","System Tools","Interface Design"];
+    return <div className="app-page profile-page">
+      <PanelTitle eyebrow="IDENTITY / PROFILE" title="My Profile." description="A little about the person behind hexrut OS."/>
+      <section className="profile-identity-card">
+        <div className="profile-avatar-wrap">
+          <div className="profile-avatar"><Cpu size={39}/><span>HX</span></div>
+          <i className="profile-avatar-status"/>
+        </div>
+        <div className="profile-identity-main">
+          <div className="profile-name-label"><span>PROFILE IDENTITY</span><b>PERSONAL SPACE</b></div>
+          <div className="profile-alias-row"><h3>{alias}</h3><span>ALIAS / NICKNAME</span></div>
+          <div className="profile-fake-name">
+            <small>Name</small>
+            <span className="profile-obfuscated-name" aria-label="Private name obscured">{fakeName}</span>
+          </div>
+          <span className="profile-privacy"><ShieldCheck size={13}/> Name kept blurred for privacy</span>
+        </div>
+        <aside className="profile-identity-meta">
+          <div><span>WORKSPACE</span><strong>hexrut OS</strong></div>
+          <div><span>IDENTITY</span><strong>Alias only</strong></div>
+          <div><span>STATUS</span><strong className="profile-active"><i/> ACTIVE</strong></div>
+        </aside>
+      </section>
+
+      <div className="profile-content-grid">
+        <section className="profile-panel profile-about">
+          <div className="profile-panel-heading"><span className="profile-panel-icon red"><UserRound size={18}/></span><div><small>INTRODUCTION</small><h3>About Me</h3></div></div>
+          <p>{bio}</p>
+          <div className="profile-about-tags"><span>Tech Enthusiast</span><span>Creative Builder</span><span>Problem Solver</span></div>
+        </section>
+
+        <section className="profile-panel profile-focus">
+          <div className="profile-panel-heading"><span className="profile-panel-icon gold"><Target size={18}/></span><div><small>WHAT I EXPLORE</small><h3>Core Focus</h3></div></div>
+          <div className="profile-focus-grid">
+            {focus.map(item=>{const Icon=item.icon;return <div className={"profile-focus-item "+item.tone} key={item.title}><Icon size={21}/><div><strong>{item.title}</strong><small>{item.detail}</small></div></div>;})}
+          </div>
+        </section>
+
+        <section className="profile-panel profile-interests">
+          <div className="profile-panel-heading"><span className="profile-panel-icon cyan"><Heart size={18}/></span><div><small>PERSONAL INTERESTS</small><h3>Things I Like</h3></div></div>
+          <div className="profile-interest-list">{interests.map((item,i)=><span key={item}><i>{String(i+1).padStart(2,"0")}</i>{item}</span>)}</div>
+        </section>
+      </div>
+      <div className="profile-footnote"><ShieldCheck size={13}/> Public alias: <strong>{alias}</strong><span>Private name is intentionally blurred.</span></div>
+    </div>;
+  }
+  if(appId==="experience") {
+    const journey=[
+      {year:"2012 – 2014",title:"Digital Beginnings & Gaming",category:"GAMING",icon:Gamepad2,tone:"red",description:"This was the beginning of a long relationship with technology. Games became more than something to play; they opened a door into computers, settings, online communities and the way digital worlds are built. Every small problem became a reason to explore: adjusting settings, learning how a PC behaves and finding ways to make things work better. There was no fixed roadmap at this stage—just curiosity, patience and the excitement of discovering something new.",tags:["Gaming","PC Setup","Troubleshooting"]},
+      {year:"2015 – 2017",title:"First Steps into Coding",category:"CODING",icon:Code2,tone:"gold",description:"The next step was to look beyond using software and start understanding how it is made. Programming logic, simple scripts and small experiments introduced a new way of thinking: break a problem into smaller pieces, test an idea, study the result and improve it. Errors became part of the learning process rather than a reason to stop. Each experiment helped build confidence in troubleshooting, logical thinking and the satisfaction of creating something from scratch.",tags:["Programming Logic","Scripting","Problem Solving"]},
+      {year:"2018 – 2020",title:"Game Systems & Custom Tools",category:"GAMING / TOOLS",icon:Wrench,tone:"cyan",description:"Gaming interest gradually developed into technical curiosity. I began paying closer attention to configuration files, game settings, utilities and the systems working behind the screen. The goal was not only to change an experience, but to understand why a setting mattered, how a tool interacted with a game and how to solve problems without compromising fair play. This chapter strengthened my habit of researching carefully, comparing options and learning through hands-on experimentation.",tags:["Game Utilities","Configuration","Technical Research"]},
+      {year:"2021 – 2023",title:"Application & Android Projects",category:"CODING",icon:Smartphone,tone:"gold",description:"This was an important shift: ideas started becoming practical applications. I explored Android Studio, Kotlin and Jetpack Compose while learning how screens, input fields, calculations and data storage fit together. The work grew from visual layouts into useful tools—calculators with editable motorcycle specifications, workshop billing workflows, searchable records and diagnostic concepts. Projects such as ZP MOTOR ENGINE PRO, ZP BILL and MOTO DIAG reflect that direction: build software around real tasks, make it understandable and keep improving it through testing.",tags:["Android Studio","Kotlin","Jetpack Compose","UI Design"]},
+      {year:"2024 – PRESENT",title:"Web Systems & Ethical Hacking",category:"CODING / SECURITY",icon:ShieldCheck,tone:"red",description:"The journey widened into web systems, desktop experiences and tools that connect several technologies together. Working with TypeScript, Next.js and interface design led to the development of hexrut OS, while earlier experiments with overlays, OCR and visual recognition shaped projects such as the Hexrut Element Detector. At the same time, cybersecurity became another area of structured learning—from Linux and Termux fundamentals to malware awareness, incident response and ethical security research. The focus remains on understanding systems, protecting them and testing only in environments where permission is clear.",tags:["Next.js","TypeScript","Desktop UI","OCR & Detection","Cybersecurity","Ethical Hacking"]}
+    ];
+    const tracks=[
+      {title:"Coding",detail:"Apps · Web · Desktop tools",icon:Code2,tone:"gold"},
+      {title:"Gaming",detail:"Game systems · Utilities · Optimisation",icon:Gamepad2,tone:"cyan"},
+      {title:"Ethical Hacking",detail:"Security learning · Legal test labs",icon:ShieldCheck,tone:"red"}
+    ];
+    return <div className="app-page experience-page">
+      <PanelTitle eyebrow="JOURNEY / EXPERIENCE" title="My Journey." description="A hands-on story of curiosity becoming practical projects — through gaming, coding, Android apps, web systems and responsible security learning, from 2012 to today."/>
+      <section className="experience-intro">
+        <div className="experience-start"><small>STARTED IN</small><strong>2012</strong><span>Still learning. Still building.</span></div>
+        <div className="experience-intro-copy"><span>PERSONAL LEARNING JOURNEY</span><h3>From curious beginnings to ideas made real.</h3><p>What began with exploring games and computers gradually became a habit of building, testing and improving. Along the way, I moved from learning how digital systems work to creating applications, workshop tools, game utilities and web experiences. Every chapter has brought a new challenge, a new skill and another reason to keep learning.</p></div>
+      </section>
+      <div className="experience-track-grid">
+        {tracks.map(track=>{const Icon=track.icon;return <div className={"experience-track "+track.tone} key={track.title}><span><Icon size={20}/></span><div><strong>{track.title}</strong><small>{track.detail}</small></div></div>;})}
+      </div>
+      <section className="experience-timeline">
+        <div className="experience-timeline-heading"><div><span>2012 — NOW</span><h3>Milestones</h3></div><b>5 CHAPTERS</b></div>
+        <div className="experience-timeline-list">
+          {journey.map((item,index)=>{const Icon=item.icon;return <article className={"experience-entry "+item.tone} key={item.year}>
+            <div className="experience-marker"><Icon size={17}/></div>
+            <div className="experience-entry-body">
+              <div className="experience-entry-meta"><span>{item.year}</span><b>{item.category}</b></div>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+              <div className="experience-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+            </div>
+            <small className="experience-step">{String(index+1).padStart(2,"0")}</small>
+          </article>;})}
+        </div>
+      </section>
+      <p className="experience-note"><ShieldCheck size={14}/> The journey continues: stay curious, keep building, learn from every challenge and use technology responsibly.</p>
+    </div>;
+  }
+  if(appId==="contact") return <div className="app-page"><PanelTitle eyebrow="CONTACT / CONNECT" title="Let's connect." description="Choose a channel to start a conversation."/><div className="contact-option"><span><Mail size={19}/></span><div><strong>Email</strong><small>Add your public contact email in Admin settings.</small></div><ExternalLink size={16}/></div><div className="contact-option"><span><Github size={19}/></span><div><strong>GitHub</strong><small aria-label="GitHub address left blank">&nbsp;</small></div></div></div>;
+  if(appId==="notes") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / NOTES" title="A space for thoughts." description="A quick scratchpad for ideas and reminders."/><textarea className="notes-editor" value={note} onChange={e=>setNote(e.target.value)} /><p className="content-note">Notes are currently held in this open window only.</p></div>;
+  if(appId==="music") return <OnlineRadioPlayer/>;
+  if(appId==="calendar") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / CALENDAR" title="Your calendar." description="Keep track of dates and milestones."/><div className="calendar-preview"><CalendarDays size={30}/><strong>{new Date().toLocaleDateString(undefined,{month:"long",year:"numeric"})}</strong><div className="calendar-days">{["M","T","W","T","F","S","S"].map((d,i)=><b key={i}>{d}</b>)}{Array.from({length:35},(_,i)=><span className={i+1===new Date().getDate()?"today":""} key={i}>{(i+1)<=31?(i+1):""}</span>)}</div></div></div>;
+  if(appId==="files") return <FileExplorer/>;
+  if(appId==="gallery") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / GALLERY" title="Gallery." description="Images and media published from your Admin workspace."/><div className="gallery-grid">{siteSettings?.media?.filter(item=>item.url).map((item,i)=><a className="gallery-tile" href={item.url} target="_blank" rel="noreferrer" key={item.url+"-"+i}><img src={item.url} alt={item.title||"Gallery image"}/><strong>{item.title||"Media item"}</strong></a>)}</div>{!siteSettings?.media?.length&&<div className="empty-state"><HardDrive size={30}/><strong>No media has been added</strong><span>Add media URLs to the media list in Admin → Profile / Theme.</span></div>}</div>;
+  return <div className="app-page"><PanelTitle eyebrow="SYSTEM" title={appName} description="Workspace settings and preferences."/><div className="settings-row"><span><Wifi size={17}/> Desktop environment</span><b className="status-good">ONLINE</b></div><div className="settings-row"><span><ShieldCheck size={17}/> Security status</span><b>ADMIN SETUP REQUIRED</b></div></div>;
+}
