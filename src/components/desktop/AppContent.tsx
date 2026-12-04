@@ -916,10 +916,10 @@ function OnlineRadioPlayer(){
     if(!audio)return;
     if(!activeStation.stream){
       if(activeStation.officialUrl){
-        const opened=window.open(activeStation.officialUrl,"_blank","noopener,noreferrer");
+        window.open(activeStation.officialUrl,"_blank","noopener,noreferrer");
         setPlaying(false);
-        setStatus(opened?"OFFICIAL PLAYER OPENED":"OPEN OFFICIAL PLAYER");
-        setError(opened?"The broadcaster's player opened in a new tab.":"Your browser blocked the new tab. Use the station's official link below.");
+        setStatus("OPEN OFFICIAL PLAYER");
+        setError("The broadcaster's player is opening in a new tab. If the tab is blocked, use the official link below.");
       } else {
         setStatus("NO PLAYER LINK");
         setError("No verified player is available for this station yet.");
