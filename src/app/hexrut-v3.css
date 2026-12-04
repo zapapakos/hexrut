@@ -1858,7 +1858,7 @@ button{cursor:pointer}
 .radio-error{margin:10px 0 0;padding:8px 10px;border:1px solid rgba(238,96,96,.27);border-radius:7px;background:rgba(174,39,50,.12);color:#ffb7aa;font-size:9px;line-height:1.5}
 .radio-equalizer{display:flex;align-items:flex-end;gap:3px;height:19px;margin-top:12px;opacity:.72}
 .radio-equalizer i{display:block;flex:1;height:4px;border-radius:4px;background:linear-gradient(to top,#c33445,#efb44e 60%,#4bcedf)}
-.radio-status-live~.radio-equalizer i{animation:radio-bars .75s ease-in-out infinite alternate}
+.radio-now-card:has(.radio-status-live) .radio-equalizer i{animation:radio-bars .75s ease-in-out infinite alternate}
 @keyframes radio-bars{from{height:4px}to{height:17px}}
 .radio-list-header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:17px 1px 10px}
 .radio-list-header>div{display:flex;flex-direction:column;gap:3px}
