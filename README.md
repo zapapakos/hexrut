@@ -36,7 +36,7 @@ The navigation rail is divided into two groups.
 | System | System Monitor | Opens the system dashboard. The LIVE label identifies the monitor entry in the interface. |
 | System | Settings | Opens the workspace settings area. |
 
-A user card at the bottom of the rail displays the HEXRUT USER identity and the Personal workspace label.
+A user card at the bottom of the rail displays the hexrut USER identity and the Personal workspace label.
 
 ### Central home dashboard
 
@@ -340,7 +340,7 @@ Administrative API routes require a valid Admin session.
 | src/components/desktop/ServerMonitorWidget.tsx | Hardware Profile panel on the desktop. |
 | src/components/desktop/TelemetryContext.tsx | Browser-side simulated telemetry state and updates. |
 | src/components/desktop/hardwareProfile.ts | Single reference list for the nine configured hardware components. |
-| src/app/hexrut-v3.css | Main HEXRUT OS desktop styling. |
+| src/app/hexrut-v3.css | Main hexrut OS desktop styling. |
 | src/lib/db.ts | Cloudflare D1 binding adapter. |
 | src/lib/admin-auth.ts | Admin password verification and signed session handling. |
 | src/app/api/ | Server API routes. |
@@ -371,7 +371,7 @@ The screenshot-aligned Build 03.0 desktop rebuild is developed on the **feat/hex
 
 This README describes the Build 03.0 desktop design and its current implementation boundaries. Until Pull Request #2 is merged, the source code on **main** may still represent the earlier project stage.
 
-The VirusTotal URL Scanner integration was cancelled and is not part of the current HEXRUT OS feature set.
+The VirusTotal URL Scanner integration was cancelled and is not part of the current hexrut OS feature set.
 
 
 ---
