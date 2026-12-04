@@ -53,14 +53,15 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
   ];
 
   const hardware=[
-    {label:"PROCESSOR",value:"AMD Ryzen 9 9950X3D2",detail:"16 cores · 32 threads",icon:Cpu},
-    {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32 GB GDDR7 · Lightning Z class",icon:Gauge},
-    {label:"MOTHERBOARD",value:"ASRock X870E Taichi",detail:"AM5 · PCIe 5.0 · Wi-Fi 7",icon:CircuitBoard},
-    {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64 GB DDR5 · Dual-channel memory",icon:MemoryStick},
-    {label:"STORAGE",value:"5TB · 3 Drives",detail:"1 TB Samsung 990 PRO (Gen4) · 2 TB WD_BLACK SN8100 + 2 TB Crucial T705 (Gen5)",icon:HardDrive},
-    {label:"COOLING",value:"360 mm liquid cooling",detail:"AIO radiator · Pump monitoring enabled",icon:Droplets},
-    {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600 W · 80 PLUS Titanium",icon:Zap},
-    {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD display panel",icon:Monitor}
+    {label:"PROCESSOR",value:"AMD Ryzen 5 7500F",detail:"Desktop processor",icon:Cpu},
+    {label:"GPU",value:"NVIDIA GeForce RTX 5080",detail:"16 GB graphics memory",icon:Gauge},
+    {label:"COOLER",value:"ID-COOLING FX360 LCD ARGB-BLK",detail:"LCD display · ARGB · Black",icon:Droplets},
+    {label:"MOTHERBOARD",value:"GIGABYTE X870 Gaming X WiFi 7",detail:"AMD X870 · Wi-Fi 7",icon:CircuitBoard},
+    {label:"RAM",value:"G.SKILL Trident Z5 RGB (Black)",detail:"32 GB DDR5 · 6000 MHz",icon:MemoryStick},
+    {label:"SSD",value:"4.5 TB · 3 Drives",detail:"500 GB M.2 NVMe SSD · 2 × ZHITAI Ti600 Gen4 2 TB",icon:HardDrive},
+    {label:"POWER SUPPLY",value:"ANTEC GSK850",detail:"850 W · 80+ Gold",icon:Zap},
+    {label:"CASING",value:"ANTEC C6 Curve ARGB",detail:"3 × ARGB fans",icon:Monitor},
+    {label:"OS",value:"Windows 11 / Debian / Ubuntu",detail:"Multi-OS setup",icon:Radio}
   ];
 
   return <aside className="server-side-panel server-hardware-showcase">
@@ -87,7 +88,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       })}
     </div>
 
-    <div className="server-hardware-footer"><span>8 COMPONENTS</span><span>HARDWARE REFERENCE</span></div>
+    <div className="server-hardware-footer"><span>9 COMPONENTS</span><span>HARDWARE REFERENCE</span></div>
     <button className="server-side-open" onClick={onOpen}>Open Server Monitor <span>↗</span></button>
   </aside>;
 }
