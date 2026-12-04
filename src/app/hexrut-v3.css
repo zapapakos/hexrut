@@ -3901,7 +3901,7 @@ button{cursor:pointer}
 
 
 /* Quick Access cards: slightly taller, evenly aligned rows with roomier icons. */
-@media(min-width:761px){
+@media(min-width:901px){
   .os-screen .quick-grid{
     grid-template-columns:repeat(4,minmax(0,1fr)) !important;
     grid-auto-rows:minmax(64px,auto) !important;
