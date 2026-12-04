@@ -7,7 +7,7 @@ import {
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
   Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
-  ArrowLeft, Database, FileText, Folder, FolderOpen, Home, Search
+  ArrowLeft, FileText, Folder, FolderOpen, Home, Search
 } from "lucide-react";
 
 type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
