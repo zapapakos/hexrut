@@ -997,7 +997,7 @@ function OnlineRadioPlayer(){
         </label>
       </div>
       {error&&<p className="radio-error" role="status">{error}</p>}
-      <div className="radio-equalizer" aria-hidden="true">{Array.from({length:thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}/>)}</div>
+      <div className="radio-equalizer" aria-hidden="true">{Array.from({length:thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}}/>)}</div>
     </section>
     <div className="radio-list-header">
       <div><span>DIRECT STREAM DIRECTORY</span><h3>Choose a station</h3><small>{visibleStations.length} playable stream entries</small></div>
