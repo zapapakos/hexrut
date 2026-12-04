@@ -69,7 +69,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
         <span className="server-side-icon"><Activity size={19}/></span>
         <div><span className="eyebrow">SYSTEM OVERVIEW</span><h2>Server Monitor</h2></div>
       </div>
-      <span className="server-sim-badge"><i/> SIMULATED</span>
+      <span className="server-sim-badge"><i/> DEMO MODE</span>
     </div>
 
     <div className="server-rig-identity">
@@ -125,7 +125,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       <div><span><Radio size={15}/> Telemetry engine</span><strong className="server-side-ready">ACTIVE</strong></div>
     </div>
 
-    <div className="server-side-disclaimer">SIMULATED HARDWARE PROFILE · ALL LIVE VALUES ARE GENERATED FOR UI DEMO ONLY. NOT READ FROM A PHYSICAL PC.</div>
+    <div className="server-side-disclaimer">DEMO PROFILE · LIVE-STYLE VALUES ARE FOR PRESENTATION ONLY, NOT READ FROM A PHYSICAL PC.</div>
     <button className="server-side-open" onClick={onOpen}>Open full monitor <span>↗</span></button>
   </aside>;
 }
