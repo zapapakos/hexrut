@@ -72,9 +72,9 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
     </div>
 
     <div className="server-rig-identity">
-      <div className="server-rig-visual"><span className="rig-glow"/><div className="rig-case"><i/><i/><i/><b>H</b></div></div>
+      <div className="server-rig-visual"><span className="rig-glow"/><div className="rig-case"><i/><i/><i/><b>PC</b></div></div>
       <div className="server-rig-copy">
-        <strong>hexrut RIG</strong>
+        <strong>PC Cap Ayam Sahaja</strong>
         <small>SHOWCASE HARDWARE PROFILE</small>
       </div>
     </div>
