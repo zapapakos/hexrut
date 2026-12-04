@@ -11,14 +11,6 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       <span className="server-hardware-online"><i/> ONLINE</span>
     </div>
 
-    <div className="server-rig-identity">
-      <div className="server-rig-visual"><span className="rig-glow"/><div className="rig-case"><i/><i/><i/><b>PC</b></div></div>
-      <div className="server-rig-copy">
-        <strong className="pc-device-name">PC Cap Ayam Sahaja</strong>
-        <small>PERSONAL HARDWARE SETUP</small>
-      </div>
-    </div>
-
     <div className="server-hardware-list" aria-label="Hardware components">
       {hardware.map((part)=>{
         const Icon=part.icon;
