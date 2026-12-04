@@ -1543,7 +1543,7 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
   if(appId==="admin") return <div className="app-page admin-launch"><span className="admin-lock"><ShieldCheck size={30}/></span><PanelTitle eyebrow="SECURITY / ADMINISTRATION" title="Control centre access" description="Sign in to manage your hexrut OS workspace, guestbook moderation and private visitor records."/><a className="app-primary" href="/admin/login">Open secure admin login <ExternalLink size={15}/></a><small>Admin authentication is configured separately from the public desktop.</small></div>;
   if(appId==="profile") {
     const alias=siteSettings?.profile?.alias?.trim()||"hexrut";
-    const fakeName=siteSettings?.profile?.fakeName?.trim()||"msms sgafrdjjalh bbj mhds rjslt";
+    const fakeName=siteSettings?.profile?.fakeName?.trim()||"Mahu mencari sesuatu ke? Dah jumpa?";
     const bio=siteSettings?.profile?.bio?.trim()||"I enjoy exploring technology and building practical digital tools — from mobile apps and desktop utilities to motorcycle and gaming-related systems. I like clean interfaces, useful features and solutions that make everyday tasks easier.";
     const focus=[
       {title:"App Development",detail:"Android · Kotlin · Jetpack Compose",icon:Smartphone,tone:"cyan"},
