@@ -7,7 +7,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
 
   return <aside className="server-side-panel server-hardware-showcase">
     <div className="server-hardware-heading">
-      <div><span className="eyebrow">HARDWARE PROFILE</span></div>
+      <div><span className="eyebrow">SERVER MONITOR</span></div>
       <span className="server-hardware-online"><i/> ONLINE</span>
     </div>
 
