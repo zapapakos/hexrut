@@ -918,6 +918,149 @@ hackingCatalogue.children.push(...cyberArchiveGroups.map(group=>
   explorerFolder("hack-archive-"+group.id,group.title,group.description,securityFiles("archive-"+group.id,group.files.map((file,index)=>[String(index+1),file[0],file[1]] as SecurityCatalogRow)))
 ));
 
+
+/* Expanded defensive cybersecurity archive: 20 sections × 5 subfolders × 4 file listings
+   = 400 file entries, plus 120 folders and one parent folder (521 new entries total).
+   Every item is a catalogue placeholder for authorised defensive work; no exploit payloads. */
+type CyberDeepTrack = {
+  id:string;
+  title:string;
+  description:string;
+  subfolders:string[];
+  files:[string,string][];
+};
+const cyberDeepTracks:CyberDeepTrack[] = [
+  {
+    id:"soc-siem",title:"01 · SOC Operations & SIEM",description:"Security operations centre procedures, alert triage and SIEM administration",
+    subfolders:["SOC Daily Operations","SIEM Use Cases","Alert Triage Queue","Detection Engineering","SOC Metrics & Reporting"],
+    files:[["Runbook.md","Document approved SOC workflows and escalation responsibilities"],["Use_Case_Register.csv","Record detection purpose, source and owner"],["Triage_Checklist.md","Review alert context and evidence without altering systems"],["Metrics_Report.xlsx","Track reviewed alerts, response time and coverage"]]
+  },
+  {
+    id:"windows-events",title:"02 · Windows Security & Event Analysis",description:"Windows event review, endpoint baselines, audit policy and Defender administration",
+    subfolders:["Windows Event Logs","PowerShell Audit Records","Defender Health Reviews","Group Policy Baselines","Windows Server Hardening"],
+    files:[["Event_ID_Reference.csv","Index relevant Windows security event identifiers"],["Log_Review_Checklist.md","Document authorised event-log review steps"],["Policy_Baseline.xlsx","Record expected audit and security policy settings"],["Finding_Report.docx","Summarise observations, impact and remediation owner"]]
+  },
+  {
+    id:"linux-defence",title:"03 · Linux Security & Server Hardening",description:"Linux authentication, services, permissions, audit frameworks and secure server baselines",
+    subfolders:["Linux Host Baselines","SSH Configuration Review","Linux Account Audits","Systemd Service Inventory","Linux Audit & Journal Review"],
+    files:[["Host_Baseline.md","Document approved Linux configuration requirements"],["Configuration_Inventory.csv","Record packages, services and configuration ownership"],["Audit_Checklist.pdf","Review local accounts, permissions and update status"],["Remediation_Record.xlsx","Track hardening findings and verification"]]
+  },
+  {
+    id:"network-packet",title:"04 · Network Traffic & Packet Analysis",description:"Passive network visibility, protocol inventory and approved traffic analysis",
+    subfolders:["Packet Capture Records","Protocol Reference Library","Network Baselines","Traffic Anomaly Review","Network Monitoring Reports"],
+    files:[["Capture_Register.csv","Record approved capture scope, custodian and retention"],["Protocol_Review.md","Document protocol purpose and expected behaviour"],["Traffic_Baseline.xlsx","Compare observed traffic with documented normal patterns"],["Analysis_Report.docx","Summarise packet observations from authorised environments"]]
+  },
+  {
+    id:"firewall-vpn",title:"05 · Firewall, VPN & Segmentation",description:"Firewall governance, secure remote access, network zoning and rule lifecycle",
+    subfolders:["Firewall Policy Review","VPN Access Governance","Network Zone Design","Firewall Change Control","Remote Access Monitoring"],
+    files:[["Rule_Review_Register.xlsx","Record rule owner, purpose, expiry and approval"],["VPN_Access_Audit.csv","Review authorised remote-access identities"],["Segmentation_Diagram.drawio","Map approved trust zones and traffic boundaries"],["Change_Validation.md","Document change tests and rollback verification"]]
+  },
+  {
+    id:"dns-email-web",title:"06 · DNS, Email & Web Protection",description:"DNS integrity, mail security, domain governance and browser protection",
+    subfolders:["DNS Security Reviews","Email Authentication","SPF DKIM DMARC Records","Domain & Certificate Inventory","Web Gateway Policies"],
+    files:[["DNS_Change_Register.csv","Track approved DNS record changes"],["Email_Domain_Audit.md","Review SPF, DKIM and DMARC configuration"],["Certificate_Inventory.xlsx","Track certificate owner, expiry and renewal"],["Web_Filter_Review.docx","Document approved web gateway policy checks"]]
+  },
+  {
+    id:"endpoint-edr",title:"07 · Endpoint Protection & EDR",description:"Endpoint detection health, device control, telemetry coverage and response readiness",
+    subfolders:["EDR Deployment Records","Endpoint Health Checks","Device Control Policies","Application Allowlisting","Endpoint Isolation Procedures"],
+    files:[["Coverage_Register.csv","Record managed endpoint and sensor coverage"],["Agent_Health_Report.xlsx","Track endpoint agent health and update status"],["Device_Policy.md","Document approved removable-media controls"],["Isolation_Checklist.pdf","Record authorisation and evidence steps for endpoint isolation"]]
+  },
+  {
+    id:"cloud",title:"08 · Cloud Security & Configuration",description:"Cloud identity, storage exposure, audit logs, network controls and posture reviews",
+    subfolders:["Cloud Asset Governance","Cloud IAM Reviews","Object Storage Controls","Cloud Audit Logging","Cloud Security Posture"],
+    files:[["Cloud_Asset_Register.csv","Inventory approved cloud resources and owners"],["IAM_Review.xlsx","Review roles, trust relationships and least privilege"],["Storage_Access_Audit.md","Verify intended public and private access boundaries"],["Posture_Findings.docx","Record configuration gaps and remediation status"]]
+  },
+  {
+    id:"containers",title:"09 · Containers, Kubernetes & Supply Chain",description:"Container image governance, cluster hardening and software provenance",
+    subfolders:["Container Image Reviews","Kubernetes Baselines","Registry Governance","Software Bill of Materials","Build Pipeline Security"],
+    files:[["Image_Approval_Register.csv","Track trusted image source and review status"],["Cluster_Baseline.md","Document approved Kubernetes security settings"],["SBOM_Inventory.spdx","Record software component inventory metadata"],["Pipeline_Security_Checklist.pdf","Review build permissions, artifacts and release controls"]]
+  },
+  {
+    id:"web-app",title:"10 · Web Application Security",description:"Application architecture reviews, secure sessions, input validation and release assurance",
+    subfolders:["Web Application Reviews","Session & Cookie Controls","Input Validation Audits","Access Control Reviews","Web Release Assurance"],
+    files:[["Architecture_Review.docx","Document trust boundaries and security assumptions"],["Session_Control_Checklist.md","Review session expiry, rotation and cookie flags"],["Input_Handling_Register.csv","Track input validation expectations"],["Release_Signoff.xlsx","Record reviewer approval and outstanding risks"]]
+  },
+  {
+    id:"api-identity",title:"11 · API Security & Identity Integration",description:"API inventory, OAuth/OIDC settings, token lifecycle and service-to-service access",
+    subfolders:["API Asset Inventory","OAuth & OIDC Reviews","Token Lifecycle Records","Service Identity Governance","API Gateway Policies"],
+    files:[["API_Inventory.csv","Record API owner, purpose and environment"],["OIDC_Configuration_Review.md","Review issuer, audience and approved redirect settings"],["Token_Rotation_Log.xlsx","Track rotation metadata without storing tokens"],["Gateway_Policy_Checklist.pdf","Review authentication, quotas and request validation"]]
+  },
+  {
+    id:"secure-code",title:"12 · Secure Coding & Code Review",description:"Secure development standards, peer review, static analysis and remediation verification",
+    subfolders:["Secure Coding Standards","Peer Review Records","Static Analysis Findings","Dependency Hygiene","Security Regression Tests"],
+    files:[["Coding_Standard.md","Define project-specific secure coding expectations"],["Review_Checklist.md","Review changes for validation, access and error handling"],["Static_Analysis_Register.csv","Track findings, severity and false-positive rationale"],["Regression_Test_Plan.xlsx","Record security-related regression coverage"]]
+  },
+  {
+    id:"vulnerability",title:"13 · Vulnerability Management & Advisories",description:"Asset exposure review, CVE tracking, patch governance and risk treatment",
+    subfolders:["CVE Advisory Tracking","Vulnerability Intake","Risk Prioritisation","Patch Verification","Exception & Risk Acceptance"],
+    files:[["CVE_Register.xlsx","Track affected assets, advisory and remediation owner"],["Intake_Record.csv","Record source and validation status of findings"],["Risk_Assessment.md","Document business impact and likelihood"],["Patch_Verification.docx","Record fix validation and closure evidence"]]
+  },
+  {
+    id:"threat-intel",title:"14 · Threat Intelligence & Threat Modelling",description:"Defensive threat context, attack surface ownership, risk scenarios and mitigation planning",
+    subfolders:["Threat Intelligence Notes","Threat Actor Context","Threat Modelling Workbooks","Attack Surface Register","Mitigation Tracking"],
+    files:[["Intelligence_Reference.md","Summarise trusted public threat advisories"],["Source_Confidence_Log.csv","Record source reliability and collection date"],["Threat_Model.docx","Map assets, trust boundaries and mitigations"],["Mitigation_Register.xlsx","Track prioritised defensive improvements"]]
+  },
+  {
+    id:"malware-triage",title:"15 · Malware Triage & Ransomware Defence",description:"Safe file triage, indicator recording, backup readiness and defensive malware response",
+    subfolders:["Suspicious File Intake","Static Indicator Reviews","Malware Behaviour Reports","Ransomware Readiness","Quarantine & Recovery Records"],
+    files:[["Sample_Intake_Form.docx","Record source, hash and handling restrictions"],["Hash_Inventory.csv","Store cryptographic hashes and analysis references"],["Behaviour_Observation.md","Document observed indicators without executing samples"],["Recovery_Readiness.xlsx","Track backup and recovery validation"]]
+  },
+  {
+    id:"forensics",title:"16 · Digital Forensics & Evidence Handling",description:"Evidence intake, chain of custody, forensic imaging governance and investigation records",
+    subfolders:["Evidence Intake Register","Chain of Custody","Disk & Media Handling","Memory & Timeline Notes","Forensic Case Reports"],
+    files:[["Evidence_Register.csv","Assign evidence identifiers and custodians"],["Custody_Form.docx","Record transfers and handling events"],["Acquisition_Checklist.pdf","Document approved evidence preservation controls"],["Case_Timeline.xlsx","Correlate event times and supporting references"]]
+  },
+  {
+    id:"incident",title:"17 · Incident Response & Crisis Coordination",description:"Preparation, detection, containment approval, recovery and post-incident learning",
+    subfolders:["Incident Preparation","Incident Classification","Containment Coordination","Recovery Validation","Lessons Learned"],
+    files:[["Response_Plan.docx","Define roles, decision paths and communication channels"],["Severity_Matrix.xlsx","Classify incident scope and business impact"],["Action_Log.csv","Record approved actions, owners and timestamps"],["After_Action_Report.md","Document lessons and follow-up improvements"]]
+  },
+  {
+    id:"resilience",title:"18 · Backup, Disaster Recovery & Resilience",description:"Backup controls, immutable copy governance, restore tests and continuity planning",
+    subfolders:["Backup Policy Records","Restore Test Evidence","Disaster Recovery Plans","Business Continuity","Resilience Exercise Logs"],
+    files:[["Backup_Coverage.csv","Map critical data and systems to backup schedules"],["Restore_Test_Report.docx","Record recovery test results"],["DR_Runbook.md","Document approved disaster recovery sequence"],["Continuity_Exercise.xlsx","Track scenario, participants and improvement actions"]]
+  },
+  {
+    id:"privacy",title:"19 · Privacy, Data Protection & Governance",description:"Data classification, minimisation, retention, privacy requests and governance reviews",
+    subfolders:["Data Classification","Retention & Disposal","Privacy Impact Reviews","Data Subject Requests","Third Party Governance"],
+    files:[["Classification_Matrix.xlsx","Map data types to approved handling classes"],["Retention_Schedule.csv","Record retention duration and owner"],["Privacy_Impact_Assessment.docx","Assess personal-data processing risks"],["Governance_Review.md","Document controls, exceptions and review dates"]]
+  },
+  {
+    id:"iam-pam",title:"20 · IAM, PAM & Authentication Governance",description:"Identity lifecycle, privileged access reviews, MFA adoption and authentication policy",
+    subfolders:["Identity Lifecycle","MFA & Authentication","Privileged Access Reviews","Service Account Governance","Access Recertification"],
+    files:[["Identity_Register.csv","Record account owner and lifecycle state"],["MFA_Coverage.xlsx","Track enrolment without recording authentication secrets"],["Privileged_Access_Log.csv","Review approved elevated access and expiry"],["Recertification_Form.docx","Capture periodic access approval decisions"]]
+  }
+];
+
+const expandedCyberFolder=explorerFolder(
+  "hack-expanded-library",
+  "Expanded Cybersecurity Library · 500+ Archive",
+  "20 defensive domains · 100 organised subfolders · 400 file listings · reference and documentation catalogue",
+  cyberDeepTracks.map(track=>
+    explorerFolder(
+      "hack-deep-"+track.id,
+      track.title,
+      track.description,
+      track.subfolders.map((subfolder,subIndex)=>{
+        const slug=subfolder.replace(/[^a-z0-9]+/gi,"_").replace(/^_+|_+$/g,"");
+        return explorerFolder(
+          "hack-deep-"+track.id+"-"+String(subIndex+1).padStart(2,"0"),
+          subfolder,
+          subfolder+" · reference documents, checklists, registers and reports",
+          track.files.map((file,fileIndex)=>
+            explorerFile(
+              "hack-deep-file-"+track.id+"-"+String(subIndex+1).padStart(2,"0")+"-"+String(fileIndex+1).padStart(2,"0"),
+              slug+"_"+file[0],
+              file[1]+" · defensive catalogue template"
+            )
+          )
+        );
+      })
+    )
+  )
+);
+hackingCatalogue.children.push(expandedCyberFolder);
+
 /* A structured source-code archive: 10 domains × 5 project folders × 10 file entries = 500 file entries. */
 type SourceArchiveTrack = {id:string;title:string;description:string;projects:string[];files:[string,string][]};
 const sourceArchiveTracks:SourceArchiveTrack[] = [
