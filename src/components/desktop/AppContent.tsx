@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { hardwareProfile } from "./hardwareProfile";
+import { useTelemetry } from "./TelemetryContext";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Code, Shield,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
@@ -1466,35 +1467,8 @@ function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;des
 }
 
 function ServerMonitor() {
-  const cpuRef=useRef(23);
-  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,cpuTemp:63,gpuTemp:54,gpuHotspot:66,vram:18.4,fanRPM:1380,pumpRPM:2460,download:38,upload:12,requests:1248,latency:28,uptimeSeconds:17342});
-  const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,23]);
-  useEffect(()=>{
-    const id=window.setInterval(()=>{
-      const cpu=Math.max(4,Math.min(88,cpuRef.current+Math.round(Math.random()*16-8)));
-      cpuRef.current=cpu;
-      setSeries(oldSeries=>[...oldSeries.slice(-20),cpu]);
-      setMetrics(old=>{
-        return {
-          cpu,ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
-          ssd:old.ssd,gpu:Math.max(3,Math.min(75,old.gpu+Math.round(Math.random()*14-7))),
-          temp:Math.max(35,Math.min(67,old.temp+Math.round(Math.random()*4-2))),
-          cpuTemp:Math.max(48,Math.min(84,old.cpuTemp+Math.round(Math.random()*4-2))),
-          gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*4-2))),
-          gpuHotspot:Math.max(54,Math.min(92,old.gpuHotspot+Math.round(Math.random()*5-2))),
-          vram:Math.max(7.2,Math.min(29.5,old.vram+Math.random()*1.2-.6)),
-          fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*70-35))),
-          pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*28-14))),
-          uptimeSeconds:old.uptimeSeconds+1,
-          download:Math.max(4,Math.min(95,old.download+Math.round(Math.random()*18-9))),
-          upload:Math.max(2,Math.min(60,old.upload+Math.round(Math.random()*10-5))),
-          requests:old.requests+Math.floor(Math.random()*8),
-          latency:Math.max(12,Math.min(75,old.latency+Math.round(Math.random()*10-5)))
-        };
-      });
-    },1400);
-    return ()=>window.clearInterval(id);
-  },[]);
+  const metrics = useTelemetry();
+  const series = metrics.history;
   const uptimeHours=Math.floor(metrics.uptimeSeconds/3600);
   const uptimeMinutes=Math.floor((metrics.uptimeSeconds%3600)/60);
   const uptimeFormatted=String(uptimeHours).padStart(2,"0")+":"+String(uptimeMinutes).padStart(2,"0")+":"+String(metrics.uptimeSeconds%60).padStart(2,"0");
@@ -1514,7 +1488,7 @@ function ServerMonitor() {
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div></div>;})}</div>
     <div className="monitor-lower">
       <div className="monitor-chart-card"><div className="card-heading"><div><strong>CPU activity</strong><small>Activity trend</small></div><span className="live-pill">TREND</span></div><div className="bar-chart">{series.map((v,i)=><span key={i} style={{height:v+"%"}}/>)}</div><div className="chart-axis"><span>OLDER</span><span>NOW</span></div></div>
-      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> CPU package</span><b>{metrics.cpuTemp}°C</b></div><div className="reading-row"><span><Thermometer size={15}/> GPU core / hotspot</span><b>{metrics.gpuTemp}° / {metrics.gpuHotspot}°C</b></div><div className="reading-row"><span><MemoryStick size={15}/> GPU VRAM</span><b>{metrics.vram.toFixed(1)} / 32 GB</b></div><div className="reading-row"><span><Fan size={15}/> Case / radiator fans</span><b>{metrics.fanRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><Droplets size={15}/> AIO pump</span><b>{metrics.pumpRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><Activity size={15}/> Uptime</span><b>{uptimeFormatted}</b></div></div>
+      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> CPU package</span><b>{metrics.cpuTemp}°C</b></div><div className="reading-row"><span><Thermometer size={15}/> GPU core / hotspot</span><b>{metrics.gpuTemp}° / {metrics.gpuHotspot}°C</b></div><div className="reading-row"><span><MemoryStick size={15}/> GPU VRAM</span><b>{metrics.vram.toFixed(1)} / 16 GB</b></div><div className="reading-row"><span><Fan size={15}/> Case / radiator fans</span><b>{metrics.fanRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><Droplets size={15}/> AIO pump</span><b>{metrics.pumpRPM.toLocaleString()} RPM</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><Activity size={15}/> Uptime</span><b>{uptimeFormatted}</b></div></div>
     </div></div>;
 }
 
