@@ -821,57 +821,193 @@ const explorerTree:ExplorerEntry[]=[
 // Turn game catalogue titles into navigable game-directory layouts.
 // These are Explorer catalogue structures, not physical game installation files.
 function buildGameDirectory(entry:ExplorerFileEntry):ExplorerFolderEntry {
-  const base="gamepath-"+entry.id;
-  const slug=entry.name.split(" · ")[0].replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,48)||"Game";
+  const base="winpath-"+entry.id;
+  const slug=entry.name.split(" · ")[0].replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,42)||"Game";
   return explorerFolder(
     "game-dir-"+entry.id,
     entry.name,
-    "Game directory template · "+entry.detail,
+    "Windows PC game directory · representative layout · "+entry.detail,
     [
-      explorerFolder(base+"-binaries","Binaries","Executable files and runtime libraries",[
-        explorerFolder(base+"-win64","Win64","64-bit Windows client files",[
-          explorerFile(base+"-exe",slug+".exe","Main game executable · catalogue entry"),
-          explorerFile(base+"-launcher",slug+"_Launcher.exe","Game launcher · catalogue entry"),
-          explorerFile(base+"-steam","steam_api64.dll","Platform runtime library · catalogue entry"),
-          explorerFile(base+"-crash","crashhandler64.dll","Crash handler · catalogue entry")
+      explorerFolder(base+"-binaries","Binaries","Windows executable files and runtime libraries",[
+        explorerFolder(base+"-win64","Win64","64-bit Windows game client",[
+          explorerFile(base+"-shipping",slug+"-Win64-Shipping.exe","Main Windows game executable · illustrative listing"),
+          explorerFile(base+"-launcher",slug+".exe","Game entry executable or launcher · illustrative listing"),
+          explorerFile(base+"-steam","steam_api64.dll","Optional Steamworks runtime library"),
+          explorerFile(base+"-eos","EOSSDK-Win64-Shipping.dll","Optional Epic Online Services runtime library"),
+          explorerFile(base+"-crash","CrashReportClient.exe","Crash reporting utility · engine-dependent")
         ])
       ]),
-      explorerFolder(base+"-content","Content","Game assets, archives and localization",[
-        explorerFolder(base+"-paks","Paks","Packed game data",[
-          explorerFile(base+"-pak0","pakchunk0-Windows.pak","Asset package · catalogue entry"),
-          explorerFile(base+"-pak1","pakchunk1-Windows.pak","Asset package · catalogue entry"),
-          explorerFile(base+"-manifest","asset_manifest.json","Asset index · catalogue entry")
+      explorerFolder(base+"-engine","Engine","Engine runtime and third-party components · varies by game engine",[
+        explorerFolder(base+"-engine-bin","Binaries","Engine support binaries",[
+          explorerFolder(base+"-engine-thirdparty","ThirdParty","Optional vendor runtime libraries",[
+            explorerFile(base+"-oodle","oo2core_9_win64.dll","Oodle compression library · Unreal titles where used"),
+            explorerFile(base+"-bink","bink2w64.dll","Bink video runtime · titles where used"),
+            explorerFile(base+"-physx","PhysX3_x64.dll","Physics runtime · titles where used")
+          ])
+        ])
+      ]),
+      explorerFolder(base+"-content","Content","Maps, textures, audio and packaged game assets",[
+        explorerFolder(base+"-paks","Paks","Unreal-style packaged assets · format depends on engine and release",[
+          explorerFile(base+"-pak","pakchunk0-Windows.pak","Packaged game assets · Unreal-style example"),
+          explorerFile(base+"-ucas","global.ucas","IoStore asset container · where used"),
+          explorerFile(base+"-utoc","global.utoc","IoStore container index · where used"),
+          explorerFile(base+"-assetreg","AssetRegistry.bin","Asset registry · engine-dependent")
         ]),
-        explorerFolder(base+"-assets","Assets","Shared content assets",[
-          explorerFile(base+"-textures","Textures.bundle","Texture resources · catalogue entry"),
-          explorerFile(base+"-audio","Audio.bundle","Audio resources · catalogue entry"),
-          explorerFile(base+"-locales","Localization.bundle","Language resources · catalogue entry")
+        explorerFolder(base+"-assets","Assets","Loose or unpacked content references",[
+          explorerFile(base+"-uasset","ExampleAsset.uasset","Unreal asset object · example"),
+          explorerFile(base+"-uexp","ExampleAsset.uexp","Unreal asset export data · example"),
+          explorerFile(base+"-locres","en-US.locres","Localized text resource · where used")
         ])
       ]),
-      explorerFolder(base+"-config","Config","Game and user configuration",[
-        explorerFile(base+"-default","DefaultGame.ini","Default game settings · catalogue entry"),
-        explorerFile(base+"-video","GameUserSettings.ini","Display and graphics settings · catalogue entry"),
-        explorerFile(base+"-input","Input.ini","Keyboard and controller bindings · catalogue entry"),
-        explorerFile(base+"-audio-config","Audio.ini","Sound settings · catalogue entry")
+      explorerFolder(base+"-config","Config","Default engine and game configuration",[
+        explorerFile(base+"-engine-ini","DefaultEngine.ini","Default engine configuration · Unreal-style example"),
+        explorerFile(base+"-game-ini","DefaultGame.ini","Default game configuration · Unreal-style example"),
+        explorerFile(base+"-input-ini","DefaultInput.ini","Default input mappings · where used"),
+        explorerFile(base+"-manifest","install-manifest.json","Illustrative install manifest · not an original game manifest")
       ]),
-      explorerFolder(base+"-saved","Saved","Profiles, saved games, logs and crash reports",[
-        explorerFolder(base+"-savegames","SaveGames","Player progress and save slots",[
-          explorerFile(base+"-save1","SaveSlot_01.sav","Save slot placeholder"),
-          explorerFile(base+"-profile","PlayerProfile.dat","Player profile placeholder")
+      explorerFolder(base+"-saved","Saved","User settings, save slots, logs and crash reports",[
+        explorerFolder(base+"-userconfig","Config","Per-user configuration",[
+          explorerFolder(base+"-windowsconfig","Windows","Windows user settings",[
+            explorerFile(base+"-video","GameUserSettings.ini","Resolution, quality and display preferences"),
+            explorerFile(base+"-engineuser","Engine.ini","User engine settings · where used"),
+            explorerFile(base+"-inputuser","Input.ini","Keyboard, mouse and controller bindings")
+          ])
+        ]),
+        explorerFolder(base+"-savegames","SaveGames","Player profiles and save slots",[
+          explorerFile(base+"-save1","SaveSlot_01.sav","Save slot listing · placeholder"),
+          explorerFile(base+"-save2","Autosave_01.sav","Autosave listing · placeholder"),
+          explorerFile(base+"-profile","PlayerProfile.sav","Local profile listing · placeholder")
         ]),
         explorerFolder(base+"-logs","Logs","Runtime and diagnostic logs",[
-          explorerFile(base+"-log","Game.log","Runtime log placeholder"),
-          explorerFile(base+"-session","Session.log","Session log placeholder")
+          explorerFile(base+"-log","Game.log","Runtime log listing · placeholder"),
+          explorerFile(base+"-session","Session.log","Session log listing · placeholder"),
+          explorerFile(base+"-launcherlog","Launcher.log","Launcher log listing · where used")
         ]),
-        explorerFolder(base+"-crashes","Crashes","Crash dumps and diagnostic reports",[
-          explorerFile(base+"-crashlog","CrashReport.txt","Crash report placeholder")
+        explorerFolder(base+"-crashes","Crashes","Crash metadata and dump files",[
+          explorerFile(base+"-crashxml","CrashContext.runtime-xml","Crash context metadata · Unreal-style example"),
+          explorerFile(base+"-crashdump","Game-Win64-Shipping.dmp","Crash dump listing · placeholder")
+        ]),
+        explorerFolder(base+"-screens","Screenshots","Captured gameplay images",[
+          explorerFile(base+"-screen","Screenshot_2026-12-04.png","Screenshot listing · placeholder")
         ])
       ]),
-      explorerFolder(base+"-support","Support","Version, manifest and support files",[
-        explorerFile(base+"-version","version.txt","Game version reference"),
-        explorerFile(base+"-readme","README.txt","Directory notes"),
-        explorerFile(base+"-install","install-manifest.json","Installation manifest placeholder")
-      ])
+      explorerFolder(base+"-redist","Redist","Optional runtime installers and support packages",[
+        explorerFile(base+"-vc","VC_redist.x64.exe","Microsoft Visual C++ runtime installer · optional"),
+        explorerFile(base+"-dx","DXSETUP.exe","DirectX legacy runtime installer · optional"),
+        explorerFile(base+"-eac","EasyAntiCheat_Setup.exe","Anti-cheat setup · only for supported titles"),
+        explorerFile(base+"-readme","_CommonRedist_README.txt","Runtime dependency notes")
+      ]),
+      explorerFolder(base+"-mods","Mods","Optional mod and community content directory",[
+        explorerFolder(base+"-modpak","~mods","User-installed mod packages · supported titles only",[
+          explorerFile(base+"-modreadme","README_Mods.txt","Mod installation notes"),
+          explorerFile(base+"-modlist","modlist.txt","Installed mod index · placeholder")
+        ])
+      ]),
+      explorerFile(base+"-version","Build.version","Build metadata listing · engine-dependent"),
+      explorerFile(base+"-readme","README_INSTALL.txt","Directory map only; no original game binaries are included")
+    ]
+  );
+}
+
+function buildAndroidGameDirectory(entry:ExplorerFileEntry):ExplorerFolderEntry {
+  const base="androidpath-"+entry.id;
+  const slug=entry.name.split(" · ")[0].toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,26)||"game";
+  const packageId="com.example."+slug;
+  return explorerFolder(
+    "games-android-app-"+entry.id,
+    entry.name,
+    "Android app directory template · "+entry.detail+" · example package ID: "+packageId,
+    [
+      explorerFolder(base+"-package","Installed APK Package","Package Manager install and split APK references",[
+        explorerFile(base+"-base","base.apk","Base application package · catalogue placeholder"),
+        explorerFile(base+"-arm64","split_config.arm64_v8a.apk","ARM64 native split · where delivered"),
+        explorerFile(base+"-density","split_config.xxhdpi.apk","Screen-density resource split · where delivered"),
+        explorerFile(base+"-locale","split_config.en.apk","Language resource split · where delivered"),
+        explorerFile(base+"-manifest","AndroidManifest.xml","Manifest view from the APK package"),
+        explorerFile(base+"-dex","classes.dex","Dalvik bytecode entry inside the APK")
+      ]),
+      explorerFolder(base+"-external","Android/data","App-specific external storage · package ID shown is an example",[
+        explorerFolder(base+"-external-package",packageId,"/storage/emulated/0/Android/data/"+packageId,[
+          explorerFolder(base+"-files","files","Persistent app-specific files",[
+            explorerFolder(base+"-gamedata","GameData","Game data and user-created content",[
+              explorerFile(base+"-settings","settings.json","Game preferences · example"),
+              explorerFile(base+"-account","account_cache.dat","Local account cache · example"),
+              explorerFile(base+"-resource","resource_index.bin","Asset index · example")
+            ]),
+            explorerFolder(base+"-savedata","SaveData","Local progression data · where the game stores it externally",[
+              explorerFile(base+"-save","player_save.dat","Local save data listing · example"),
+              explorerFile(base+"-profile","profile.json","Player profile listing · example")
+            ]),
+            explorerFolder(base+"-screenshots","Screenshots","Game screenshots and captures",[
+              explorerFile(base+"-screen","Screenshot_2026-12-04.png","Screenshot listing · placeholder")
+            ]),
+            explorerFolder(base+"-logs","Logs","App-specific diagnostic logs",[
+              explorerFile(base+"-log","game-log.txt","Game log listing · placeholder")
+            ])
+          ]),
+          explorerFolder(base+"-cache","cache","Rebuildable external cache",[
+            explorerFile(base+"-cache-index","cache_index.bin","Cache index · example"),
+            explorerFile(base+"-shader-cache","shader_cache.bin","Shader cache · example")
+          ]),
+          explorerFolder(base+"-no-backup","no_backup","Files excluded from Android Auto Backup",[])
+        ])
+      ]),
+      explorerFolder(base+"-obb","Android/obb","Legacy expansion-file location · optional, not used by every modern game",[
+        explorerFolder(base+"-obb-package",packageId,"/storage/emulated/0/Android/obb/"+packageId,[
+          explorerFile(base+"-main-obb","main.1."+packageId+".obb","Legacy main expansion file · example name only"),
+          explorerFile(base+"-patch-obb","patch.1."+packageId+".obb","Legacy patch expansion file · where used")
+        ])
+      ]),
+      explorerFolder(base+"-private","App Private Data · Protected","/data/user/0/"+packageId+" · private sandbox; normally not browsable by regular file managers",[
+        explorerFolder(base+"-priv-cache","cache","Temporary app cache",[
+          explorerFile(base+"-cache-db","cache.db","SQLite cache listing · example")
+        ]),
+        explorerFolder(base+"-code-cache","code_cache","Optimised code cache managed by Android",[
+          explorerFile(base+"-dex-cache","secondary-dexes/","Optimised code cache reference")
+        ]),
+        explorerFolder(base+"-databases","databases","Private app databases",[
+          explorerFile(base+"-main-db","game_data.db","SQLite app database listing · example"),
+          explorerFile(base+"-db-journal","game_data.db-wal","SQLite write-ahead log · where used")
+        ]),
+        explorerFolder(base+"-private-files","files","Persistent private app files",[
+          explorerFile(base+"-private-config","user_settings.json","Private configuration listing · example"),
+          explorerFile(base+"-private-save","save_data.bin","Private save data listing · example")
+        ]),
+        explorerFolder(base+"-lib","lib/arm64","Native libraries included by the app",[
+          explorerFolder(base+"-arm64-v8a","arm64-v8a","64-bit ARM native library directory",[
+            explorerFile(base+"-libgame","libgame.so","Native game library · engine-dependent"),
+            explorerFile(base+"-libengine","libengine.so","Native engine library · example")
+          ])
+        ]),
+        explorerFolder(base+"-shared-prefs","shared_prefs","Android SharedPreferences XML files",[
+          explorerFile(base+"-prefs",slug+"_preferences.xml","App preferences listing · example")
+        ]),
+        explorerFolder(base+"-private-no-backup","no_backup","Private files excluded from backup",[])
+      ]),
+      explorerFolder(base+"-asset-delivery","Play Asset Delivery","Asset packs delivered alongside Android App Bundles · where supported",[
+        explorerFolder(base+"-install-time","install-time","Assets installed with the base app",[
+          explorerFile(base+"-install-manifest","asset-pack-manifest.json","Asset pack manifest listing · example")
+        ]),
+        explorerFolder(base+"-fast-follow","fast-follow","Large assets downloaded after installation",[
+          explorerFile(base+"-fast-pack","fast_follow_assets.pack","Fast-follow asset pack listing · example")
+        ]),
+        explorerFolder(base+"-on-demand","on-demand","Optional assets fetched when requested by the game",[
+          explorerFile(base+"-on-demand-pack","optional_level_assets.pack","On-demand asset pack listing · example")
+        ])
+      ]),
+      explorerFolder(base+"-engine-examples","Engine-Specific Asset Examples","Only the matching engine layout applies to a given title",[
+        explorerFolder(base+"-unity","Unity","Unity-based Android titles · example layout",[
+          explorerFile(base+"-unity-data","assets/bin/Data/data.unity3d","Unity data archive reference"),
+          explorerFile(base+"-unity-metadata","assets/bin/Data/Managed/Metadata/global-metadata.dat","IL2CPP metadata reference · where used"),
+          explorerFile(base+"-unity-lib","lib/arm64-v8a/libunity.so","Unity native runtime · where used")
+        ]),
+        explorerFolder(base+"-unreal","Unreal Engine","Unreal-based Android titles · example layout",[
+          explorerFile(base+"-ue4-lib","lib/arm64-v8a/libUE4.so","Unreal Engine 4 runtime · where used"),
+          explorerFile(base+"-unreal-pak","files/UE4Game/GameName/GameName/Content/Paks/pakchunk0-Android_ASTC.pak","Android asset package example"),
+          explorerFile(base+"-ue-command","files/UE4Game/UE4CommandLine.txt","Optional command-line configuration")
+        ])
+      ]),
+      explorerFile(base+"-package-note","PACKAGE_ID_NOTE.txt","Package path is illustrative; the real application ID differs by game, publisher and region")
     ]
   );
 }
@@ -1134,18 +1270,188 @@ if(moviesRoot) moviesRoot.children.push(
 
 function organiseGameEntries(entry:ExplorerEntry):ExplorerEntry {
   if(entry.kind==="file") return buildGameDirectory(entry);
-  // Keep the separately modelled online Ragnarok client directory intact.
-  if(entry.id==="online-games"||entry.id==="ragnarok-series") return entry;
+  // Android titles are converted with their own APK and app-storage structure.
+  if(entry.id==="games-mobile-library") return entry;
+  // Mixed classic/era rows stay a title catalogue, not Windows installation folders.
+  if(["games-classic","games-2000","games-2010","games-2020","games-2026"].includes(entry.id)) return entry;
+  // Keep the separately modelled online client and MMORPG catalogues intact.
+  if(entry.id==="online-games"||entry.id==="games-online-mmorpg"||entry.id==="ragnarok-series") return entry;
   return {...entry,children:entry.children.map(organiseGameEntries)};
 }
+
 const gamesRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="games");
 if(gamesRoot) {
   const organised=gamesRoot.children.map(organiseGameEntries);
-  const onlineGames=organised.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="online-games");
-  // Keep Online Games first so it is the first folder shown whenever Games is opened.
-  gamesRoot.children=onlineGames
-    ? [{...onlineGames,name:"Online Games",description:"Installed online game folders and their client resources"},...organised.filter(item=>item.id!=="online-games")]
-    : organised;
+  const byId=(id:string)=>organised.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id===id);
+  const online=byId("online-games");
+  const onlineMmorpg=byId("games-online-mmorpg");
+  const mobile=byId("games-mobile-library");
+  const genre=byId("games-genre");
+  const ragnarok=genre?.children.find(item=>item.kind==="folder"&&item.id==="ragnarok-series");
+  const genreWithoutRagnarok=genre
+    ? {...genre,children:genre.children.filter(item=>item.id!=="ragnarok-series")}
+    : null;
+
+  const onlineGames=explorerFolder(
+    "games-online-root",
+    "Online Games",
+    "Online clients, MMORPG installations and network game resources",
+    [
+      ...(online?.children||[]),
+      ...(onlineMmorpg?[onlineMmorpg]:[]),
+      ...(ragnarok?[ragnarok]:[])
+    ]
+  );
+
+  const pcCollections=[
+    byId("games-pc-library"),
+    byId("games-racing-library"),
+    byId("games-shooter-library"),
+    byId("games-survival-library"),
+    byId("games-strategy-library"),
+    byId("games-indie-library"),
+    genreWithoutRagnarok
+  ].filter((item):item is ExplorerFolderEntry=>item!==undefined&&item!==null);
+
+  const windowsGames=explorerFolder(
+    "games-windows",
+    "Windows Games",
+    "Windows PC installation folders, launchers, user data, runtime files and PC game catalogue",
+    [
+      explorerFolder("games-windows-steam","Steam Library","Typical Steam library layout · D:\\SteamLibrary\\steamapps\\common",[
+        explorerFolder("games-windows-steamapps","steamapps","Steam content and installation metadata",[
+          explorerFolder("games-windows-common","common","Installed Steam game directories",[
+            explorerFolder("games-windows-steam-title","GameName","Example title directory · actual folder name follows the installed game",[
+              explorerFile("games-windows-steam-exe","GameName.exe","Windows game executable listing"),
+              explorerFolder("games-windows-steam-binaries","Binaries/Win64","64-bit game binaries",[
+                explorerFile("games-windows-steam-shipping","GameName-Win64-Shipping.exe","Shipping executable · engine-dependent"),
+                explorerFile("games-windows-steam-dll","steam_api64.dll","Steamworks runtime · where used")
+              ]),
+              explorerFolder("games-windows-steam-content","Content/Paks","Packaged game assets · where used",[
+                explorerFile("games-windows-steam-pak","pakchunk0-Windows.pak","Asset archive listing"),
+                explorerFile("games-windows-steam-ucas","global.ucas","IoStore data container · where used"),
+                explorerFile("games-windows-steam-utoc","global.utoc","IoStore index · where used")
+              ])
+            ])
+          ]),
+          explorerFolder("games-windows-downloading","downloading","Temporary download and update staging",[]),
+          explorerFolder("games-windows-workshop","workshop/content","Steam Workshop content by App ID",[
+            explorerFolder("games-windows-workshop-app","<AppID>","Workshop subscriptions and mod content",[
+              explorerFile("games-windows-workshop-acf","appworkshop_<AppID>.acf","Workshop state metadata")
+            ])
+          ]),
+          explorerFolder("games-windows-shader","shadercache","Compiled shader cache by App ID",[])
+        ]),
+        explorerFile("games-windows-appmanifest","appmanifest_<AppID>.acf","Steam installation manifest · one per installed title"),
+        explorerFile("games-windows-libraryfolders","libraryfolders.vdf","Steam library path registry")
+      ]),
+      explorerFolder("games-windows-epic","Epic Games Launcher","Typical Epic Games installation and manifest locations",[
+        explorerFolder("games-windows-epic-install","Epic Games","Installed Epic game folders",[
+          explorerFolder("games-windows-epic-title","GameName","Example Epic game install folder",[
+            explorerFolder("games-windows-epic-egstore",".egstore","Epic installation metadata",[
+              explorerFile("games-windows-epic-manifest","manifests/*.manifest","Install manifest listing · placeholder")
+            ]),
+            explorerFile("games-windows-epic-exe","GameName.exe","Windows game executable listing")
+          ])
+        ]),
+        explorerFolder("games-windows-epic-programdata","ProgramData/Epic/EpicGamesLauncher/Data/Manifests","Epic Launcher manifest directory",[
+          explorerFile("games-windows-epic-item","<CatalogItemId>.item","Launcher catalog metadata")
+        ])
+      ]),
+      explorerFolder("games-windows-install-layout","Windows Game Directory Template","Representative PC game layout · actual paths and names differ by publisher and engine",[
+        buildGameDirectory(explorerFile("games-windows-example","Sample Windows Game","Windows PC · Unreal-style directory example with optional engine-specific files"))
+      ]),
+      explorerFolder("games-windows-user-data","Windows User Data & Save Locations","Common locations used by Windows games for profiles, settings and saves",[
+        explorerFolder("games-windows-documents","%USERPROFILE%/Documents/My Games","Per-user game settings and saves",[
+          explorerFolder("games-windows-doc-title","GameName","Example user data folder",[
+            explorerFile("games-windows-doc-config","Config.ini","User configuration listing"),
+            explorerFile("games-windows-doc-save","SaveGames/SaveSlot_01.sav","Save game listing"),
+            explorerFile("games-windows-doc-screens","Screenshots/","Screenshot directory")
+          ])
+        ]),
+        explorerFolder("games-windows-localapp","%LOCALAPPDATA%","Local machine/user game data · commonly hidden",[
+          explorerFolder("games-windows-local-title","Publisher/GameName/Saved","Common Unreal-style save and log location",[
+            explorerFile("games-windows-local-settings","Config/Windows/GameUserSettings.ini","Display and graphics settings"),
+            explorerFile("games-windows-local-log","Logs/Game.log","Runtime log listing"),
+            explorerFile("games-windows-local-dump","Crashes/CrashContext.runtime-xml","Crash metadata listing")
+          ])
+        ]),
+        explorerFolder("games-windows-roaming","%APPDATA%","Roaming profile settings used by some games",[
+          explorerFile("games-windows-roaming-prefs","GameName/settings.json","Preference file listing · where used")
+        ]),
+        explorerFolder("games-windows-savedgames","%USERPROFILE%/Saved Games","Windows Saved Games location used by some titles",[
+          explorerFile("games-windows-saved-slot","Publisher/GameName/SaveData.sav","Saved game listing · where used")
+        ])
+      ]),
+      explorerFolder("games-windows-redist","Runtime & Redistributables","Optional dependencies installed or checked by PC games",[
+        explorerFile("games-windows-vc","VC_redist.x64.exe","Microsoft Visual C++ runtime installer"),
+        explorerFile("games-windows-dx","DXSETUP.exe","Legacy DirectX runtime installer · where needed"),
+        explorerFile("games-windows-eac","EasyAntiCheat_EOS_Setup.exe","Anti-cheat setup · supported titles only"),
+        explorerFile("games-windows-eos","EOSBootstrapper.exe","Epic Online Services bootstrapper · where used"),
+        explorerFile("games-windows-readme","_CommonRedist_README.txt","Dependency and runtime notes")
+      ]),
+      explorerFolder("games-windows-pc-library","Windows PC Game Catalogue","PC game titles organised into collection folders",pcCollections)
+    ]
+  );
+
+  const androidApps=(mobile?.children||[])
+    .filter((item):item is ExplorerFileEntry=>item.kind==="file")
+    .map(buildAndroidGameDirectory);
+
+  const androidGames=explorerFolder(
+    "games-android",
+    "Android Games",
+    "Android game packages, app-specific storage, expansion files and Play Asset Delivery",
+    [
+      explorerFolder("games-android-installed","Installed Mobile Games","Android game catalogue with representative APK and app-data layouts",androidApps),
+      explorerFolder("games-android-storage-map","Android Storage Reference","Common Android package, external-data and protected internal-data locations",[
+        explorerFolder("games-android-data-root","/storage/emulated/0/Android/data","App-specific external storage · access varies by Android version",[
+          explorerFolder("games-android-data-package","com.example.game","Example package directory · package ID varies by app",[
+            explorerFolder("games-android-files","files","Persistent game files",[
+              explorerFile("games-android-files-save","save_data.dat","Game save listing · example"),
+              explorerFile("games-android-files-config","settings.json","Game settings listing · example")
+            ]),
+            explorerFolder("games-android-cache","cache","Rebuildable cache directory",[])
+          ])
+        ]),
+        explorerFolder("games-android-obb-root","/storage/emulated/0/Android/obb","Legacy expansion files · optional for modern titles",[
+          explorerFolder("games-android-obb-package","com.example.game","Example package OBB folder",[
+            explorerFile("games-android-obb-main","main.<version>.com.example.game.obb","Legacy expansion file naming pattern")
+          ])
+        ]),
+        explorerFolder("games-android-private-root","/data/user/0/<package>","Private app sandbox · system-managed and normally inaccessible to other apps",[
+          explorerFolder("games-android-private-cache","cache","Temporary app cache",[]),
+          explorerFolder("games-android-private-code","code_cache","Optimised code cache",[]),
+          explorerFolder("games-android-private-databases","databases","SQLite database files",[]),
+          explorerFolder("games-android-private-files","files","Private app files",[]),
+          explorerFolder("games-android-private-libs","lib/arm64-v8a","Native shared libraries (.so)",[]),
+          explorerFolder("games-android-private-prefs","shared_prefs","XML preferences",[]),
+          explorerFolder("games-android-private-backup","no_backup","Files excluded from backup",[])
+        ])
+      ]),
+      explorerFolder("games-android-delivery","Play Asset Delivery","Android App Bundle asset pack delivery modes",[
+        explorerFolder("games-android-install-time","install-time","Delivered together with the base installation",[]),
+        explorerFolder("games-android-fast-follow","fast-follow","Downloaded after installation",[]),
+        explorerFolder("games-android-on-demand","on-demand","Downloaded when the game requests the content",[])
+      ]),
+      explorerFolder("games-android-note","Package & Engine Notes","Identifiers and asset folders vary between game publishers, regions and engines",[
+        explorerFile("games-android-package-note","PACKAGE_ID_NOTE.txt","com.example.* names in this catalogue are illustrative; verify the real package ID on the device"),
+        explorerFile("games-android-unity-note","UNITY_LAYOUT_NOTE.txt","Unity titles may use assets/bin/Data, global-metadata.dat and libunity.so"),
+        explorerFile("games-android-unreal-note","UNREAL_LAYOUT_NOTE.txt","Unreal titles may use UE4Game/ or UE5 game data, .pak assets and native .so libraries")
+      ])
+    ]
+  );
+
+  const classicIds=["games-classic","games-2000","games-2010","games-2020","games-2026"];
+  const classicFolders=classicIds.map(id=>byId(id)).filter((item):item is ExplorerFolderEntry=>item!==undefined);
+  const crossPlatformArchive=explorerFolder(
+    "games-console-archive",
+    "Classic & PC / Console Archive",
+    "Historical and cross-platform title catalogue · entries are not assigned a Windows installation layout",
+    classicFolders
+  );
+
+  gamesRoot.children=[onlineGames,windowsGames,androidGames,crossPlatformArchive];
 }
 
 function findExplorerFolder(items:ExplorerEntry[],id:string):ExplorerFolderEntry|null {
@@ -1168,6 +1474,7 @@ function getExplorerContents(path:string[]):ExplorerEntry[] {
 }
 function getExplorerIcon(item:ExplorerEntry) {
   if(item.kind==="folder"){
+    if(item.id.startsWith("games-android"))return Smartphone;
     if(item.id.startsWith("movie-")&&item.id.endsWith("-subtitles"))return Captions;
     if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return Film;
     if(item.id.startsWith("game-dir-")||item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return Gamepad2;
@@ -1184,6 +1491,8 @@ function getExplorerIcon(item:ExplorerEntry) {
 }
 function getExplorerIconTone(item:ExplorerEntry) {
   if(item.kind==="folder"){
+    if(item.id.startsWith("games-android"))return "game-android";
+    if(item.id.startsWith("games-windows"))return "game-windows";
     if(item.id==="movies"||item.id.startsWith("movies-")||item.id.startsWith("movie-"))return "movie";
     if(item.id.startsWith("game-dir-"))return "game";
     if(item.id==="games"||item.id.startsWith("games-")||item.id==="online-games"||item.id.startsWith("online-")||item.id.startsWith("ragnarok-"))return "game";
