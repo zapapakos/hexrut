@@ -79,7 +79,7 @@ function HomeServerShowcase() {
       </div>
       <div className="home-server-rig">
         <span className="home-server-rig-icon"><Cpu size={23}/><i>PC</i></span>
-        <div><strong>PC Cap Ayam Sahaja</strong><small>PERSONAL HARDWARE SETUP</small></div>
+        <div><strong className="pc-device-name">PC Cap Ayam Sahaja</strong><small>PERSONAL HARDWARE SETUP</small></div>
       </div>
       <div className="home-server-status"><i/> SYSTEM ONLINE</div>
       <div className="home-server-section-label">LIVE PERFORMANCE</div>
