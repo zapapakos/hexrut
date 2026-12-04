@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Tv, Code, Shield, BookOpen,
+  Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink, Film, Captions, Code, Shield,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
   Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
@@ -862,7 +862,7 @@ const radioStations:RadioStation[]=[
   {id:"radio-gema-borneo",name:"Radio Gema Borneo",genre:"RTM Digital · Borneo",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
   {id:"nasional-fm",name:"NASIONALfm",genre:"News · Information · Music",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"red"},
   {id:"minnal-fm",name:"MINNALfm",genre:"Tamil · News · Music",language:"Tamil",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"gold"},
-  {id:"asyik-fm",name:"AS withIKfm".replace("AS withIKfm","ASYIKfm"),genre:"Indigenous · Culture · Music",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
+  {id:"asyik-fm",name:"ASYIKfm",genre:"Indigenous · Culture · Music",language:"Indigenous",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
   {id:"radio-klasik",name:"Radio Klasik",genre:"Classic Malay Music · Drama",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"gold"},
   {id:"sarawak-fm",name:"SARAWAKfm",genre:"Sarawak · Local News",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
   {id:"perlis-fm",name:"PERLISfm",genre:"State Radio · Northern",language:"Malay",officialUrl:rtmPortal,quality:"OFFICIAL",accent:"cyan"},
@@ -952,11 +952,11 @@ function OnlineRadioPlayer(){
         </div>
       </div>
       <div className="radio-controls">
-        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":activeStation.stream?"Play radio":"Open official radio player"}>{playing?<Pause size={20} fill="currentColor"/>:activeStation.stream?<Play size={20} fill="currentColor"/>:<ExternalLink size={19}/ >}{playing?"Pause":activeStation.stream?"Play Live Radio":"Open Official Player"}</button>
+        <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":activeStation.stream?"Play radio":"Open official radio player"}>{playing?<Pause size={20} fill="currentColor"/>:activeStation.stream?<Play size={20} fill="currentColor"/>:<ExternalLink size={19}/>}{playing?"Pause":activeStation.stream?"Play Live Radio":"Open Official Player"}</button>
         <label className="radio-volume">{volume===0?<VolumeX size={17}/>:<Volume2 size={17}/>}<input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} disabled={!activeStation.stream} onChange={event=>setVolume(Number(event.target.value))}/><span>{activeStation.stream?Math.round(volume*100)+"%":"WEB"}</span></label>
       </div>
       {error&&<p className="radio-error" role="status">{error} {activeStation.officialUrl&&<a href={activeStation.officialUrl} target="_blank" rel="noreferrer">Open official station website</a>}</p>}
-      <div className="radio-equalizer" aria-hidden="true">{Array.from({length:thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}/>)}</div>
+      <div className="radio-equalizer" aria-hidden="true">{Array.from({length:thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}}/>)}</div>
     </section>
     <div className="radio-list-header"><div><span>STATION DIRECTORY</span><h3>Choose a Malaysian station</h3><small>{visibleStations.length} shown of {radioStations.length} listed stations</small></div><label className="radio-filter"><select value={filter} onChange={event=>setFilter(event.target.value)}><option value="ALL">All languages</option><option value="MALAY">Malay</option><option value="ENGLISH">English</option><option value="CHINESE">Chinese</option><option value="TAMIL">Tamil</option><option value="INDIGENOUS">Indigenous</option><option value="MIXED">Mixed</option></select></label></div>
     <div className="radio-station-grid">
