@@ -1,30 +1,22 @@
-# HEXRUT OS — Phase 1
+# HEXRUT OS — Phase 2.1 (Window Manager Fix)
 
-Minimal-premium full-screen personal OS starter built with Next.js, TypeScript, Tailwind CSS and Lucide.
+This patch repairs the desktop window manager implementation.
 
-## Requirements
-Node.js 20.9+ and npm.
+## Apply the patch
+1. Replace `src/components/desktop/Desktop.tsx` with the file in this package.
+2. Copy the contents of `src/app/phase2-window-manager.css` to the **bottom** of `src/app/globals.css`.
+3. Save all files.
+4. Stop the dev server with `Ctrl+C`.
+5. Run `npm run dev` and hard-refresh the browser with `Ctrl+Shift+R`.
 
-## Run
-```bash
-npm install
-npm run dev
-```
-Open http://localhost:3000.
+No new npm packages are required.
 
-## Build
-```bash
-npm run build
-```
+## Retest
+- Open My Profile, My Projects and Notes: all three should remain open.
+- Drag each window by its title bar.
+- Resize from the lower-right corner.
+- Minimize an app; its icon appears in the dock. Click it to restore.
+- Maximize and restore.
+- Close one app without closing the others.
 
-## Included
-- Full-screen dark desktop and responsive mobile layout
-- Live clock/date, status bar, desktop shortcuts and floating dock
-- App Library with search (`Ctrl+K` / `Cmd+K`)
-- Phase 2: multiple app windows, drag, resize, minimize, maximize, restore, close and dock activity indicators
-- Placeholder app windows and Escape-to-close
-
-## Roadmap
-Phase 2: draggable/resizable multi-window manager with minimize, maximize, restore, focus ordering and dock indicators. Phase 3: public portfolio apps. Phase 4: private apps. Phase 5: secure admin and content management. Phase 6: database, storage and deployment.
-
-**Security:** Admin authentication and private data access are not implemented in Phase 1. Do not place private content in this starter yet.
+This patch only repairs window management. Application contents remain placeholders. Admin authentication and private data are not part of this phase.

@@ -1,0 +1,37 @@
+
+/* HEXRUT OS Phase 2.1 — repaired multi-window manager */
+.os-window{position:absolute;display:flex;flex-direction:column;min-width:300px;min-height:230px;max-width:calc(100vw - 16px);max-height:calc(100svh - 76px);overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(20,24,33,.97);backdrop-filter:blur(28px);box-shadow:0 28px 90px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.07);animation:window-enter .18s ease-out;touch-action:none}
+@keyframes window-enter{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.window-bar{height:48px;flex:none;display:grid;grid-template-columns:110px 1fr 40px;align-items:center;padding:0 13px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);cursor:grab;touch-action:none;user-select:none}
+.window-bar:active{cursor:grabbing}
+.window-controls{display:flex;align-items:center;gap:7px}
+.window-controls button{width:12px;height:12px;display:grid;place-items:center;border:0;border-radius:50%;padding:0;color:rgba(12,15,20,.8)}
+.window-controls button svg{width:8px;height:8px;opacity:0}
+.window-controls button:hover svg{opacity:1}
+.control-close{background:#dc7777}.control-min{background:#d8ba70}.control-max{background:#7eaf8b}
+.window-heading{display:flex;align-items:center;justify-content:center;gap:9px;color:#d6dde7;font-size:11px;font-weight:500}
+.window-app-icon{display:grid;place-items:center;width:24px;height:24px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:rgba(255,255,255,.06);color:#bdcde2}
+.window-app-icon svg{width:13px;height:13px}
+.window-drag-hint{justify-self:end;color:#697587}
+.window-content{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:auto}
+.window-content .hero{width:58px;height:58px;margin-bottom:18px}
+.window-content>label{color:#929eaf;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.window-content h2{margin:9px 0 5px;font:600 25px Manrope,sans-serif;letter-spacing:-.7px}
+.window-content p{margin:0;color:#929dad;font-size:12px}
+.window-content .coming{margin:24px 0 12px}
+.window-build{font-size:8px;letter-spacing:1.4px;color:#657184}
+.window-maximized{border-radius:11px}
+.resize-handle{position:absolute;right:2px;bottom:2px;width:24px;height:24px;display:grid;place-items:center;border:0;background:transparent;color:#8795a8;cursor:nwse-resize;touch-action:none}
+.resize-handle:hover{color:#e0e8f3}
+.dock button{position:relative}
+.dock-dot{position:absolute;bottom:2px;left:50%;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:#a9c1e3}
+.dock-dot-muted{background:#69778b}
+@media(max-width:760px){
+ .os-window{min-width:0!important;max-width:calc(100vw - 16px);max-height:calc(100svh - 100px);border-radius:13px}
+ .window-bar{height:43px;grid-template-columns:78px 1fr 25px;padding:0 10px}
+ .window-controls{gap:5px}.window-controls button{width:10px;height:10px}
+ .window-content{padding:20px 14px}.window-content h2{font-size:21px}
+ .window-content .coming{font-size:8px;padding:9px}
+ .resize-handle{width:27px;height:27px}
+ .dock{max-width:calc(100vw - 16px);overflow-x:auto;justify-content:flex-start}
+}
