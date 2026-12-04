@@ -88,3 +88,11 @@ The database tables are created automatically by the API when `DATABASE_URL` is 
 - Visitor IP addresses are personal data. Keep the privacy notice visible, restrict database access, review applicable local privacy requirements, and configure a retention policy before publishing.
 - The Server Monitor is explicitly a UI simulation. All CPU, memory, GPU, storage, temperature, network and request values are generated for presentation only.
 - Content management uses JSON in Admin → Profile / Theme; media entries currently use externally hosted image URLs. Direct file uploads and cloud object storage are not connected yet.
+
+## VirusTotal URL Scanner
+
+The desktop includes a native URL Scanner panel inside the HEXRUT Application Library. It submits URLs from the server through VirusTotal API v3; the VirusTotal API key is never sent to the browser.
+
+Configure `VIRUSTOTAL_API_KEY` as a server environment variable (or Codespaces Secret). Do not commit `.env.local` or a real API key. The scanner requires explicit user consent before a URL is submitted because VirusTotal states that submitted or queried indicators are added to its community dataset. Do not scan private, confidential, tokenised or personally identifiable URLs.
+
+The VirusTotal Public API is for non-commercial use and is limited to 4 requests per minute and 500 requests per day. HEXRUT applies a lower in-process limit of 480 requests per day and a per-IP scan limit. For multi-instance production hosting, replace in-memory rate limiting with a shared store such as Redis. A completed result with zero detections is not a guarantee that a URL is safe.
