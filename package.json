@@ -10,19 +10,20 @@
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf:upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "d1:create": "wrangler d1 create hexrut-db --binding DB --location apac --update-config",
+    "d1:migrate:local": "wrangler d1 migrations apply hexrut-db --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply hexrut-db --remote"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",
     "lucide-react": "^0.468.0",
     "next": "15.5.29",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "pg": "^8.16.3"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "@types/pg": "^8.11.10",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.20",
