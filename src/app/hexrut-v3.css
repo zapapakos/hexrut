@@ -4299,3 +4299,36 @@ button{cursor:pointer}
     min-height:0 !important;
   }
 }
+
+
+/* Animated RGB identity label for the PC name in both desktop and Server Monitor views. */
+.pc-device-name{
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  background-image:linear-gradient(
+    90deg,
+    #ff3b30 0%,
+    #ff9f0a 14%,
+    #ffe600 28%,
+    #32d74b 42%,
+    #00d7ff 56%,
+    #0a84ff 70%,
+    #bf5af2 84%,
+    #ff375f 100%
+  ) !important;
+  background-size:300% 100% !important;
+  background-position:0% 50%;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  text-decoration-color:#ff9f4a !important;
+  text-shadow:none !important;
+  filter:drop-shadow(0 0 4px rgba(0,210,255,.22));
+  animation:pc-name-rgb-shift 5s linear infinite;
+}
+@keyframes pc-name-rgb-shift{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+  .pc-device-name{animation:none;background-position:50% 50%}
+}
