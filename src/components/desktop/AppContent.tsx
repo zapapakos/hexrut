@@ -7,7 +7,7 @@ import {
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck,
   Thermometer, Wifi, X, CircuitBoard, Fan, Gauge, MemoryStick, Monitor, Droplets, Zap,
   Code2, Gamepad2, Heart, Smartphone, Target, Wrench, UserRound,
-  ArrowLeft, FileText, Folder, FolderOpen, Home, Search, Music2, Play, Pause, Volume2, VolumeX, Signal
+  ArrowLeft, FileText, Folder, FolderOpen, Home, Search, Play, Pause, Volume2, VolumeX, Signal
 } from "lucide-react";
 
 type AppId = "profile" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
@@ -133,7 +133,6 @@ const explorerTree:ExplorerEntry[]=[
         explorerFile("gi-minecraft","Minecraft","Sandbox"),explorerFile("gi-hades","Hades","Roguelike"),
         explorerFile("gi-among","Among Us","Social deduction"),explorerFile("gi-stardew","Stardew Valley","Life simulation"),
         explorerFile("gi-helldivers","Helldivers 2","Co-op shooter")
-      ])
       ]),
       explorerFolder("ragnarok-series","Ragnarok Online Series","Online MMORPG titles from the Ragnarok universe",[
         explorerFolder("ragnarok-classic","Ragnarok Online","Classic PC MMORPG and related releases",[
@@ -346,7 +345,7 @@ function OnlineRadioPlayer(){
     setPlaying(false);
     setStatus("READY TO PLAY");
     setError("");
-  },[stationId]);
+  },[stationId,activeStation.stream]);
   useEffect(()=>{
     if(audioRef.current)audioRef.current.volume=volume;
   },[volume]);
@@ -380,7 +379,7 @@ function OnlineRadioPlayer(){
       </div>
       <div className="radio-controls">
         <button className="radio-play-button" type="button" onClick={togglePlayback} aria-label={playing?"Pause radio":"Play radio"}>{playing?<Pause size={20} fill="currentColor"/>:<Play size={20} fill="currentColor"/>}{playing?"Pause":"Play Live Radio"}</button>
-        <label className="radio-volume"><Volume2 size={17}/><input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>setVolume(Number(event.target.value))}/><span>{Math.round(volume*100)}%</span></label>
+        <label className="radio-volume">{volume===0?<VolumeX size={17}/>:<Volume2 size={17}/>}<input aria-label="Radio volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={event=>setVolume(Number(event.target.value))}/><span>{Math.round(volume*100)}%</span></label>
       </div>
       {error&&<p className="radio-error" role="status">{error}</p>}
       <div className="radio-equalizer" aria-hidden="true">{Array.from({length: thirtyBars},(_,index)=><i key={index} style={{animationDelay:(index*55)+"ms"}}/>)}</div>
