@@ -1941,3 +1941,165 @@ button{cursor:pointer}
 .explorer-empty-state.is-game .explorer-empty-emblem{color:#ffd16c}
 .explorer-empty-state.is-code .explorer-empty-emblem{border-color:rgba(84,206,224,.5);color:#75e5f2}
 @media(max-width:520px){.explorer-empty-state{min-height:185px}.explorer-empty-emblem{width:68px;height:68px;border-radius:20px}.explorer-empty-emblem span,.explorer-empty-emblem i{width:54px;height:54px}}
+
+
+/* Compact System Monitor: keep the full dashboard visible in one window */
+.monitor-window-content{
+  min-height:0 !important;
+  overflow:hidden !important;
+  padding:9px !important;
+}
+.monitor-window-content>.monitor-page{
+  display:grid;
+  grid-template-rows:auto auto auto minmax(0,1fr);
+  align-content:stretch;
+  gap:8px;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  overflow:hidden;
+}
+.monitor-window-content .monitor-banner{
+  box-sizing:border-box;
+  min-height:46px;
+  margin:0;
+  padding:7px 12px;
+  border-radius:10px;
+}
+.monitor-window-content .monitor-banner h3{margin:0 0 2px;font-size:14px !important}
+.monitor-window-content .monitor-banner p{font-size:8px !important;line-height:1.25}
+.monitor-window-content .monitor-banner-icon{width:34px;height:34px;border-radius:10px}
+.monitor-window-content .monitor-banner-icon svg{width:20px;height:20px}
+.monitor-window-content .monitor-hardware-card{
+  box-sizing:border-box;
+  min-height:0;
+  margin:0;
+  padding:9px 10px;
+  border-radius:10px;
+}
+.monitor-window-content .monitor-hardware-heading{
+  align-items:center;
+  margin-bottom:7px;
+  gap:8px;
+}
+.monitor-window-content .monitor-hardware-heading>div{gap:2px}
+.monitor-window-content .monitor-hardware-heading>div>span{font-size:7px}
+.monitor-window-content .monitor-hardware-heading h3{font-size:14px !important}
+.monitor-window-content .monitor-hardware-heading>b{padding:4px 6px;font-size:6px}
+.monitor-window-content .monitor-hardware-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+}
+.monitor-window-content .monitor-hardware-item{
+  box-sizing:border-box;
+  min-height:53px;
+  padding:6px 7px;
+  gap:6px;
+  border-radius:8px;
+}
+.monitor-window-content .monitor-hardware-item>span{
+  width:23px;height:23px;border-radius:6px;
+}
+.monitor-window-content .monitor-hardware-item>span svg{width:13px;height:13px}
+.monitor-window-content .monitor-hardware-item>div{gap:2px}
+.monitor-window-content .monitor-hardware-item small{font-size:6px !important;letter-spacing:.55px}
+.monitor-window-content .monitor-hardware-item strong{font-size:8px !important;line-height:1.2}
+.monitor-window-content .monitor-hardware-item em{font-size:7px !important;line-height:1.2}
+.monitor-window-content .metric-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+}
+.monitor-window-content .metric-card{
+  min-width:0;
+  padding:7px 9px;
+  border-radius:9px;
+}
+.monitor-window-content .metric-top{font-size:7px !important}
+.monitor-window-content .metric-top svg{width:13px;height:13px}
+.monitor-window-content .metric-value{margin:4px 0;font-size:18px !important;line-height:1.1}
+.monitor-window-content .metric-value small{font-size:8px}
+.monitor-window-content .metric-track{height:4px}
+.monitor-window-content .metric-foot{display:none}
+.monitor-window-content .monitor-lower{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:8px;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+}
+.monitor-window-content .monitor-chart-card,
+.monitor-window-content .monitor-side-card{
+  box-sizing:border-box;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:9px 10px;
+  border-radius:10px;
+  overflow:hidden;
+}
+.monitor-window-content .card-heading strong,
+.monitor-window-content .monitor-side-card>strong{font-size:8px !important}
+.monitor-window-content .card-heading small{font-size:6px !important}
+.monitor-window-content .live-pill{padding:3px 5px;font-size:5px}
+.monitor-window-content .bar-chart{
+  height:clamp(45px,9vh,78px);
+  margin-top:7px;
+  padding-top:4px;
+  gap:3px;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 18px,rgba(237,175,76,.09) 19px) !important;
+}
+.monitor-window-content .chart-axis{margin-top:4px;font-size:5px}
+.monitor-window-content .monitor-side-card>strong{margin-bottom:5px}
+.monitor-window-content .reading-row{
+  min-height:0;
+  padding:3px 0;
+  gap:5px;
+  line-height:1.15;
+}
+.monitor-window-content .reading-row span,
+.monitor-window-content .reading-row b{font-size:7px !important;line-height:1.2}
+.monitor-window-content .reading-row span{gap:5px;min-width:0}
+.monitor-window-content .reading-row span svg{width:11px;height:11px;flex:none}
+.monitor-window-content .reading-row b{flex:none;text-align:right}
+@media(max-width:760px){
+  .monitor-window-content{padding:7px !important}
+  .monitor-window-content .monitor-hardware-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .monitor-window-content .monitor-hardware-item{padding:5px;gap:4px}
+  .monitor-window-content .monitor-hardware-item>span{width:20px;height:20px}
+  .monitor-window-content .monitor-hardware-item strong{font-size:7px !important}
+  .monitor-window-content .monitor-hardware-item em{font-size:6px !important}
+  .monitor-window-content .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .monitor-window-content .metric-card{padding:6px}
+  .monitor-window-content .metric-value{font-size:16px !important}
+  .monitor-window-content .monitor-lower{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .monitor-window-content .monitor-chart-card,
+  .monitor-window-content .monitor-side-card{padding:7px}
+  .monitor-window-content .reading-row span,
+  .monitor-window-content .reading-row b{font-size:6px !important}
+}
+@media(max-width:520px){
+  .monitor-window-content .monitor-banner p{display:none}
+  .monitor-window-content .monitor-hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monitor-window-content .monitor-hardware-item{min-height:38px}
+  .monitor-window-content .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monitor-window-content .monitor-lower{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+  .monitor-window-content .monitor-chart-card{padding:6px}
+  .monitor-window-content .monitor-side-card{padding:6px}
+  .monitor-window-content .bar-chart{height:42px}
+  .monitor-window-content .reading-row{padding:2px 0}
+  .monitor-window-content .reading-row span,
+  .monitor-window-content .reading-row b{font-size:5.5px !important}
+}
+@media(max-height:650px){
+  .monitor-window-content{padding:6px !important}
+  .monitor-window-content>.monitor-page{gap:6px}
+  .monitor-window-content .monitor-banner{min-height:39px;padding:5px 9px}
+  .monitor-window-content .monitor-hardware-card{padding:7px 8px}
+  .monitor-window-content .monitor-hardware-item{min-height:46px;padding:4px 5px}
+  .monitor-window-content .metric-card{padding:5px 7px}
+  .monitor-window-content .monitor-lower .monitor-chart-card,
+  .monitor-window-content .monitor-lower .monitor-side-card{padding:6px 8px}
+  .monitor-window-content .reading-row{padding:2px 0}
+  .monitor-window-content .bar-chart{height:42px;margin-top:5px}
+}
