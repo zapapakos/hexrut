@@ -183,7 +183,7 @@ export default function Desktop() {
   };
 
   const startPointer = (event: ReactPointerEvent<HTMLElement>, item: WindowItem, mode: "drag" | "resize") => {
-    if ((event.target as HTMLElement).closest("button")) return;
+    if (mode === "drag" && (event.target as HTMLElement).closest("button")) return;
     event.preventDefault();
     event.stopPropagation();
     if (item.maximized) return;
@@ -311,7 +311,7 @@ export default function Desktop() {
           <span className="dock-divider" />
           <button className="dock-utility" onClick={() => openApp(apps.find(app => app.id === "settings")!)} aria-label="Open Settings" title="Settings"><Settings2 size={18} /></button>
         </nav>
-        <div className="footer-caption">HEXRUT OS <span>•</span> PERSONAL DIGITAL ENVIRONMENT <span>•</span> BUILD 03.0</div>
+        <div className="footer-caption">HEXRUT OS <span>•</span> PERSONAL DIGITAL ENVIRONMENT <span>•</span> BUILD 03.0 <a href="/privacy">PRIVACY NOTICE</a></div>
       </footer>
 
       {launcher && <div className="launcher-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setLauncher(false); }}>
