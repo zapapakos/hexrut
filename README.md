@@ -13,7 +13,7 @@ HEXRUT OS is a browser-based personal desktop environment built with Next.js, Re
 - Guestbook submissions are stored as pending and only approved entries appear publicly.
 - Admin login uses server-side password verification and an HMAC-signed HttpOnly session cookie.
 - Visitor page-view tracking stores IP address, visit time, page path, user-agent, device category, approximate country when supplied by the host, referrer and a session identifier.
-- Visitor logs are admin-only, include a 90-day retention cleanup, and can be cleared by an administrator.
+- Visitor logs are admin-only, include IP, page, device, browser user-agent, country when supplied by the host, referrer and timestamp; 90-day retention cleanup and manual clearing are supported.\n- Admin can edit profile, projects, theme and media URL lists through the secured content editor. Public profile, project and gallery panels read the saved settings.
 - Public privacy notice at `/privacy`.
 
 ## Requirements
@@ -64,7 +64,7 @@ Open port 3000.
 The database tables are created automatically by the API when `DATABASE_URL` is available. The application creates:
 
 - `hexrut_guestbook`
-- `hexrut_visitor_logs`
+- `hexrut_visitor_logs`\n- `hexrut_site_content`
 
 ## Routes
 
@@ -87,4 +87,4 @@ The database tables are created automatically by the API when `DATABASE_URL` is 
 - Rate limiting for admin login and public guestbook submissions is process-local; a multi-instance production deployment should move rate-limit counters to a shared store such as Redis.
 - Visitor IP addresses are personal data. Keep the privacy notice visible, restrict database access, review applicable local privacy requirements, and configure a retention policy before publishing.
 - The Server Monitor is explicitly a UI simulation. All CPU, memory, GPU, storage, temperature, network and request values are generated for presentation only.
-- Profile, project, media and theme content-management tools remain a follow-up implementation; the visible desktop cards are currently starter content.
+- Content management uses JSON in Admin → Profile / Projects / Theme; media entries currently use externally hosted image URLs. Direct file uploads and cloud object storage are not connected yet.
