@@ -4332,3 +4332,26 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){
   .pc-device-name{animation:none;background-position:50% 50%}
 }
+
+
+/* Mobile home layout: hide the desktop-only hardware rail and reserve dock space.
+   The more-specific showcase selector is required to override its desktop display:flex. */
+@media (max-width: 760px) {
+  .os-screen .server-side-panel.server-hardware-showcase {
+    display: none !important;
+  }
+
+  .os-screen .desktop-workspace {
+    overflow: hidden;
+  }
+
+  .os-screen .desktop-main {
+    box-sizing: border-box;
+    padding-bottom: 76px !important;
+    overscroll-behavior-y: contain;
+  }
+
+  .os-screen .bottom-area {
+    z-index: 30;
+  }
+}
