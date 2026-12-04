@@ -125,7 +125,6 @@ function HomeServerShowcase() {
         <div className="home-server-bars">{metrics.history.map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div>
         <small><span>LAST 30 SEC</span><span>NOW</span></small>
       </div>
-      <div className="home-server-demo-label">DEMO TELEMETRY · REFRESHING</div>
     </section>
 
     <section className="home-thermal-card">
