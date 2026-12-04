@@ -72,7 +72,7 @@ function ServerMonitor() {
   return <div className="monitor-page">
     <div className="monitor-banner"><div><span className="sim-tag"><span/> DEMO DATA</span><h3>System telemetry</h3><p>Live-style demo values · Hardware sensors are not connected</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
     <section className="monitor-hardware-card">
-      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>HEXRUT RIG-01 · Extreme Gaming PC</h3></div><b>SHOWCASE BUILD</b></div>
+      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>HEXRUT RIG-01 · extreme hexrut pc</h3></div><b>SHOWCASE BUILD</b></div>
       <div className="monitor-hardware-grid">{hardware.map(part=>{const Icon=part.icon;return <div className="monitor-hardware-item" key={part.label}><span><Icon size={16}/></span><div><small>{part.label}</small><strong>{part.value}</strong><em>{part.detail}</em></div></div>;})}</div>
     </section>
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div></div>;})}</div>
