@@ -64,7 +64,7 @@ function HomeServerShowcase() {
   const thermal=[
     {label:"CPU package",value:metrics.cpuTemp+"°C",icon:Thermometer},
     {label:"GPU core / hotspot",value:metrics.gpuTemp+"° / "+metrics.gpuHotspot+"°C",icon:Thermometer},
-    {label:"GPU VRAM",value:metrics.vram.toFixed(1)+" / 32 GB",icon:MemoryStick},
+    {label:"GPU VRAM",value:metrics.vram.toFixed(1)+" / 16 GB",icon:MemoryStick},
     {label:"Case / radiator fans",value:metrics.fanRPM.toLocaleString()+" RPM",icon:Fan},
     {label:"AIO pump",value:metrics.pumpRPM.toLocaleString()+" RPM",icon:Droplets},
     {label:"Network down / up",value:metrics.down+"/"+metrics.up+" Mbps",icon:ArrowDownUp},
