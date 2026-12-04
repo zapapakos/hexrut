@@ -47,6 +47,11 @@ export async function ensureDatabase() {
         );
         CREATE INDEX IF NOT EXISTS hexrut_visitor_created_idx ON hexrut_visitor_logs(created_at DESC);
         CREATE INDEX IF NOT EXISTS hexrut_visitor_session_idx ON hexrut_visitor_logs(visitor_id, created_at DESC);
+        CREATE TABLE IF NOT EXISTS hexrut_site_content (
+          content_key VARCHAR(40) PRIMARY KEY,
+          content_value JSONB NOT NULL,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
       `);
     })().catch(error => {
       global.hexrutSchemaReady = undefined;
