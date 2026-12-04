@@ -373,3 +373,84 @@ The screenshot-aligned Build 03.0 desktop rebuild is developed on the **feat/hex
 This README describes the Build 03.0 desktop design and its current implementation boundaries. Until Pull Request #2 is merged, the source code on **main** may still represent the earlier project stage.
 
 The VirusTotal URL Scanner integration was cancelled and is not part of the current HEXRUT OS feature set.
+
+
+---
+
+## 15. Cloudflare Workers deployment
+
+The Build 03.0 branch is prepared to run on **Cloudflare Workers** using the OpenNext adapter for the existing Next.js 15 application.
+
+### Cloudflare configuration included
+
+- `wrangler.jsonc` — Worker name, entry point, compatibility settings, static asset binding and observability.
+- `open-next.config.ts` — OpenNext Cloudflare adapter configuration.
+- `@opennextjs/cloudflare` — adapts the Next.js build for the Workers runtime.
+- `wrangler` — Cloudflare development, preview and deployment CLI.
+- `cf:build`, `cf:preview`, `cf:deploy`, `cf:upload` and `cf:typegen` package scripts.
+- GitHub Actions runs both the standard Next.js build and the OpenNext Cloudflare build.
+
+The Worker name in the dashboard must match the Wrangler configuration: **hexrut-os**.
+
+### Import the GitHub repository in Cloudflare
+
+1. Open **Workers & Pages** in the Cloudflare dashboard.
+2. Select **Create application**, then choose the GitHub repository import option.
+3. Connect or authorise the GitHub account if requested.
+4. Select repository `zapapakos/hexrut`.
+5. Select branch `feat/hexrut-os-desktop-rebuild` for the initial deployment. Do not select `main` while the Build 03.0 changes remain on the feature branch.
+6. Set the Worker name to `hexrut-os` if Cloudflare asks for a project name.
+7. Use the project root directory.
+8. Set the build command to:
+
+       npx @opennextjs/cloudflare build
+
+9. Set the deploy command to:
+
+       npx @opennextjs/cloudflare deploy
+
+10. Save and deploy. Cloudflare should build the branch and provide a `workers.dev` address when deployment succeeds.
+
+### Runtime settings still required
+
+The first deployment can be used to check whether the HEXRUT desktop itself loads. Database-backed and authenticated functions need their runtime settings before they can work:
+
+- `HEXRUT_ADMIN_USERNAME`
+- `HEXRUT_ADMIN_PASSWORD_HASH`
+- `HEXRUT_SESSION_SECRET`
+- A PostgreSQL connection through Cloudflare Hyperdrive (or another supported database integration).
+
+Do not commit these values to GitHub. Add credentials as Cloudflare Worker secrets or environment variables in the Worker settings.
+
+**Admin Login:** without the three Admin secrets, the login API intentionally responds with a configuration error (HTTP 503).
+
+**Guestbook:** without a reachable PostgreSQL database, reading and submitting messages will return a storage/database error. Guestbook entries require persistent storage; the moderation flow itself remains pending → approved/rejected.
+
+### PostgreSQL and Hyperdrive
+
+The current application data layer is PostgreSQL using `pg`. Cloudflare Hyperdrive supports node-postgres, but its documented minimum driver version is `pg@8.16.3`; the Cloudflare-ready branch uses that minimum. A Hyperdrive resource and its Worker binding still need to be created and connected before Guestbook and Admin data operations can be tested successfully.
+
+### Local Cloudflare commands
+
+Run these commands from the repository root after installing dependencies:
+
+    npm install
+    npm run cf:build
+    npm run cf:preview
+
+Deploy directly from an authenticated local environment only when intended:
+
+    npm run cf:deploy
+
+Workers Builds is the recommended route for Git-based deployments because Cloudflare can build and deploy every push to the selected branch.
+
+### Deployment troubleshooting
+
+- **Worker name mismatch:** confirm Cloudflare project name and `wrangler.jsonc` both use `hexrut-os`.
+- **Build command error:** confirm dependencies install and the Build command is `npx @opennextjs/cloudflare build`.
+- **Deploy command error:** confirm the Deploy command is `npx @opennextjs/cloudflare deploy`.
+- **Admin login returns 503:** add all three Admin secrets and redeploy/retry the request.
+- **Guestbook returns 503:** configure PostgreSQL and Cloudflare Hyperdrive, then connect the Hyperdrive binding before testing the database routes.
+- **Blank page or 404:** check the Worker deployment logs and confirm the generated entry point is `.open-next/worker.js`.
+
+The first Cloudflare deployment is intended as a deployment smoke test. Authentication, persistent Guestbook storage, visitor logs and admin content editing must each be tested again after their required secrets and database bindings are connected.
