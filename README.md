@@ -446,7 +446,7 @@ Deploy directly from an authenticated local environment only when intended:
 
     npm run cf:deploy
 
-The `cf:deploy` and `cf:upload` scripts pass Wrangler `--keep-vars` so runtime variables and secrets configured in the Cloudflare dashboard are retained across manual deployments.
+The `cf:deploy` and `cf:upload` scripts pass Wrangler `--keep-vars`, and `wrangler.jsonc` sets `keep_vars: true`, so dashboard-managed runtime variables are preserved across deployments. Cloudflare keeps encrypted Worker Secrets across code deployments; keep their values configured in Worker Settings → Variables and Secrets.
 
 Workers Builds is the recommended route for Git-based deployments.
 
