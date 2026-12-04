@@ -128,7 +128,7 @@ function HomeServerShowcase() {
       </div>
       <div className="home-server-chart">
         <div><span>CPU LOAD HISTORY</span><b>LIVE GRAPH</b></div>
-        <div className="home-server-bars">{metrics.history.map((v,i)=><i key={i} style={{height:v+"%"}/>)}</div>
+        <div className="home-server-bars">{metrics.history.map((v,i)=><i key={i} style={{height:v+"%"}} />)}</div>
         <small><span>LAST 30 SEC</span><span>NOW</span></small>
       </div>
     </section>}
