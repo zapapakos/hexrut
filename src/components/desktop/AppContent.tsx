@@ -2279,7 +2279,7 @@ function ServerMonitor() {
   return <div className="monitor-page">
     <div className="monitor-banner"><div><h3>System telemetry</h3><p>Hardware performance overview and environment readings</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
     <section className="monitor-hardware-card">
-      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3 className="pc-device-name">ℙℂ ℂ𝕒𝕡 𝔸𝕪𝕒𝕞 𝕊𝕒𝕙𝕒𝕛𝕒</h3></div><b>9 COMPONENTS</b></div>
+      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3 className="pc-device-name">P̷C̷ C̷a̷p̷ A̷y̷a̷m̷ S̷a̷h̷a̷j̷a̷</h3></div><b>9 COMPONENTS</b></div>
       <div className="monitor-hardware-grid">{hardware.map(part=>{const Icon=part.icon;return <div className="monitor-hardware-item" key={part.label}><span><Icon size={16}/></span><div><small>{part.label}</small><strong>{part.value}</strong><em>{part.detail}</em></div></div>;})}</div>
     </section>
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div></div>;})}</div>
