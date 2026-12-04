@@ -2789,3 +2789,214 @@ button{cursor:pointer}
   .movie-feature-tags span{font-size:6.5px}
   .movie-catalogue-back{font-size:8.5px;padding:0 8px}
 }
+
+
+/* HEXRUT OS — complete readability and copy-edit pass.
+   This pass raises secondary labels and descriptions without changing the main
+   heading scale, and keeps each responsive layout within its existing structure. */
+.os-screen .topbar .brand small,
+.os-screen .top-clock small{font-size:10px !important}
+.os-screen .system-pill,.os-screen .live-pill{font-size:9px !important}
+.os-screen .rail-label{font-size:10px !important}
+.os-screen .rail-item{font-size:13px !important}
+.os-screen .rail-item kbd{font-size:9px !important}
+.os-screen .rail-live{font-size:9px !important}
+.os-screen .rail-profile strong{font-size:10px !important}
+.os-screen .rail-profile small{font-size:9px !important}
+.os-screen .eyebrow{font-size:10px !important;letter-spacing:1.45px}
+.os-screen .welcome-copy p{font-size:14px !important;line-height:1.65}
+.os-screen .primary-action{font-size:12px !important}
+.os-screen .section-heading .eyebrow{font-size:9px !important}
+.os-screen .section-heading h2{font-size:23px !important}
+.os-screen .section-heading>button{font-size:11px !important}
+.os-screen .quick-meta strong{font-size:11px !important}
+.os-screen .quick-meta small{font-size:10px !important}
+.os-screen .info-card strong{font-size:11px !important}
+.os-screen .info-card small{font-size:10px !important}
+.os-screen .dock-app-label{font-size:10px !important}
+.os-screen .dock-app.is-minimized .dock-state{font-size:8px !important}
+.os-screen .footer-caption{font-size:9px !important;letter-spacing:1.05px}
+.os-screen .launcher-group-title{font-size:9px !important}
+.os-screen .launcher-app strong{font-size:11px !important}
+.os-screen .launcher-app small{font-size:10px !important}
+.os-screen .launcher-foot{font-size:8px !important}
+.os-screen .toast{font-size:11px !important}
+.os-screen .window-heading{font-size:12px !important}
+.os-screen .app-panel-title .eyebrow{font-size:9px !important}
+.os-screen .app-panel-title h2{font-size:27px !important}
+.os-screen .app-panel-title p{font-size:13px !important;line-height:1.65}
+
+/* Dashboard Server Monitor and cooling card */
+.os-screen .home-server-heading small{font-size:8px !important;letter-spacing:.9px}
+.os-screen .home-server-heading h3{font-size:16px !important}
+.os-screen .home-server-rig strong{font-size:11px !important}
+.os-screen .home-server-rig small{font-size:8px !important;letter-spacing:.45px}
+.os-screen .home-server-rig-icon i{font-size:7px !important}
+.os-screen .home-server-status{font-size:8px !important;letter-spacing:.5px}
+.os-screen .home-server-section-label{font-size:8px !important;letter-spacing:.8px}
+.os-screen .home-server-metric>div>span{font-size:8.5px !important}
+.os-screen .home-server-metric strong small{font-size:8px !important}
+.os-screen .home-server-chart>div:first-child{font-size:7.5px !important;letter-spacing:.5px}
+.os-screen .home-server-chart>div:first-child b{font-size:7px !important}
+.os-screen .home-server-chart>small{font-size:7px !important;letter-spacing:.3px}
+.os-screen .home-thermal-heading{font-size:8px !important;letter-spacing:.85px}
+.os-screen .home-thermal-row>span{font-size:8.5px !important}
+.os-screen .home-thermal-row strong{font-size:9px !important}
+
+/* Right-hand Hardware Profile */
+.os-screen .server-hardware-heading .eyebrow{font-size:9px !important;letter-spacing:1.1px}
+.os-screen .server-hardware-online{font-size:8px !important;letter-spacing:.4px}
+.os-screen .server-hardware-showcase .server-rig-copy strong{font-size:11.5px !important}
+.os-screen .server-hardware-showcase .server-rig-copy small{font-size:8px !important;letter-spacing:.4px}
+.os-screen .server-hardware-showcase .server-hardware-row small{font-size:8.5px !important;letter-spacing:.65px;line-height:1.2}
+.os-screen .server-hardware-showcase .server-hardware-row strong{font-size:10.5px !important;line-height:1.25}
+.os-screen .server-hardware-showcase .server-hardware-row em{font-size:8.5px !important;line-height:1.3}
+.os-screen .server-hardware-footer{font-size:8px !important;letter-spacing:.55px}
+.os-screen .server-hardware-showcase .server-side-open{font-size:10px !important}
+
+/* Server Monitor app window, metrics, axes and readings */
+.os-screen .monitor-banner p{font-size:10px !important}
+.os-screen .metric-top{font-size:10px !important}
+.os-screen .metric-foot{font-size:8px !important}
+.os-screen .card-heading strong,
+.os-screen .monitor-side-card>strong,
+.os-screen .visitor-table-head strong{font-size:11px !important}
+.os-screen .card-heading small{font-size:9px !important}
+.os-screen .live-pill{font-size:8px !important}
+.os-screen .chart-axis{font-size:8px !important}
+.os-screen .reading-row span,.os-screen .reading-row b{font-size:10px !important}
+.os-screen .content-note{font-size:9px !important}
+.os-screen .monitor-hardware-heading>div>span{font-size:9px !important}
+.os-screen .monitor-hardware-heading>b{font-size:9px !important}
+.os-screen .monitor-hardware-item small{font-size:9px !important}
+.os-screen .monitor-hardware-item strong{font-size:11px !important}
+.os-screen .monitor-hardware-item em{font-size:9px !important}
+.os-screen .server-side-title .eyebrow{font-size:9px !important}
+.os-screen .server-side-title h2{font-size:15px !important}
+.os-screen .server-side-status{font-size:9px !important}
+.os-screen .server-side-status>span:last-child{font-size:8px !important}
+.os-screen .server-side-section-label{font-size:9px !important}
+.os-screen .server-side-metric-head>span{font-size:9px !important}
+.os-screen .server-side-chart-head span{font-size:8.5px !important}
+.os-screen .server-side-chart-head b{font-size:8px !important}
+.os-screen .server-side-axis{font-size:8px !important}
+.os-screen .server-side-readings>div>span,
+.os-screen .server-side-readings strong{font-size:9.5px !important}
+.os-screen .server-side-readings .server-side-ready{font-size:8.5px !important}
+.os-screen .server-side-disclaimer{font-size:8px !important}
+.os-screen .server-side-open{font-size:10px !important}
+
+/* File Explorer, including the expanded cybersecurity and source-code trees */
+.os-screen .explorer-root-label{font-size:9px !important}
+.os-screen .explorer-count{font-size:9px !important}
+.os-screen .explorer-location>button,
+.os-screen .explorer-crumb>button{font-size:10px !important}
+.os-screen .explorer-search input{font-size:11px !important}
+.os-screen .explorer-folder-heading strong{font-size:12px !important}
+.os-screen .explorer-folder-heading small{font-size:10px !important}
+.os-screen .explorer-entry-copy strong{font-size:11px !important;line-height:1.35}
+.os-screen .explorer-entry-copy small{font-size:10px !important;line-height:1.4}
+.os-screen .explorer-entry-copy em{font-size:9px !important;line-height:1.3}
+.os-screen .explorer-file-lock{font-size:8px !important}
+.os-screen .explorer-empty span{font-size:10px !important}
+.os-screen .explorer-footer>span{font-size:8px !important}
+
+/* Profile, journey, contact, radio and community pages */
+.os-screen .profile-identity-meta>div>span,
+.os-screen .profile-name-label>span,
+.os-screen .profile-fake-name>small,
+.os-screen .profile-identity-meta .profile-active{font-size:9px !important}
+.os-screen .profile-identity-meta strong,
+.os-screen .profile-focus-item strong{font-size:11px !important}
+.os-screen .profile-focus-item small,
+.os-screen .profile-privacy,
+.os-screen .profile-footnote{font-size:9px !important;line-height:1.5}
+.os-screen .profile-chips span,
+.os-screen .profile-interest-list>span{font-size:9px !important}
+.os-screen .experience-start small,
+.os-screen .experience-intro-copy>span,
+.os-screen .experience-timeline-heading span{font-size:9px !important}
+.os-screen .experience-start span,
+.os-screen .experience-track small,
+.os-screen .experience-entry p,
+.os-screen .experience-note{font-size:10px !important;line-height:1.55}
+.os-screen .experience-timeline-heading>b,
+.os-screen .experience-entry-meta span{font-size:9px !important}
+.os-screen .experience-entry-meta b,
+.os-screen .experience-tags span{font-size:8px !important}
+.os-screen .contact-option strong{font-size:11px !important}
+.os-screen .contact-option small,
+.os-screen .timeline-row small,
+.os-screen .media-center small{font-size:10px !important}
+.os-screen .guest-form label{font-size:10px !important}
+.os-screen .guest-form input,
+.os-screen .guest-form textarea{font-size:11px !important}
+.os-screen .form-bottom small,
+.os-screen .guest-entry small,
+.os-screen .guest-entry p,
+.os-screen .empty-state span{font-size:9px !important}
+.os-screen .guest-entry strong,
+.os-screen .empty-state strong{font-size:10px !important}
+.os-screen .visitor-summary small,
+.os-screen .visitor-summary span{font-size:9px !important}
+.os-screen .settings-row{font-size:11px !important}
+.os-screen .calendar-days b,
+.os-screen .calendar-days span{font-size:10px !important}
+.os-screen .radio-now-top>span,
+.os-screen .radio-status-live,
+.os-screen .radio-status-ready,
+.os-screen .radio-now-copy>small,
+.os-screen .radio-list-header>div>span{font-size:9px !important}
+.os-screen .radio-tags span,
+.os-screen .radio-now-copy p,
+.os-screen .radio-station-copy small,
+.os-screen .radio-disclaimer{font-size:9px !important}
+.os-screen .radio-filter select,
+.os-screen .radio-error{font-size:10px !important}
+.os-screen .radio-station-copy em{font-size:8px !important}
+.os-screen .radio-station-select{font-size:8px !important}
+
+/* Admin and status text */
+.os-screen .admin-user{font-size:10px !important}
+.os-screen .admin-logout,
+.os-screen .admin-refresh,
+.os-screen .admin-log-toolbar button,
+.os-screen .admin-side>button,
+.os-screen .admin-save{font-size:10px !important}
+.os-screen .admin-title p,
+.os-screen .admin-warning,
+.os-screen .admin-entry p,
+.os-screen .admin-log-toolbar,
+.os-screen .visitor-log strong,
+.os-screen .visitor-log span,
+.os-screen .visitor-log small{font-size:9px !important}
+.os-screen .admin-entry small,
+.os-screen .admin-actions button,
+.os-screen .admin-empty span,
+.os-screen .admin-editor-head span,
+.os-screen .admin-editor-foot small,
+.os-screen .admin-save-message,
+.os-screen .auth-note,
+.os-screen .auth-foot,
+.os-screen .auth-error{font-size:8.5px !important}
+
+/* Tablet and mobile: retain readable type without forcing desktop-sized labels. */
+@media(max-width:1200px){
+  .os-screen .server-hardware-showcase .server-hardware-row small{font-size:8px !important}
+  .os-screen .server-hardware-showcase .server-hardware-row strong{font-size:9.5px !important}
+  .os-screen .server-hardware-showcase .server-hardware-row em{font-size:8px !important}
+  .os-screen .home-server-metric>div>span,
+  .os-screen .home-thermal-row>span{font-size:8px !important}
+}
+@media(max-width:760px){
+  .os-screen .rail-label{font-size:9px !important}
+  .os-screen .rail-item{font-size:12px !important}
+  .os-screen .welcome-copy p{font-size:12px !important}
+  .os-screen .quick-meta strong{font-size:10px !important}
+  .os-screen .quick-meta small{font-size:9px !important}
+  .os-screen .app-panel-title h2{font-size:23px !important}
+  .os-screen .app-panel-title p{font-size:11px !important}
+  .os-screen .explorer-entry-copy strong{font-size:10px !important}
+  .os-screen .explorer-entry-copy small{font-size:9px !important}
+  .os-screen .experience-entry p{font-size:9.5px !important}
+}
