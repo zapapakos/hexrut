@@ -1551,3 +1551,233 @@ button{cursor:pointer}
   .experience-entry p{font-size:8px}
   .experience-entry-meta span{font-size:7px}
 }
+
+
+
+/* File Explorer — browse-only directory catalogue */
+.explorer-page{min-width:0}
+.explorer-page>.app-panel-title{margin-bottom:14px}
+.explorer-location{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  min-width:0;
+  margin:0 0 10px;
+  padding:8px 10px;
+  border:1px solid rgba(229,168,78,.23);
+  border-radius:9px;
+  background:rgba(10,18,26,.58);
+}
+.explorer-location>button,.explorer-crumb>button{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  padding:4px 5px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:#e8c68d;
+  font-size:9px;
+  font-weight:700;
+}
+.explorer-location>button:hover,.explorer-crumb>button:hover{background:rgba(223,160,55,.12);color:#fff0cf}
+.explorer-crumb{display:flex;align-items:center;gap:4px;min-width:0;color:#7f98a4}
+.explorer-crumb>button{color:#b7c6cb;font-weight:500}
+.explorer-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:11px;
+}
+.explorer-toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.explorer-back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 9px;
+  border:1px solid rgba(236,177,76,.32);
+  border-radius:7px;
+  background:rgba(191,47,58,.14);
+  color:#ffcf7d;
+  font-size:9px;
+  font-weight:800;
+}
+.explorer-back:hover{background:rgba(191,47,58,.25);border-color:rgba(236,177,76,.55)}
+.explorer-root-label{color:#e9b760;font-size:8px;font-weight:900;letter-spacing:1.25px}
+.explorer-count{color:#a89c96;font-size:8px}
+.explorer-search{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:1 1 180px;
+  max-width:290px;
+  min-width:0;
+  padding:8px 10px;
+  border:1px solid rgba(86,194,212,.25);
+  border-radius:8px;
+  background:rgba(9,19,27,.72);
+  color:#69d6e7;
+}
+.explorer-search input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#f2eee9;
+  font-size:9px;
+}
+.explorer-search input::placeholder{color:#82949b}
+.explorer-folder-heading{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:1px 0 10px;
+  padding:9px 11px;
+  border:1px solid rgba(234,174,73,.22);
+  border-radius:8px;
+  background:linear-gradient(100deg,rgba(160,42,52,.15),rgba(17,104,120,.11));
+  color:#f2bd60;
+}
+.explorer-folder-heading>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.explorer-folder-heading strong{color:#fff0dd;font-size:10px}
+.explorer-folder-heading small{color:#b5a9a1;font-size:8px;line-height:1.4}
+.explorer-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  min-width:0;
+}
+.explorer-entry{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  min-height:73px;
+  padding:10px;
+  border:1px solid rgba(231,171,77,.22);
+  border-radius:10px;
+  background:linear-gradient(135deg,rgba(43,27,35,.88),rgba(14,31,39,.91));
+  text-align:left;
+}
+.explorer-folder{
+  width:100%;
+  cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease;
+}
+.explorer-folder:hover{
+  border-color:rgba(244,185,77,.62);
+  background:linear-gradient(120deg,rgba(105,37,44,.75),rgba(18,66,75,.7));
+  transform:translateY(-1px);
+}
+.explorer-entry-icon{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(238,174,75,.28);
+  border-radius:9px;
+  background:rgba(194,119,38,.13);
+  color:#f2bd5d;
+}
+.explorer-entry-icon.file{
+  border-color:rgba(76,195,215,.27);
+  background:rgba(22,126,146,.13);
+  color:#65d8e9;
+}
+.explorer-entry-copy{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+.explorer-entry-copy strong{
+  color:#fff0e3;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.explorer-entry-copy small{
+  color:#b7aaa4;
+  font-size:8px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.explorer-entry-copy em{
+  color:#e2b868;
+  font-size:7px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.45px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.explorer-entry-arrow{flex:none;color:#67d6e7}
+.explorer-file{
+  cursor:default;
+  border-color:rgba(83,189,208,.2);
+  background:linear-gradient(135deg,rgba(22,39,48,.83),rgba(22,24,31,.91));
+}
+.explorer-file-lock{
+  flex:none;
+  padding:4px 5px;
+  border:1px solid rgba(236,174,75,.22);
+  border-radius:5px;
+  background:rgba(178,116,37,.1);
+  color:#dcb36a;
+  font-size:6px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+.explorer-empty{
+  grid-column:1/-1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  padding:28px 12px;
+  border:1px dashed rgba(231,171,77,.25);
+  border-radius:10px;
+  color:#65d5e7;
+}
+.explorer-empty strong{color:#f1dfca;font-size:10px}
+.explorer-empty span{color:#a99e98;font-size:8px}
+.explorer-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:13px;
+  padding:9px 2px 0;
+  border-top:1px solid rgba(230,171,77,.17);
+}
+.explorer-footer>span{display:inline-flex;align-items:center;gap:5px;color:#a9b8b4;font-size:7px;font-weight:900;letter-spacing:.7px}
+.explorer-footer>span:first-child svg{color:#efb857}
+.explorer-footer>span:last-child svg{color:#69d6e7}
+@media(max-width:760px){
+  .explorer-location{gap:3px;padding:7px}
+  .explorer-location>button,.explorer-crumb>button{font-size:8px}
+  .explorer-toolbar{align-items:stretch}
+  .explorer-toolbar-left{justify-content:space-between}
+  .explorer-search{max-width:none;flex-basis:100%}
+  .explorer-grid{grid-template-columns:1fr;gap:7px}
+  .explorer-entry{min-height:65px;padding:9px}
+  .explorer-entry-copy strong{font-size:10px}
+  .explorer-entry-copy small{font-size:8px}
+  .explorer-entry-copy em{font-size:7px}
+  .explorer-folder-heading small{font-size:8px}
+}
+@media(max-width:420px){
+  .explorer-entry{gap:8px;min-height:62px;padding:8px}
+  .explorer-entry-icon{width:31px;height:31px}
+  .explorer-file-lock{font-size:5px;padding:3px}
+  .explorer-footer>span{font-size:6px}
+}
