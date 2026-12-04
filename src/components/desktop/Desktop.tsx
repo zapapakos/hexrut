@@ -278,7 +278,7 @@ export default function Desktop() {
               <span className="info-icon accent-rose"><MessageSquare size={18} /></span><span><strong>Guestbook</strong><small>Leave a message for this space</small></span><span className="info-arrow">↗</span>
             </button>
             <button className="info-card monitor-card" onClick={() => openApp(apps.find(app => app.id === "monitor")!)}>
-              <span className="info-icon accent-lime"><Activity size={18} /></span><span><strong>System telemetry</strong><small>Visual simulation · Demo mode</small></span><span className="live-badge">SIMULATED</span>
+              <span className="info-icon accent-lime"><Activity size={18} /></span><span><strong>System telemetry</strong><small>Hardware and performance overview</small></span>
             </button>
           </div>
         </div>
