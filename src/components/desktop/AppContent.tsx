@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
+  Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck, Sparkles,
+  Thermometer, Wifi, X
+} from "lucide-react";
+
+type AppId = "profile" | "projects" | "experience" | "contact" | "files" | "notes" | "gallery" | "music" | "calendar" | "guestbook" | "visitors" | "monitor" | "settings" | "admin";
+
+function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;description:string}) {
+  return <div className="app-panel-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2><p>{description}</p></div>;
+}
+
+function ServerMonitor() {
+  const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,download:38,upload:12,requests:1248,latency:28});
+  const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,metrics.cpu]);
+  useEffect(()=>{
+    const id=window.setInterval(()=>{
+      setMetrics(old=>{
+        const cpu=Math.max(4,Math.min(88,old.cpu+Math.round(Math.random()*16-8)));
+        setSeries(oldSeries=>[...oldSeries.slice(-20),cpu]);
+        return {
+          cpu,ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
+          ssd:old.ssd,gpu:Math.max(3,Math.min(75,old.gpu+Math.round(Math.random()*14-7))),
+          temp:Math.max(35,Math.min(67,old.temp+Math.round(Math.random()*4-2))),
+          download:Math.max(4,Math.min(95,old.download+Math.round(Math.random()*18-9))),
+          upload:Math.max(2,Math.min(60,old.upload+Math.round(Math.random()*10-5))),
+          requests:old.requests+Math.floor(Math.random()*8),latency:Math.max(12,Math.min(75,old.latency+Math.round(Math.random()*10-5)))
+        };
+      });
+    },1400);
+    return ()=>window.clearInterval(id);
+  },[]);
+  const cards=[
+    {label:"CPU load",value:metrics.cpu,unit:"%",icon:Cpu,color:"blue"},
+    {label:"Memory",value:metrics.ram,unit:"%",icon:Activity,color:"violet"},
+    {label:"Storage",value:metrics.ssd,unit:"%",icon:HardDrive,color:"amber"},
+    {label:"GPU load",value:metrics.gpu,unit:"%",icon:Radio,color:"cyan"}
+  ];
+  return <div className="monitor-page">
+    <div className="monitor-banner"><div><span className="sim-tag"><span/> SIMULATED DATA</span><h3>System telemetry</h3><p>Visual simulation only · Not connected to physical server hardware</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
+    <div className="metric-grid">{cards.map(c=><div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><c.icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div><small className="metric-foot">LIVE DEMO VALUE</small></div>)}</div>
+    <div className="monitor-lower">
+      <div className="monitor-chart-card"><div className="card-heading"><div><strong>CPU activity</strong><small>Rolling simulated sample</small></div><span className="live-pill">LIVE</span></div><div className="bar-chart">{series.map((v,i)=><span key={i} style={{height:v+"%"}}/>)}</div><div className="chart-axis"><span>OLDER</span><span>NOW</span></div></div>
+      <div className="monitor-side-card"><strong>Environment readings</strong><div className="reading-row"><span><Thermometer size={15}/> Temperature</span><b>{metrics.temp}°C</b></div><div className="reading-row"><span><ArrowDownUp size={15}/> Network down/up</span><b>{metrics.download}/{metrics.upload} Mbps</b></div><div className="reading-row"><span><Activity size={15}/> Requests</span><b>{metrics.requests.toLocaleString()}</b></div><div className="reading-row"><span><Radio size={15}/> Response time</span><b>{metrics.latency} ms</b></div><div className="reading-row"><span><ShieldCheck size={15}/> API status</span><b className="status-good">SIMULATED</b></div></div>
+    </div>
+    <p className="demo-disclaimer">DEMO MODE — Values change for visual presentation only. No real CPU, RAM, GPU, storage, temperature, fan or network telemetry is collected.</p>
+  </div>;
+}
+
+function Guestbook() {
+  const [name,setName]=useState("");
+  const [message,setMessage]=useState("");
+  const [entries,setEntries]=useState<{name:string;message:string;time:string}[]>([]);
+  const [sent,setSent]=useState(false);
+  const submit=(event:React.FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();
+    if(!name.trim()||!message.trim()) return;
+    setEntries(current=>[{name:name.trim(),message:message.trim(),time:"Just now · Pending moderation"},...current]);
+    setName("");setMessage("");setSent(true);
+  };
+  return <div className="app-page"><PanelTitle eyebrow="COMMUNITY / GUESTBOOK" title="Leave a mark." description="A small note from you makes this digital space more personal."/>
+    <div className="guestbook-layout"><form className="guest-form" onSubmit={submit}><div className="form-heading"><MessageSquare size={18}/><strong>Write a message</strong></div><label>Your name</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="How should we call you?" maxLength={60} required/><label>Message</label><textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder="Leave a friendly message..." rows={4} maxLength={500} required/><div className="form-bottom"><small>{message.length}/500 characters</small><button className="app-primary" type="submit"><Plus size={15}/> Submit message</button></div>{sent&&<p className="inline-success"><Check size={14}/> Added to this preview as pending moderation.</p>}</form>
+    <div className="guest-entries"><div className="card-heading"><div><strong>Recent messages</strong><small>{entries.length} in this preview</small></div><span className="pending-pill">MODERATION</span></div>{entries.length?entries.map((e,i)=><div className="guest-entry" key={i}><div className="guest-avatar">{e.name.slice(0,1).toUpperCase()}</div><div><strong>{e.name}</strong><small>{e.time}</small><p>{e.message}</p></div></div>):<div className="empty-state"><MessageSquare size={26}/><strong>No public messages yet</strong><span>Guestbook entries will appear here after moderation is connected.</span></div>}
+    </div></div>
+    <p className="demo-disclaimer">This preview keeps entries only in the current browser session. Persistent submissions and admin approval require the database connection to be configured.</p>
+  </div>;
+}
+
+function VisitorLogs(){
+  return <div className="app-page"><PanelTitle eyebrow="ADMIN / VISITORS" title="Visitor activity" description="A private view of incoming website sessions and page activity."/>
+    <div className="visitor-summary"><div><small>SESSIONS TODAY</small><strong>—</strong><span>Waiting for database</span></div><div><small>UNIQUE VISITORS</small><strong>—</strong><span>Waiting for database</span></div><div><small>COUNTRIES</small><strong>—</strong><span>Waiting for database</span></div></div>
+    <div className="visitor-table"><div className="visitor-table-head"><strong>Recent visitor records</strong><span className="setup-pill">DATABASE NOT CONFIGURED</span></div><div className="empty-state"><ShieldCheck size={27}/><strong>No real visitor data is being recorded yet</strong><span>IP logging is intentionally not simulated. Configure persistent storage and the privacy notice before enabling it.</span></div></div>
+    <p className="demo-disclaimer">Privacy controls planned: clear purpose notice, limited retention, admin-only access and deletion controls. No browser fingerprinting.</p>
+  </div>;
+}
+
+export default function AppContent({appId,appName}:{appId:AppId;appName:string}) {
+  const [note,setNote]=useState("Capture ideas, workshop notes and things to build next...");
+  const [playing,setPlaying]=useState(false);
+  if(appId==="monitor") return <ServerMonitor/>;
+  if(appId==="guestbook") return <Guestbook/>;
+  if(appId==="visitors") return <VisitorLogs/>;
+  if(appId==="admin") return <div className="app-page admin-launch"><span className="admin-lock"><ShieldCheck size={30}/></span><PanelTitle eyebrow="SECURITY / ADMINISTRATION" title="Control centre access" description="Sign in to manage your HEXRUT OS workspace, guestbook moderation and private visitor records."/><a className="app-primary" href="/admin/login">Open secure admin login <ExternalLink size={15}/></a><small>Admin authentication is configured separately from the public desktop.</small></div>;
+  if(appId==="profile") return <div className="app-page"><PanelTitle eyebrow="PORTFOLIO / PROFILE" title="A little about me." description="The person behind this digital workspace."/><div className="profile-feature"><div className="profile-large-orb">H</div><div><span className="sim-tag">PERSONAL PROFILE</span><h3>Welcome to my space.</h3><p>This profile area is ready for your biography, skills, social links and contact details.</p><div className="profile-chips"><span>Builder</span><span>Creator</span><span>Technology</span></div></div></div></div>;
+  if(appId==="projects") return <div className="app-page"><PanelTitle eyebrow="PORTFOLIO / SELECTED WORK" title="Projects & experiments." description="A collection of things built, explored and improved."/><div className="project-grid">{[{n:"HEXRUT OS",t:"Personal operating environment",c:"violet"},{n:"ZP MOTOR ENGINE PRO",t:"Motorcycle engine calculator",c:"blue"},{n:"ZP BILL",t:"Workshop billing system",c:"emerald"},{n:"MOTO DIAG",t:"Live ECU scanner concept",c:"amber"}].map(p=><div className="project-tile" key={p.n}><div className={"project-art "+p.c}><Sparkles size={22}/></div><strong>{p.n}</strong><small>{p.t}</small><span>PROJECT PREVIEW</span></div>)}</div></div>;
+  if(appId==="experience") return <div className="app-page"><PanelTitle eyebrow="PORTFOLIO / EXPERIENCE" title="Experience & skills." description="A timeline of learning, building and experimentation."/><div className="timeline-list">{["Application development · Kotlin / Jetpack Compose","Web interface design · Next.js / TypeScript","System concepts · Desktop UI / dashboards"].map((x,i)=><div className="timeline-row" key={x}><span>{String(i+1).padStart(2,"0")}</span><div><strong>{x}</strong><small>Experience entry placeholder — edit from Admin</small></div></div>)}</div></div>;
+  if(appId==="contact") return <div className="app-page"><PanelTitle eyebrow="CONTACT / CONNECT" title="Let's connect." description="Choose a channel to start a conversation."/><div className="contact-option"><span><Mail size={19}/></span><div><strong>Email</strong><small>Add your public contact email in Admin settings.</small></div><ExternalLink size={16}/></div><div className="contact-option"><span><Github size={19}/></span><div><strong>GitHub</strong><small>github.com/zapapakos</small></div><ExternalLink size={16}/></div></div>;
+  if(appId==="notes") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / NOTES" title="A space for thoughts." description="A quick scratchpad for ideas and reminders."/><textarea className="notes-editor" value={note} onChange={e=>setNote(e.target.value)} /><p className="demo-disclaimer">Notes are currently held in this open window only.</p></div>;
+  if(appId==="music") return <div className="app-page media-center"><div className="album-placeholder"><Activity size={42}/></div><PanelTitle eyebrow="PERSONAL / MUSIC" title="Your listening space." description="A calm place for your favourite tracks."/><button className="app-primary" onClick={()=>setPlaying(v=>!v)}>{playing?"Pause preview":"Play visual preview"}</button><small>{playing?"Visual playback state only. No audio is streamed.":"No track selected."}</small></div>;
+  if(appId==="calendar") return <div className="app-page"><PanelTitle eyebrow="PERSONAL / CALENDAR" title="Your calendar." description="Keep track of dates and milestones."/><div className="calendar-preview"><CalendarDays size={30}/><strong>{new Date().toLocaleDateString(undefined,{month:"long",year:"numeric"})}</strong><div className="calendar-days">{["M","T","W","T","F","S","S"].map((d,i)=><b key={i}>{d}</b>)}{Array.from({length:35},(_,i)=><span className={i+1===new Date().getDate()?"today":""} key={i}>{(i+1)<=31?(i+1):""}</span>)}</div></div></div>;
+  if(appId==="files"||appId==="gallery") return <div className="app-page"><PanelTitle eyebrow={"PERSONAL / "+(appId==="files"?"FILES":"GALLERY")} title={appName+"."} description="Your personal content library."/><div className="empty-state"><HardDrive size={30}/><strong>No items have been added</strong><span>Upload and manage your files and images from the Admin workspace when storage is configured.</span></div></div>;
+  return <div className="app-page"><PanelTitle eyebrow="SYSTEM" title={appName} description="Workspace settings and preferences."/><div className="settings-row"><span><Wifi size={17}/> Desktop environment</span><b className="status-good">ONLINE</b></div><div className="settings-row"><span><ShieldCheck size={17}/> Security status</span><b>ADMIN SETUP REQUIRED</b></div></div>;
+}
