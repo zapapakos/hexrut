@@ -69,7 +69,6 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
         <span className="server-side-icon"><Activity size={19}/></span>
         <div><span className="eyebrow">SYSTEM OVERVIEW</span><h2>Server Monitor</h2></div>
       </div>
-      <span className="server-sim-badge"><i/> DEMO MODE</span>
     </div>
 
     <div className="server-rig-identity">
@@ -81,7 +80,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       </div>
     </div>
 
-    <div className="server-side-status"><span className="server-side-pulse"/> SYSTEM ONLINE <span>DEMO MODE</span></div>
+    <div className="server-side-status"><span className="server-side-pulse"/> SYSTEM ONLINE</div>
 
     <div className="server-side-section-label">LIVE PERFORMANCE</div>
     <div className="server-side-metrics">
