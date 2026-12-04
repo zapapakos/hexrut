@@ -3710,3 +3710,58 @@ button{cursor:pointer}
     align-self:stretch;
   }
 }
+
+
+/* Correct the hero's definite-height grid chain so both monitor cards retain
+   the full inner inset on all four sides. */
+@media(min-width:1201px){
+  .welcome-panel{
+    display:grid !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    align-items:stretch !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+    padding:16px 2.4% !important;
+  }
+  .welcome-visual.home-server-visual{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    transform:none !important;
+    align-self:stretch !important;
+    justify-self:stretch !important;
+    overflow:hidden !important;
+  }
+  .welcome-visual.home-server-visual>.home-server-panels{
+    display:grid !important;
+    grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    align-items:stretch !important;
+    justify-items:stretch !important;
+    gap:10px !important;
+  }
+  .welcome-visual.home-server-visual .home-server-card,
+  .welcome-visual.home-server-visual .home-thermal-card{
+    box-sizing:border-box !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    align-self:stretch !important;
+    justify-self:stretch !important;
+  }
+}
