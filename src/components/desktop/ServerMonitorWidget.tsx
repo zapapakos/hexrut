@@ -76,7 +76,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       <div className="server-rig-visual"><span className="rig-glow"/><div className="rig-case"><i/><i/><i/><b>H</b></div></div>
       <div className="server-rig-copy">
         <span>HEXRUT RIG-01</span>
-        <strong>EXTREME GAMING PC</strong>
+        <strong>extreme hexrut pc</strong>
         <small>SHOWCASE HARDWARE PROFILE</small>
       </div>
     </div>
