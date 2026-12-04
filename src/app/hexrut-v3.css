@@ -4210,3 +4210,29 @@ button{cursor:pointer}
     min-height:150px !important;
   }
 }
+
+
+/* Environment Readings: tighten only the lower-right card so every row fits. */
+@media (min-width:761px) and (max-height:760px){
+  .os-screen .monitor-window-content .monitor-side-card{
+    padding:5px 8px 4px !important;
+  }
+  .os-screen .monitor-window-content .monitor-side-card>strong{
+    margin-bottom:2px !important;
+  }
+  .os-screen .monitor-window-content .reading-row{
+    min-height:0 !important;
+    padding:0 !important;
+    gap:4px !important;
+    line-height:1 !important;
+  }
+  .os-screen .monitor-window-content .reading-row span,
+  .os-screen .monitor-window-content .reading-row b{
+    font-size:7px !important;
+    line-height:1 !important;
+  }
+  .os-screen .monitor-window-content .reading-row span svg{
+    width:9px !important;
+    height:9px !important;
+  }
+}
