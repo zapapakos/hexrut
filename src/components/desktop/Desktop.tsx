@@ -5,7 +5,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import {
   Activity, BatteryCharging, BookOpen, BriefcaseBusiness, CalendarDays, Command,
   Cpu, ExternalLink, Folder, Gauge, Github, Globe2, HardDrive, Image as ImageIcon,
-  LayoutGrid, LockKeyhole, Mail, Maximize2, MessageSquare, Minus, Monitor, Music2,
+  LayoutGrid, LockKeyhole, Mail, Maximize2, MessageSquare, Minus, Music2,
   Search, Settings2, ShieldCheck, Square, UserRound, Wifi, X, Grip, Sparkles
 } from "lucide-react";
 import AppContent from "./AppContent";
@@ -13,7 +13,6 @@ import ServerMonitorWidget from "./ServerMonitorWidget";
 
 const apps = [
   { id: "profile", name: "My Profile", desc: "Personal profile and social links", category: "Portfolio", Icon: UserRound, accent: "blue" },
-  { id: "projects", name: "My Projects", desc: "Selected work and experiments", category: "Portfolio", Icon: Monitor, accent: "violet" },
   { id: "experience", name: "Experience", desc: "Journey, skills and milestones", category: "Portfolio", Icon: BriefcaseBusiness, accent: "cyan" },
   { id: "contact", name: "Contact", desc: "Get in touch", category: "Portfolio", Icon: Mail, accent: "emerald" },
   { id: "files", name: "File Explorer", desc: "Browse your digital files", category: "Personal", Icon: Folder, accent: "amber" },
@@ -236,7 +235,6 @@ export default function Desktop() {
         <aside className="desktop-rail">
           <div className="rail-label">WORKSPACE</div>
           <button className="rail-item active" onClick={() => setLauncher(true)}><LayoutGrid size={17} /><span>Applications</span><kbd>⌘ K</kbd></button>
-          <button className="rail-item" onClick={() => openApp(apps.find(app => app.id === "projects")!)}><BriefcaseBusiness size={17} /><span>Projects</span></button>
           <button className="rail-item" onClick={() => openApp(apps.find(app => app.id === "guestbook")!)}><MessageSquare size={17} /><span>Guestbook</span></button>
           <div className="rail-separator" />
           <div className="rail-label">SYSTEM</div>
@@ -253,7 +251,7 @@ export default function Desktop() {
             <div className="welcome-copy">
               <span className="eyebrow"><Sparkles size={13} /> YOUR DIGITAL ENVIRONMENT</span>
               <h1>A space to<br /><span>make things happen.</span></h1>
-              <p>Welcome to HEXRUT OS. Your personal digital workspace for projects, ideas and everything you create.</p>
+              <p>Welcome to HEXRUT OS. Your personal digital workspace for ideas and everything you create.</p>
               <button className="primary-action" onClick={() => setLauncher(true)}><LayoutGrid size={17} /> Explore applications <span>↗</span></button>
             </div>
             <div className="welcome-visual" aria-hidden="true">
