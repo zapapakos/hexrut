@@ -837,7 +837,7 @@ button{cursor:pointer}
 
 
 /* =========================================================
-   HEXRUT OS — IRON RED / GOLD / ELECTRIC BLUE THEME
+   hexrut OS — IRON RED / GOLD / ELECTRIC BLUE THEME
    Stronger palette based on the supplied artwork
    ========================================================= */
 :root{
@@ -2791,7 +2791,7 @@ button{cursor:pointer}
 }
 
 
-/* HEXRUT OS — complete readability and copy-edit pass.
+/* hexrut OS — complete readability and copy-edit pass.
    This pass raises secondary labels and descriptions without changing the main
    heading scale, and keeps each responsive layout within its existing structure. */
 .os-screen .topbar .brand small,
