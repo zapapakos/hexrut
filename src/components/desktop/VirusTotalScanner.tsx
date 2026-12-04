@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import {
-  AlertTriangle, CheckCircle2, Clock3, ExternalLink, Globe2, LoaderCircle,
+  AlertTriangle, CheckCircle2, Clock3, Globe2, LoaderCircle,
   RefreshCw, ScanSearch, ShieldAlert, ShieldCheck, XCircle
 } from "lucide-react";
 
