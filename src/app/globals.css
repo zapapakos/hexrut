@@ -277,3 +277,23 @@
  .explorer-column-head span:nth-child(2),.explorer-entry-type{display:none}
  .explorer-entry-size{display:block}
 }
+
+.game-sample-note{display:flex;align-items:center;gap:8px;flex:none;margin:0 0 10px;padding:8px 10px;border:1px solid #91a8c52b;border-radius:7px;background:#8ca6c30c;color:#a6b4c6;font-size:9px;line-height:1.45}
+.game-sample-note svg{flex:none;color:#a9bdd8}
+.explorer-entry-name b{font-size:11px}
+.explorer-entry-type,.explorer-entry-size,.explorer-entry-date{font-size:10px}
+.explorer-file-head p{font-size:11px}
+.movie-card-meta>b{font-size:10px}
+.movie-card-meta>span{font-size:9px}
+.movie-details>p{font-size:9px}
+.movie-detail-line{font-size:9px}
+.journey-card-body h3{font-size:17px}
+.journey-card-body>p{font-size:12.5px;line-height:1.82}
+.journey-tags span{font-size:9px}
+@media(max-width:650px){
+ .explorer-entry-name b{font-size:9.5px}
+ .explorer-entry-type,.explorer-entry-size{font-size:8.5px}
+ .journey-card-body h3{font-size:13.5px}
+ .journey-card-body>p{font-size:10.5px}
+ .journey-tags span{font-size:7.5px}
+}
