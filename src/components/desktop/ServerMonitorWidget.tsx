@@ -14,7 +14,7 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
     <div className="server-rig-identity">
       <div className="server-rig-visual"><span className="rig-glow"/><div className="rig-case"><i/><i/><i/><b>PC</b></div></div>
       <div className="server-rig-copy">
-        <strong>PC Cap Ayam Sahaja</strong>
+        <strong className="pc-device-name">PC Cap Ayam Sahaja</strong>
         <small>PERSONAL HARDWARE SETUP</small>
       </div>
     </div>
