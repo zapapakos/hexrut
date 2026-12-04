@@ -1912,3 +1912,32 @@ button{cursor:pointer}
   .radio-list-header{align-items:stretch}
   .radio-filter select{width:100%}
 }
+
+/* Category artwork and media-type icons for File Explorer */
+.explorer-entry-icon.tone-movie,
+.explorer-entry-icon.tone-subtitle{border-color:rgba(224,91,103,.46);background:linear-gradient(145deg,rgba(182,42,61,.25),rgba(81,30,53,.26));color:#ff9a9f}
+.explorer-entry-icon.tone-game{border-color:rgba(220,163,68,.48);background:linear-gradient(145deg,rgba(193,126,37,.25),rgba(95,65,31,.24));color:#ffd16c}
+.explorer-entry-icon.tone-code{border-color:rgba(72,193,213,.46);background:linear-gradient(145deg,rgba(26,133,161,.26),rgba(20,66,85,.28));color:#71e4f2}
+.explorer-entry-icon.tone-security{border-color:rgba(117,205,157,.4);background:linear-gradient(145deg,rgba(36,132,92,.22),rgba(18,75,63,.26));color:#8be0b2}
+.explorer-empty-state{
+  grid-column:1/-1;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  min-height:220px;padding:25px 15px;position:relative;overflow:hidden;
+  border:1px dashed rgba(230,177,83,.34);border-radius:15px;
+  background:radial-gradient(circle at 50% 25%,rgba(213,160,67,.12),transparent 36%),linear-gradient(145deg,rgba(33,28,39,.82),rgba(12,34,43,.9));
+  text-align:center;gap:7px;
+}
+.explorer-empty-state:before,.explorer-empty-state:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(231,183,96,.1);border-radius:50%;pointer-events:none}
+.explorer-empty-state:before{transform:scaleX(1.6) rotate(28deg)}
+.explorer-empty-state:after{transform:scaleX(1.6) rotate(-28deg)}
+.explorer-empty-emblem{position:relative;display:grid;place-items:center;width:82px;height:82px;margin-bottom:4px;border:1px solid rgba(237,183,86,.5);border-radius:24px;background:linear-gradient(145deg,rgba(157,49,58,.45),rgba(16,91,105,.36));color:#ffd47c;box-shadow:0 0 28px rgba(214,154,65,.12),inset 0 1px rgba(255,255,255,.1)}
+.explorer-empty-emblem span,.explorer-empty-emblem i{position:absolute;width:64px;height:64px;border:1px solid rgba(255,218,145,.25);border-radius:50%;transform:scaleX(1.45) rotate(30deg)}
+.explorer-empty-emblem i{transform:scaleX(1.45) rotate(-30deg)}
+.explorer-empty-state>b{color:#eabd69;font-size:8px;font-weight:900;letter-spacing:1.7px}
+.explorer-empty-state>strong{color:#fff0e3;font:800 18px/1.25 Manrope,sans-serif}
+.explorer-empty-state>p{max-width:360px;margin:0;color:#b8aaa4;font-size:9px;line-height:1.6}
+.explorer-empty-state>small{margin-top:5px;color:#6bd7e7;font-size:7px;letter-spacing:2px;font-weight:900}
+.explorer-empty-state.is-movie .explorer-empty-emblem{border-color:rgba(235,110,124,.5);background:linear-gradient(145deg,rgba(173,42,63,.42),rgba(73,31,61,.5));color:#ff9ba5}
+.explorer-empty-state.is-game .explorer-empty-emblem{color:#ffd16c}
+.explorer-empty-state.is-code .explorer-empty-emblem{border-color:rgba(84,206,224,.5);color:#75e5f2}
+@media(max-width:520px){.explorer-empty-state{min-height:185px}.explorer-empty-emblem{width:68px;height:68px;border-radius:20px}.explorer-empty-emblem span,.explorer-empty-emblem i{width:54px;height:54px}}
