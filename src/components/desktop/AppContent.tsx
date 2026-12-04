@@ -38,6 +38,128 @@ const movieFolder=(m:MovieRecord):ExplorerFolderEntry=>explorerFolder("movie-"+m
 ]);
 const movieCollection=(id:string,name:string,description:string,rows:[string,string,number,string][]):ExplorerFolderEntry=>
   explorerFolder(id,name,description,rows.map(([movieId,title,year,genre])=>movieFolder({id:movieId,title,year,genre})));
+type SecurityCatalogRow=[string,string,string];
+const securityFiles=(group:string,rows:SecurityCatalogRow[]):ExplorerEntry[]=>rows.map(([id,name,detail])=>explorerFile("hc-"+group+"-"+id,name,detail));
+const hackingCatalogue=explorerFolder("hacking","Hacking & Cybersecurity","Security learning catalogue · authorised labs, defensive analysis and incident response",[
+  explorerFolder("hack-basics","Cybersecurity Basics","Core security principles, privacy and safe computing",securityFiles("basics",[
+    ["fundamentals","Cybersecurity_Fundamentals.pdf","Security foundations and terminology"],["cia","CIA_Triad_Reference.txt","Confidentiality · Integrity · Availability"],["threat-model","Threat_Modelling_Workbook.docx","Identify assets, threats and mitigations"],["privacy","Privacy_Encryption_And_Data_Protection.pdf","Privacy, encryption and data protection"],["ethics","Responsible_Security_Research_Code.md","Ethics and responsible disclosure"],["glossary","Cybersecurity_Glossary_AZ.pdf","Security glossary and concepts"],["passwords","Password_Safety_Checklist.pdf","Unique passwords and password managers"],["mfa","Multi_Factor_Authentication_Guide.md","Protect accounts with MFA"]
+  ])),
+  explorerFolder("hack-labs","Ethical Hacking & Penetration Testing Labs","Written permission and isolated training systems only",securityFiles("labs",[
+    ["scope","Authorisation_And_Scope_Template.docx","Document ownership, written permission and test boundaries"],["rules","Isolated_Lab_Safety_Rules.pdf","Safe practice in a private lab"],["method","Penetration_Testing_Methodology_Overview.pdf","Assessment lifecycle and reporting"],["report","Vulnerability_Report_Template.docx","Responsible disclosure report template"],["topology","Private_Lab_Network_Diagram.drawio","Isolated training network layout"],["checklist","Before_Testing_Authorisation_Checklist.md","Confirm approved scope before testing"],["notes","Lab_Observation_Log.md","Record observations from owned lab systems"],["ctf","CTF_Challenge_Tracker.xlsx","Track legal capture-the-flag exercises"]
+  ])),
+  explorerFolder("hack-rat-malware","RAT & Malware Analysis","Remote-access trojans, spyware and malware · detection and safe investigation",[
+    explorerFolder("hack-rat-triage","RAT Detection & Triage","Recognise suspicious remote-control behaviour",securityFiles("rat",[
+      ["indicators","RAT_Behaviour_Indicators.md","Unexpected remote access, persistence and network indicators"],["triage","Remote_Access_Trojan_Triage_Checklist.pdf","Defensive triage checklist"],["processes","Suspicious_Process_Review_Notes.md","Review unknown processes and parent-child relationships"],["connections","Unexpected_Remote_Connection_Review.csv","Incident review template"],["containment","RAT_Containment_Runbook.md","Isolate affected devices and preserve evidence"],["accounts","Compromised_Account_Recovery.md","Revoke sessions and rotate credentials"]
+    ])),
+    explorerFolder("hack-malware-static","Static Malware Analysis","Inspect suspicious files without executing them",securityFiles("malstatic",[
+      ["hashes","File_Hash_And_Reputation_Report.csv","Record cryptographic hashes and reputation checks"],["pe","PE_Metadata_And_Signature_Review.pdf","Executable metadata and signature review"],["strings","Strings_And_Imports_Review.md","Static indicators and imported-function review"],["yara","Defensive_YARA_Rule_Template.yar","Template for defensive file detection"],["ioc","Malware_IOC_Collection_Template.json","Indicators of compromise record"],["apk","Android_APK_Static_Analysis_Notes.md","Review Android app permissions and package metadata"]
+    ])),
+    explorerFolder("hack-malware-families","Malware Families & Threat Notes","Threat research and defensive recognition",securityFiles("families",[
+      ["trojan","Trojan_And_Backdoor_Reference.pdf","Trojan and backdoor behaviour"],["spyware","Spyware_And_Stalkerware_Awareness.md","Detection and personal-device protection"],["ransomware","Ransomware_Indicators_And_Recovery.pdf","Recognise incidents and protect backups"],["rootkit","Rootkit_Detection_Concepts.md","Host integrity and rootkit warning signs"],["botnet","Botnet_Traffic_Indicators.md","Identify suspicious command-and-control patterns"],["loader","Malware_Loader_And_Dropper_Notes.md","Threat taxonomy and detection clues"]
+    ])),
+    explorerFolder("hack-malware-sandbox","Sandbox & Behaviour Reports","Controlled analysis in an isolated disposable environment",securityFiles("sandbox",[
+      ["policy","Malware_Sandbox_Safety_Policy.pdf","Isolation and containment requirements"],["report","Sandbox_Behaviour_Report_Template.docx","Document observed behaviour"],["network","Sandbox_Network_Observations.csv","Record outbound indicators for defenders"],["cleanup","Analysis_VM_Reset_Checklist.md","Reset disposable analysis environment"]
+    ])),
+    explorerFolder("hack-malware-recovery","Malware Cleanup & Recovery","Contain, eradicate and recover compromised endpoints",securityFiles("recovery",[
+      ["plan","Malware_Removal_And_Recovery_Plan.md","Defensive response and recovery steps"],["persistence","Persistence_Check_Reference.pdf","Review common persistence locations"],["lessons","Malware_Incident_Lessons_Learned.docx","Post-incident review"]
+    ]))
+  ]),
+  explorerFolder("hack-bruteforce","Brute Force & Password Auditing","Credential-attack awareness, detection and account protection",[
+    explorerFolder("hack-password-audit","Password Audit","Review password policy and exposed credentials safely",securityFiles("pw-audit",[
+      ["policy","Password_Policy_Assessment.xlsx","Password policy assessment worksheet"],["strength","Password_Strength_Guidance.pdf","Length, uniqueness and password-manager guidance"],["breach","Breached_Credential_Response.md","Response guidance · never store real passwords here"],["mfa","MFA_Deployment_Checklist.pdf","Multi-factor authentication rollout"],["vault","Password_Vault_And_Secrets_Handling.md","Secure secrets storage and rotation"]
+    ])),
+    explorerFolder("hack-bruteforce-detection","Brute Force Detection","Detect repeated failed logins and abnormal authentication activity",securityFiles("bf-detect",[
+      ["logs","Authentication_Log_Review_Template.csv","Failed-login event review fields"],["patterns","Repeated_Login_Failure_Detection_Notes.md","Defensive detection patterns"],["alerts","Credential_Attack_Alert_Playbook.md","Triage and escalation workflow"],["dashboard","Authentication_Monitoring_Dashboard_Spec.docx","Monitoring dashboard requirements"],["spray","Password_Spraying_Awareness_And_Response.md","Recognise and respond to password spraying"]
+    ])),
+    explorerFolder("hack-bruteforce-prevention","Brute Force Prevention","Layered controls against automated password guessing",securityFiles("bf-prevent",[
+      ["lockout","Account_Lockout_And_Throttling_Policy.md","Lockout, cooldown and rate-limit policy"],["rate","Authentication_Rate_Limit_Configuration_Guide.md","Defensive rate-limiting concepts"],["captcha","Risk_Based_Login_Challenge_Guidance.pdf","Challenge suspicious automated sign-ins"],["credential-stuffing","Credential_Stuffing_Defence_Checklist.md","Mitigate reused-password attacks"]
+    ]))
+  ]),
+  explorerFolder("hack-linux-termux","Linux & Termux","Linux administration, Android Termux and secure lab environments",[
+    explorerFolder("hack-linux-admin","Linux Administration","Users, permissions, processes and service management",securityFiles("linux-admin",[
+      ["filesystem","Linux_Filesystem_And_Permissions.pdf","Filesystem, ownership and permissions"],["users","Linux_User_And_Group_Audit.md","Review local accounts and privileges"],["services","Linux_Service_Inventory.csv","Service inventory template"],["processes","Linux_Process_And_Resource_Review.md","Process monitoring and troubleshooting"],["hardening","Linux_Server_Hardening_Checklist.pdf","Defensive host-hardening checklist"],["firewall","Linux_Firewall_Policy_Notes.md","Host firewall policy and rule review"],["updates","Linux_Patch_And_Update_Management.md","Secure update management"]
+    ])),
+    explorerFolder("hack-termux","Termux Android Lab","Termux setup and legitimate local learning on Android",securityFiles("termux",[
+      ["setup","Termux_Initial_Setup_Guide.md","App setup, storage permissions and package hygiene"],["packages","Termux_Package_Inventory.txt","Package inventory template"],["shell","Termux_Shell_Scripting_Basics.pdf","Shell fundamentals and safe local automation"],["storage","Termux_Storage_And_Backup_Notes.md","Manage local files and backups"],["ssh","Termux_OpenSSH_Secure_Configuration.md","Secure remote administration of owned devices"],["proot","Termux_Proot_Distro_Lab_Notes.md","Disposable Linux userland learning environment"],["python","Termux_Python_Development_Notes.md","Python environment for local scripts"],["git","Termux_Git_And_Project_Backup.md","Version control and project backup"]
+    ])),
+    explorerFolder("hack-linux-monitoring","Linux Logs & Monitoring","Audit logs, system events and host monitoring",securityFiles("linux-monitor",[
+      ["auth","Linux_Authentication_Log_Review.md","Review authentication events"],["auditd","Linux_Auditd_Reference.pdf","Linux audit framework concepts"],["fail2ban","Fail2ban_Defensive_Configuration_Notes.md","Automated defence against repeated login failures"],["integrity","Linux_File_Integrity_Monitoring.md","Detect unexpected system-file changes"],["ssh","SSH_Server_Security_Checklist.pdf","Secure remote administration"]
+    ]))
+  ]),
+  explorerFolder("hack-exploit","Exploit & Vulnerability Research","CVE awareness, secure validation and patch management in authorised labs",[
+    explorerFolder("hack-exploit-concepts","Exploit Concepts","High-level vulnerability concepts and secure design",securityFiles("exploit",[
+      ["lifecycle","Exploit_Lifecycle_Overview.pdf","Conceptual overview for defenders"],["memory","Memory_Safety_Vulnerability_Notes.md","Memory-safety concepts and secure coding"],["web","Web_Vulnerability_Reference.pdf","Common web application weakness categories"],["privilege","Privilege_Escalation_Risk_Review.md","Identify and remediate excessive privileges"],["mitre","MITRE_ATT_CK_Reference_Index.txt","Threat behaviour reference index"]
+    ])),
+    explorerFolder("hack-cve","CVE & Patch Tracking","Track advisories, affected versions and remediation status",securityFiles("cve",[
+      ["register","CVE_Tracking_Register.xlsx","Vulnerability register template"],["advisory","Security_Advisory_Collection.md","Vendor advisory index"],["priority","CVSS_Risk_Prioritisation_Guide.pdf","Risk-based remediation planning"],["patch","Patch_Verification_Checklist.md","Confirm fixes in controlled test environments"],["dependencies","Dependency_Vulnerability_Review.md","Review vulnerable software components"]
+    ])),
+    explorerFolder("hack-exploit-lab","Controlled Validation Lab","Document approved test plans and non-destructive verification",securityFiles("exploit-lab",[
+      ["scope","Lab_Only_Test_Plan_Template.docx","Approved lab target and scope record"],["evidence","Vulnerability_Evidence_Log.md","Record minimal non-destructive evidence"],["fix","Mitigation_And_Regression_Test_Report.docx","Document remediation and regression checks"],["disclosure","Coordinated_Disclosure_Template.md","Responsible vulnerability disclosure"]
+    ]))
+  ]),
+  explorerFolder("hack-defacement","Defacement Detection & Recovery","Detect unauthorised website changes and restore websites you own",securityFiles("deface",[
+    ["baseline","Website_File_Integrity_Baseline.md","Record trusted website file hashes"],["detection","Web_Defacement_Detection_Checklist.pdf","Spot unexpected page and asset changes"],["logs","Web_Server_Access_Log_Review.csv","Incident log review template"],["backup","Website_Backup_And_Restore_Runbook.md","Restore clean and verified backups"],["credentials","CMS_And_Admin_Credential_Recovery.md","Rotate credentials and revoke unknown sessions"],["hardening","CMS_Website_Hardening_Checklist.pdf","Updates, least privilege and file permissions"],["report","Website_Defacement_Incident_Report.docx","Incident timeline and recovery record"],["integrity","Website_Content_Integrity_Monitoring.md","Monitor unexpected content modifications"]
+  ])),
+  explorerFolder("hack-hijacking","Hijacking & Session Security","Protect accounts, sessions, DNS and network traffic",[
+    explorerFolder("hack-session","Session Hijacking Prevention","Secure authentication tokens and browser sessions",securityFiles("session",[
+      ["concepts","Session_Security_Concepts.pdf","Session lifecycle and hijacking risk overview"],["cookies","Secure_Cookie_Flags_Reference.md","HttpOnly, Secure and SameSite guidance"],["rotation","Session_Rotation_And_Revocation_Policy.md","Rotate tokens and revoke suspicious sessions"],["takeover","Account_Takeover_Response_Checklist.pdf","Secure accounts after suspected compromise"],["oauth","OAuth_And_Token_Security_Notes.md","Protect delegated access and API tokens"]
+    ])),
+    explorerFolder("hack-network-hijack","Network Hijacking Awareness","Recognise DNS, ARP and rogue access-point risks",securityFiles("hijack-net",[
+      ["dns","DNS_Hijacking_Detection_Notes.md","Review unexpected DNS changes"],["arp","ARP_Spoofing_Detection_Reference.pdf","Defensive network monitoring concepts"],["wifi","Rogue_Access_Point_Response.md","Wireless network incident response"],["tls","TLS_Certificate_And_HTTPS_Validation.md","Validate encrypted connections and certificates"],["browser","Browser_Hijack_And_Extension_Cleanup.md","Remove unwanted extensions and restore settings"]
+    ]))
+  ]),
+  explorerFolder("hack-network","Network & Web Security","Secure network services, web applications and infrastructure",securityFiles("network",[
+    ["owasp","OWASP_Top_10_Reference.pdf","Common web application risks"],["http","HTTP_Basics_Notes.txt","Web protocol fundamentals"],["protocols","Network_Protocols_Guide.pdf","Networking fundamentals"],["firewall","Firewall_Rule_Review.xlsx","Firewall review worksheet"],["segmentation","Network_Segmentation_Design.pdf","Separate trusted and untrusted zones"],["headers","Web_Security_Headers_Checklist.md","CSP, HSTS and related controls"],["auth","Web_Authentication_Security_Review.md","Review login and access-control design"],["api","API_Security_Checklist.pdf","Secure API access and input handling"],["wireless","Wireless_Network_Security_Checklist.pdf","Protect home and office Wi-Fi"]
+  ])),
+  explorerFolder("hack-forensics","Digital Forensics & Incident Response","Evidence handling, investigation timelines and recovery",[
+    explorerFolder("hack-forensics-evidence","Digital Forensics","Preserve and document digital evidence",securityFiles("forensics",[
+      ["custody","Evidence_Chain_Of_Custody.docx","Evidence handling and custody template"],["timeline","Incident_Timeline_Worksheet.xlsx","Build an event timeline"],["disk","Disk_Image_Handling_Guide.pdf","Preserve forensic copies safely"],["memory","Memory_Analysis_Reference.md","Memory forensics concepts"],["ioc","IOC_Investigation_Worksheet.csv","Correlate indicators across evidence"]
+    ])),
+    explorerFolder("hack-incident-response","Incident Response","Prepare, contain, eradicate and recover",securityFiles("incident",[
+      ["plan","Incident_Response_Plan.docx","Organisation response plan"],["severity","Incident_Severity_Matrix.xlsx","Severity and escalation matrix"],["containment","Containment_Decision_Checklist.md","Containment decision record"],["recovery","System_Recovery_Validation.md","Verify recovery and monitoring"],["postmortem","Post_Incident_Review_Template.docx","Lessons learned and follow-up actions"]
+    ]))
+  ]),
+  explorerFolder("hack-tools","Security Tools & References","Defensive tool inventory and analysis references · catalogue entries only",securityFiles("tools",[
+    ["wazuh","Wazuh_SIEM_Reference.txt","Endpoint monitoring and security event analysis"],["sysmon","Sysmon_Event_Reference.txt","Windows endpoint telemetry"],["wireshark","Wireshark_Network_Analysis_Notes.pdf","Inspect authorised lab traffic"],["zeek","Zeek_Network_Monitoring_Reference.txt","Network security telemetry"],["suricata","Suricata_IDS_Reference.txt","Network intrusion detection"],["yara","YARA_Malware_Detection_Notes.md","Defensive file identification rules"],["clamav","ClamAV_Defensive_Scanning_Notes.md","Malware detection and quarantine"],["ghidra","Ghidra_Static_Analysis_Reference.md","Reverse-engineering concepts for defensive analysis"],["jadx","JADX_Android_App_Inspection_Notes.md","Inspect Android application structure"],["zap","OWASP_ZAP_Authorised_Web_Assessment.md","Authorised web security assessment reference"],["inventory","Security_Tool_Inventory.xlsx","Tool purpose, owner and approved-use register"]
+  ])),
+  explorerFolder("hack-ctf","CTF & Practice","Legal capture-the-flag and sandbox training notes",securityFiles("ctf",[
+    ["tracker","CTF_Challenge_Tracker.xlsx","Track legal practice challenges"],["web","Web_CTF_Learning_Notes.md","Web-security exercises in a sandbox"],["linux","Linux_CTF_Learning_Notes.md","Linux fundamentals in training challenges"],["crypto","Cryptography_CTF_Reference.md","Cryptography learning exercises"],["forensics","Digital_Forensics_Practice_Notes.md","Forensics learning notes"],["writeups","CTF_Writeup_Template.md","Document learning outcomes"],["glossary","Security_Terms_Glossary.txt","Cybersecurity terminology"]
+  ])),
+  explorerFolder("hack-game-trainers","Game Cheats & Trainers · Offline","Trainer catalogue for single-player games only · use offline and respect each game's rules",[
+    explorerFolder("hack-trainer-notes","Trainer Guide & Safety","Understand trainer versions, offline mode and safe backups",securityFiles("trainer-guide",[
+      ["readme","Offline_Trainer_Catalogue_README.md","Catalogue only · no trainer executables included"],["safety","Single_Player_Trainer_Safety_Checklist.pdf","Back up saves, scan downloads and disconnect online sessions"],["version","Trainer_Game_Version_Compatibility.csv","Record game build, platform and trainer version"],["options","Offline_Trainer_Options_Reference.md","Examples: health, stamina, ammo, resources, currency, skill points and time controls where supported"],["restore","Restore_Game_Files_And_Saves.md","Verify game files and restore clean saves"],["policy","No_Multiplayer_Cheats_Policy.txt","Do not use trainers in online, ranked or anti-cheat protected sessions"]
+    ])),
+    explorerFolder("hack-trainer-action","Action & Open-World Trainers","Examples of games with trainer listings · single-player story mode only",[
+      explorerFile("hc-trainer-cyberpunk","Cyberpunk_2077_Trainer_Profile.txt","WeMod listing currently shows 53 cheat options · verify build compatibility"),
+      explorerFile("hc-trainer-rdr2","Red_Dead_Redemption_2_Trainer_Profile.txt","WeMod listing currently shows 11 cheat options · story mode only"),
+      explorerFile("hc-trainer-witcher3","The_Witcher_3_Wild_Hunt_Remastered_Trainer_Profile.txt","WeMod listing currently shows 59 cheat options · verify edition"),
+      explorerFile("hc-trainer-hogwarts","Hogwarts_Legacy_Trainer_Profile.txt","WeMod listing currently shows 60 cheat options · single-player"),
+      explorerFile("hc-trainer-gta4","Grand_Theft_Auto_IV_Trainer_Profile.txt","WeMod listing currently shows 7 cheat options · single-player mode"),
+      explorerFile("hc-trainer-ghost","Ghost_of_Tsushima_Directors_Cut_Trainer_Profile.txt","WeMod listing currently shows 33 cheat options · story mode"),
+      explorerFile("hc-trainer-gowr","God_of_War_Ragnarok_Trainer_Profile.txt","WeMod listing currently shows 26 cheat options · single-player"),
+      explorerFile("hc-trainer-daysgone","Days_Gone_Trainer_Profile.txt","WeMod listing currently shows 34 cheat options · story mode")
+    ]),
+    explorerFolder("hack-trainer-rpg","RPG & Strategy Trainers","Examples for offline campaigns and solo saves",[
+      explorerFile("hc-trainer-skyrim","Skyrim_Special_Edition_Trainer_Profile.txt","WeMod listing currently shows 13 cheat options · offline save"),
+      explorerFile("hc-trainer-fallout4","Fallout_4_Trainer_Profile.txt","WeMod listing currently shows 16 cheat options · single-player"),
+      explorerFile("hc-trainer-bg3","Baldurs_Gate_3_Trainer_Profile.txt","WeMod listing currently shows 25 cheat options · solo campaign"),
+      explorerFile("hc-trainer-mountblade","Mount_And_Blade_II_Bannerlord_Trainer_Profile.txt","WeMod listing currently shows 33 cheat options · single-player campaign"),
+      explorerFile("hc-trainer-totalwar","Total_War_Warhammer_III_Trainer_Profile.txt","WeMod listing currently shows 41 cheat options · campaign only"),
+      explorerFile("hc-trainer-kcd2","Kingdom_Come_Deliverance_II_Trainer_Profile.txt","WeMod listing currently shows 51 cheat options · single-player"),
+      explorerFile("hc-trainer-stardew","Stardew_Valley_Trainer_Profile.txt","WeMod listing currently shows 63 cheat options · solo farm")
+    ]),
+    explorerFolder("hack-trainer-survival","Survival & Adventure Trainers","Use only in solo worlds or private offline saves",[
+      explorerFile("hc-trainer-re4","Resident_Evil_4_Trainer_Profile.txt","WeMod listing currently shows 57 cheat options · campaign only"),
+      explorerFile("hc-trainer-wukong","Black_Myth_Wukong_Trainer_Profile.txt","WeMod listing currently shows 44 cheat options · single-player"),
+      explorerFile("hc-trainer-valheim","Valheim_Trainer_Profile.txt","WeMod listing currently shows 95 cheat options · private solo world only"),
+      explorerFile("hc-trainer-dyinglight","Dying_Light_Trainer_Profile.txt","WeMod listing currently shows 38 cheat options · solo/offline only"),
+      explorerFile("hc-trainer-terraria","Terraria_Trainer_Profile.txt","WeMod listing currently shows 10 cheat options · solo world only")
+    ]),
+    explorerFolder("hack-trainer-reference","Trainer Feature Reference","Examples of trainer features; availability depends on each game",securityFiles("trainer-ref",[
+      ["health","Health_And_Stamina_Options.md","Health, stamina and damage options where supported"],["inventory","Inventory_And_Resource_Options.md","Inventory capacity, crafting resources and item counts"],["currency","Currency_And_Economy_Options.md","In-game currency and economy options"],["skills","Skill_And_Experience_Options.md","Experience, skill points and progression"],["world","World_Time_And_Movement_Options.md","Time, movement and world-state options"],["compatibility","Trainer_Compatibility_Troubleshooting.md","Game updates, platform versions and save backups"]
+    ]))
+  ])
+]);
 const explorerTree:ExplorerEntry[]=[
   explorerFolder("games","Games","A curated game catalogue from classic eras to 2026",[
     explorerFolder("games-classic","Classics & Arcade","1970s–1999 · arcade, computer and console classics",[
@@ -369,30 +491,7 @@ const explorerTree:ExplorerEntry[]=[
       ["tenet","Tenet",2020,"Sci-Fi"],["soul","Soul",2020,"Animation"],["dune","Dune",2021,"Sci-Fi"],["spider-no-way","Spider-Man: No Way Home",2021,"Superhero"],["everything-everywhere","Everything Everywhere All at Once",2022,"Sci-Fi · Comedy"],["top-gun","Top Gun: Maverick",2022,"Action"],["the-batman","The Batman",2022,"Crime"],["puss-boots","Puss in Boots: The Last Wish",2022,"Animation"],["oppenheimer","Oppenheimer",2023,"Biography"],["barbie","Barbie",2023,"Comedy"],["spiderverse2","Spider-Man: Across the Spider-Verse",2023,"Animation"],["godzilla-minus-one","Godzilla Minus One",2023,"Sci-Fi"],["dune2","Dune: Part Two",2024,"Sci-Fi"],["inside-out2","Inside Out 2",2024,"Animation"],["deadpool-wolverine","Deadpool & Wolverine",2024,"Superhero"],["wild-robot","The Wild Robot",2024,"Animation"],["minecraft-movie","A Minecraft Movie",2025,"Adventure"],["superman-2025","Superman",2025,"Superhero"],["zootopia2","Zootopia 2",2025,"Animation"],["avatar-fire-ash","Avatar: Fire and Ash",2025,"Sci-Fi"],["project-hail-mary","Project Hail Mary",2026,"Sci-Fi"],["super-mario-galaxy","The Super Mario Galaxy Movie",2026,"Animation"],["toy-story5","Toy Story 5",2026,"Animation"],["avengers-doomsday","Avengers: Doomsday",2026,"Superhero"]
     ])
   ]),
-  explorerFolder("hacking","Hacking","Cybersecurity references and ethical practice only", [
-    explorerFolder("hack-basics","Cybersecurity Basics","Foundational security knowledge",[
-      explorerFile("h-cyber","Cybersecurity_Fundamentals.pdf","Learning reference"),explorerFile("h-cia","CIA_Triad_Reference.txt","Confidentiality · Integrity · Availability"),
-      explorerFile("h-password","Password_Safety_Checklist.pdf","Account security basics"),explorerFile("h-privacy","Privacy_And_Encryption_Notes.txt","Privacy and encryption concepts")
-    ]),
-    explorerFolder("hack-labs","Ethical Hacking Labs","Permission-based lab notes and templates",[
-      explorerFile("h-scope","Authorisation_And_Scope_Template.txt","Define written permission and test scope"),
-      explorerFile("h-lab-rules","Lab_Safety_Rules.pdf","Safe practice in isolated labs"),
-      explorerFile("h-method","Penetration_Testing_Methodology_Overview.pdf","High-level assessment lifecycle"),
-      explorerFile("h-report","Vulnerability_Report_Template.docx","Responsible disclosure report template")
-    ]),
-    explorerFolder("hack-network","Network & Web Security","Defensive network and web security references",[
-      explorerFile("h-owasp","OWASP_Top_10_Reference.pdf","Common web application risks"),
-      explorerFile("h-http","HTTP_Basics_Notes.txt","Web protocol fundamentals"),
-      explorerFile("h-network","Network_Protocols_Guide.pdf","Networking fundamentals"),
-      explorerFile("h-linux","Linux_Hardening_Checklist.pdf","Defensive system configuration")
-    ]),
-    explorerFolder("hack-ctf","CTF & Practice","Legal capture-the-flag and training notes",[
-      explorerFile("h-ctf","CTF_Challenge_Index.txt","Practice challenge directory"),
-      explorerFile("h-forensics","Digital_Forensics_Practice_Notes.md","Forensics learning notes"),
-      explorerFile("h-web-lab","Web_Security_Lab_Notes.md","Local training lab notes"),
-      explorerFile("h-glossary","Security_Terms_Glossary.txt","Cybersecurity terminology")
-    ])
-  ]),
+  hackingCatalogue,
   explorerFolder("source-code","Source Code","Expanded development catalogue · project and filename listings",[
     explorerFolder("source-android","Android Projects","Native and cross-platform Android development",[
       explorerFolder("android-kotlin","Kotlin / Jetpack Compose","Native Android · modern UI and app architecture",[
