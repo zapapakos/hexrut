@@ -4535,3 +4535,135 @@ button{cursor:pointer}
   .os-screen .server-hardware-showcase .server-hardware-list{grid-template-columns:1fr !important;grid-auto-rows:minmax(58px,auto)}
   .os-screen .server-hardware-showcase .server-hardware-row{min-height:56px !important}
 }
+
+
+/* Mobile: keep both live dashboard panels visible in the home workspace. */
+@media(max-width:760px){
+  .os-screen .welcome-panel{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    gap:16px;
+    padding:18px 15px !important;
+    overflow:visible !important;
+  }
+  .os-screen .welcome-copy{
+    width:100%;
+    max-width:none;
+  }
+  .os-screen .welcome-visual.home-server-visual{
+    display:block !important;
+    position:relative;
+    flex:0 0 auto !important;
+    width:100% !important;
+    min-width:0;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:visible !important;
+  }
+  .os-screen .home-server-panels{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto;
+    align-items:stretch;
+    gap:12px;
+    width:100%;
+    height:auto !important;
+    min-width:0;
+  }
+  .os-screen .home-server-card{
+    display:flex !important;
+    flex-direction:column;
+    width:100%;
+    height:auto !important;
+    min-height:0;
+    max-height:none !important;
+    padding:13px 12px 11px;
+    gap:0;
+  }
+  .os-screen .home-server-heading{
+    min-height:38px;
+    margin-bottom:10px;
+  }
+  .os-screen .home-server-heading small{
+    font-size:8px !important;
+    letter-spacing:1.2px;
+  }
+  .os-screen .home-server-heading h3{
+    font-size:17px !important;
+  }
+  .os-screen .home-server-rig{
+    min-height:54px;
+    padding:8px 10px;
+  }
+  .os-screen .home-server-rig-icon{
+    width:42px;
+    height:42px;
+  }
+  .os-screen .home-server-rig strong{font-size:10px !important}
+  .os-screen .home-server-rig small{font-size:7px !important}
+  .os-screen .home-server-status{
+    min-height:25px;
+    margin:8px 0;
+    font-size:8px !important;
+  }
+  .os-screen .home-server-section-label{
+    margin-bottom:8px;
+    font-size:8px !important;
+  }
+  .os-screen .home-server-metrics{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .os-screen .home-server-metric{padding:9px}
+  .os-screen .home-server-metric>div{gap:7px}
+  .os-screen .home-server-metric>div>span{font-size:8px !important}
+  .os-screen .home-server-metric strong{font-size:17px !important}
+  .os-screen .home-server-metric strong small{font-size:8px !important}
+  .os-screen .home-server-track{height:4px}
+  .os-screen .home-server-chart{margin-top:9px;padding:9px}
+  .os-screen .home-server-chart>div:first-child{font-size:7px !important}
+  .os-screen .home-server-chart>div:first-child b{font-size:7px !important}
+  .os-screen .home-server-bars{height:54px}
+  .os-screen .home-server-chart>small{font-size:7px !important}
+  .os-screen .home-server-demo-label{font-size:7px !important}
+  .os-screen .home-thermal-card{
+    display:block !important;
+    width:100%;
+    min-height:0;
+    margin:0;
+    padding:13px 12px 9px;
+  }
+  .os-screen .home-thermal-heading{
+    padding-bottom:10px;
+    font-size:10px !important;
+    letter-spacing:1.2px;
+  }
+  .os-screen .home-thermal-row{
+    min-height:40px;
+    padding:7px 0;
+    gap:9px;
+  }
+  .os-screen .home-thermal-row>span{
+    font-size:9px !important;
+    line-height:1.35;
+  }
+  .os-screen .home-thermal-row>span svg{width:15px;height:15px}
+  .os-screen .home-thermal-row strong{
+    font-size:10px !important;
+    white-space:nowrap;
+  }
+}
+@media(max-width:390px){
+  .os-screen .home-server-metrics{grid-template-columns:minmax(0,1fr)}
+  .os-screen .home-server-metric>div>span{font-size:9px !important}
+  .os-screen .home-thermal-row>span{font-size:8.5px !important}
+  .os-screen .home-thermal-row strong{font-size:9px !important}
+}
