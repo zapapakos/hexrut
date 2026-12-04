@@ -23,21 +23,22 @@ type ExplorerFolderEntry = {kind:"folder";id:string;name:string;description:stri
 type ExplorerEntry = ExplorerFileEntry | ExplorerFolderEntry;
 const explorerFile=(id:string,name:string,detail:string):ExplorerFileEntry=>({kind:"file",id,name,detail});
 const explorerFolder=(id:string,name:string,description:string,children:ExplorerEntry[]):ExplorerFolderEntry=>({kind:"folder",id,name,description,children});
-type MovieRecord={id:string;title:string;year:number;genre:string};
-const movieFolder=(m:MovieRecord):ExplorerFolderEntry=>explorerFolder("movie-"+m.id,m.title+" ("+m.year+")",m.year+" · "+m.genre+" · movie catalogue",[
+type MovieRecord={id:string;title:string;year:number;genre:string;badge?:string};
+type MovieRow=[string,string,number,string,string?];
+const movieFolder=(m:MovieRecord):ExplorerFolderEntry=>explorerFolder("movie-"+m.id,m.title+" ("+m.year+")",m.year+" · "+m.genre+" · "+(m.badge||"CATALOGUE"),[
   explorerFile("movie-"+m.id+"-video",m.title+" ("+m.year+").mkv","Video catalogue entry · media file not included"),
-  explorerFile("movie-"+m.id+"-poster",m.title+" ("+m.year+")_poster.jpg","Poster listing · image file not included"),
+  explorerFile("movie-"+m.id+"-poster",m.title+" ("+m.year+")_poster.jpg","Poster listing · artwork placeholder"),
   explorerFile("movie-"+m.id+"-info","movie-info.nfo","Movie information listing"),
-  explorerFolder("movie-"+m.id+"-subtitles","Subtitles","Subtitle tracks listed by language",[
-    explorerFile("movie-"+m.id+"-en",m.title+" ("+m.year+").en.srt","English subtitles · SRT"),
-    explorerFile("movie-"+m.id+"-ms",m.title+" ("+m.year+").ms.srt","Malay subtitles · SRT"),
-    explorerFile("movie-"+m.id+"-id",m.title+" ("+m.year+").id.srt","Indonesian subtitles · SRT"),
-    explorerFile("movie-"+m.id+"-zh",m.title+" ("+m.year+").zh.srt","Chinese subtitles · SRT"),
-    explorerFile("movie-"+m.id+"-ass",m.title+" ("+m.year+").en.ass","Styled English subtitles · ASS")
+  explorerFolder("movie-"+m.id+"-subtitles","Subtitles","Subtitle track metadata · no subtitle files included",[
+    explorerFile("movie-"+m.id+"-en",m.title+" ("+m.year+").en.srt","English subtitle listing · SRT"),
+    explorerFile("movie-"+m.id+"-ms",m.title+" ("+m.year+").ms.srt","Malay subtitle listing · SRT"),
+    explorerFile("movie-"+m.id+"-id",m.title+" ("+m.year+").id.srt","Indonesian subtitle listing · SRT"),
+    explorerFile("movie-"+m.id+"-zh",m.title+" ("+m.year+").zh.srt","Chinese subtitle listing · SRT"),
+    explorerFile("movie-"+m.id+"-ass",m.title+" ("+m.year+").en.ass","Styled subtitle listing · ASS")
   ])
 ]);
-const movieCollection=(id:string,name:string,description:string,rows:[string,string,number,string][]):ExplorerFolderEntry=>
-  explorerFolder(id,name,description,rows.map(([movieId,title,year,genre])=>movieFolder({id:movieId,title,year,genre})));
+const movieCollection=(id:string,name:string,description:string,rows:MovieRow[]):ExplorerFolderEntry=>
+  explorerFolder(id,name,description,rows.map(([movieId,title,year,genre,badge])=>movieFolder({id:movieId,title,year,genre,badge})));
 type SecurityCatalogRow=[string,string,string];
 const securityFiles=(group:string,rows:SecurityCatalogRow[]):ExplorerEntry[]=>rows.map(([id,name,detail])=>explorerFile("hc-"+group+"-"+id,name,detail));
 const hackingCatalogue=explorerFolder("hacking","Hacking & Cybersecurity","Security learning catalogue · authorised labs, defensive analysis and incident response",[
@@ -941,17 +942,48 @@ const sourceArchiveFiles = sourceArchiveTracks.map(track=>
 const sourceRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="source-code");
 if(sourceRoot) sourceRoot.children.push(...sourceArchiveFiles);
 
-/* Regional movie shelves used by the catalogue's Malay, Indo and Korean filters. */
+/* Country shelves follow the 13 country groups requested for the Movies catalogue.
+   Titles and years are catalogue metadata; badge values are illustrative status labels. */
 const moviesRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="movies");
 if(moviesRoot) moviesRoot.children.push(
-  movieCollection("movies-malay","Malay Films","Malaysia · Malay-language film catalogue",[
-    ["ms-munafik2","Munafik 2",2018,"Horror"],["ms-mat-kilau","Mat Kilau",2022,"Action"],["ms-airforce","Air Force The Movie: Selagi Bernyawa",2022,"Action"],["ms-polis-evo3","Polis Evo 3",2023,"Action"],["ms-sheriff","Sheriff",2024,"Thriller"],["ms-blood-brothers","Blood Brothers: Bara Naga",2025,"Action"],["ms-papa-zola","Papa Zola The Movie",2025,"Animation"],["ms-ejen-ali2","Ejen Ali The Movie 2",2025,"Animation"],["ms-duyung","Duyung: Legenda Aurora",2025,"Adventure"]
+  movieCollection("movies-country-china","China","Chinese-language cinema catalogue",[
+    ["cn-nezha2","Ne Zha 2",2025,"Animation","MALAYSUB"],["cn-wandering-earth2","The Wandering Earth 2",2023,"Sci-Fi","MALAYSUB"],["cn-creation-gods","Creation of the Gods I: Kingdom of Storms",2023,"Fantasy","CATALOGUE"],["cn-full-river-red","Full River Red",2023,"Mystery","CATALOGUE"],["cn-hi-mom","Hi, Mom",2021,"Comedy","CATALOGUE"],["cn-battle-lake","The Battle at Lake Changjin",2021,"War","CATALOGUE"],["cn-detective3","Detective Chinatown 3",2021,"Comedy","CATALOGUE"],["cn-wandering-earth","The Wandering Earth",2019,"Sci-Fi","CATALOGUE"]
   ]),
-  movieCollection("movies-indo","Indonesian Films","Indonesia · Indonesian-language film catalogue",[
-    ["id-kkn","KKN di Desa Penari",2022,"Horror"],["id-sewu-dino","Sewu Dino",2023,"Horror"],["id-agak-laen","Agak Laen",2024,"Comedy"],["id-siksa-kubur","Siksa Kubur",2024,"Horror"],["id-shadow-strays","The Shadow Strays",2024,"Action"],["id-jumbo","Jumbo",2025,"Animation"],["id-perempuan-sial","Perempuan Pembawa Sial",2025,"Horror"]
+  movieCollection("movies-country-indonesia","Indonesia","Indonesian-language cinema catalogue",[
+    ["id-mangkujiwo2","Mangkujiwo 2",2023,"Horror","MALAYSUB"],["id-mangkujiwo","Mangkujiwo",2020,"Horror","MALAYSUB"],["id-badut-gendong","Badut Gendong",2026,"Horror","MALAYSUB"],["id-comic8","Comic 8",2014,"Comedy","MALAYSUB"],["id-mumun","Mumun",2022,"Horror","MALAYSUB"],["id-lembayung","Lembayung",2024,"Horror","MALAYSUB"],["id-sekawan2","Sekawan Limo 2",2026,"Comedy","MALAYSUB"],["id-sekawan","Sekawan Limo",2024,"Comedy","MALAYSUB"],["id-yuni","Yuni",2021,"Drama","MALAYSUB"],["id-samawa","Samawa",2025,"Drama","MALAYSUB"],["id-sobat-ambyar","Sobat Ambyar",2021,"Romance","MALAYSUB"],["id-air-mata-buaya","Air Mata Buaya",2026,"Drama","MALAYSUB"]
   ]),
-  movieCollection("movies-korean","Korean Films","Korea · Korean-language film catalogue",[
-    ["kr-train-busan","Train to Busan",2016,"Thriller"],["kr-gangster-cop","The Gangster, the Cop, the Devil",2019,"Action"],["kr-parasite","Parasite",2019,"Drama"],["kr-decision","Decision to Leave",2022,"Mystery"],["kr-1212","12.12: The Day",2023,"Drama"],["kr-exhuma","Exhuma",2024,"Horror"],["kr-roundup","The Roundup: Punishment",2024,"Action"]
+  movieCollection("movies-country-south-korea","South Korea","South Korean cinema catalogue",[
+    ["kr-intern","The Intern",2026,"Drama","MALAYSUB"],["kr-yellow-sea","The Yellow Sea",2010,"Crime","MALAYSUB"],["kr-spies","The Spies",2012,"Action","MALAYSUB"],["kr-train-busan","Train to Busan",2016,"Thriller","CATALOGUE"],["kr-gangster-cop","The Gangster, the Cop, the Devil",2019,"Action","CATALOGUE"],["kr-parasite","Parasite",2019,"Drama","CATALOGUE"],["kr-decision","Decision to Leave",2022,"Mystery","CATALOGUE"],["kr-12-12","12.12: The Day",2023,"Drama","CATALOGUE"],["kr-exhuma","Exhuma",2024,"Horror","CATALOGUE"]
+  ]),
+  movieCollection("movies-country-taiwan","Taiwan","Taiwanese cinema catalogue",[
+    ["tw-double-happiness","Double Happiness",2026,"Comedy","MALAYSUB"],["tw-pig-snake-pigeon","The Pig, the Snake and the Pigeon",2023,"Crime","CATALOGUE"],["tw-gatao2","Gatao 2: Rise of the King",2018,"Action","CATALOGUE"],["tw-a-sun","A Sun",2019,"Drama","CATALOGUE"],["tw-sadness","The Sadness",2021,"Horror","CATALOGUE"],["tw-man-in-love","Man in Love",2021,"Romance","CATALOGUE"],["tw-detention","Detention",2019,"Horror","CATALOGUE"],["tw-godspeed","Godspeed",2016,"Comedy","CATALOGUE"]
+  ]),
+  movieCollection("movies-country-vietnam","Vietnam","Vietnamese cinema catalogue",[
+    ["vn-love-barista","Love Barista",2025,"Romance","MALAYSUB"],["vn-domino","Domino",2024,"Action","MALAYSUB"],["vn-battle-fists","Battle of the Fists",2021,"Action","MALAYSUB"],["vn-blood-karma","Blood Karma",2022,"Thriller","MALAYSUB"],["vn-bunny","Bunny!!",2026,"Comedy","MALAYSUB"],["vn-fish-fists","Fish, Fists and Ambergris",2025,"Drama","MALAYSUB"],["vn-last-egg","The Last Egg",2016,"Comedy","MALAYSUB"],["vn-ghost-hospital","Ghost Hospital",2016,"Horror","MALAYSUB"],["vn-4-rascals","The 4 Rascals",2025,"Comedy","MALAYSUB"],["vn-muoi","Muoi: The Curse Returns",2023,"Horror","MALAYSUB"],["vn-ghost-father","Ghost Father",2019,"Horror","MALAYSUB"],["vn-last-wife","The Last Wife",2023,"Drama","MALAYSUB"]
+  ]),
+  movieCollection("movies-country-english","English","English-language cinema catalogue",[
+    ["en-running-man","The Running Man",2025,"Action","MALAYSUB"],["en-now-you-see","Now You See Me: Now You Don't",2025,"Thriller","MALAYSUB"],["en-send-help","Send Help",2026,"Thriller","MALAYSUB"],["en-odyssey","The Odyssey",2026,"Adventure","MALAYSUB"],["en-project-hail","Project Hail Mary",2026,"Sci-Fi","MALAYSUB"],["en-hoppers","Hoppers",2026,"Animation","MALAYSUB"],["en-apex","Apex",2026,"Thriller","MALAYSUB"],["en-crime101","Crime 101",2026,"Crime","MALAYSUB"],["en-primate","Primate",2026,"Horror","MALAYSUB"],["en-mutiny","Mutiny",2026,"Action","MALAYSUB"]
+  ]),
+  movieCollection("movies-country-italy","Italy","Italian cinema catalogue",[
+    ["it-best-youth","The Best of Youth",2003,"Drama","MALAYSUB"],["it-you-me-us","You, Me, Us",2026,"Romance","MALAYSUB"],["it-you-me-tuscany","You, Me & Tuscany",2026,"Romance","MALAYDUB"],["it-dante","In the Hand of Dante",2026,"Drama","MALAYSUB"],["it-no-place-single","No Place to Be Single",2026,"Comedy","MALAYSUB"],["it-hind-rajab","The Voice of Hind Rajab",2025,"Drama","CATALOGUE"],["it-big-fake","The Big Fake",2025,"Crime","MALAYSUB"],["it-zoolander","Zoolander 2",2016,"Comedy","MALAYSUB"],["it-equalizer3","The Equalizer 3",2023,"Action","MALAYSUB"],["it-ferrari","Ferrari",2023,"Biography","CATALOGUE"],["it-rob-mussolini","Robbing Mussolini",2022,"Crime","MALAYSUB"],["it-love-scam","The Love Scam",2024,"Comedy","MALAYSUB"]
+  ]),
+  movieCollection("movies-country-malaysia","Malaysia","Malaysian cinema catalogue",[
+    ["my-tikus","Tikus!",2026,"Comedy","WEB-DL"],["my-keris","The Keris",2026,"Action","WEB-DL"],["my-chelot","Chelot",2026,"Drama","WEB-DL"],["my-kong-tao","Kong Tao",2026,"Horror","MALAYSUB"],["my-badut","Badut Gendong",2026,"Horror","MALAYSUB"],["my-khadam","Khadam",2026,"Horror","MALAYSUB"],["my-family-hama","Keluarga Suami Adalah Hama",2026,"Comedy","MALAYSUB"],["my-furious","The Furious: Pertaruhan Maruah",2026,"Action","WEB-DL"],["my-6-jilake","6 Jilake",2025,"Comedy","WEB-DL"],["my-tuhan","Tuhan, Benarkah Kau Mendengarku?",2026,"Drama","MALAYSUB"],["my-polong","Polong",2026,"Horror","WEB-DL"],["my-malaikat","Malaikat Malam",2026,"Action","WEB-DL"]
+  ]),
+  movieCollection("movies-country-thailand","Thailand","Thai cinema catalogue",[
+    ["th-how-millions","How to Make Millions Before Grandma Dies",2024,"Drama","CATALOGUE"],["th-bad-genius","Bad Genius",2017,"Thriller","CATALOGUE"],["th-medium","The Medium",2021,"Horror","CATALOGUE"],["th-pee-mak","Pee Mak",2013,"Comedy","CATALOGUE"],["th-uncle-boonmee","Uncle Boonmee Who Can Recall His Past Lives",2010,"Drama","CATALOGUE"],["th-shutter","Shutter",2004,"Horror","CATALOGUE"],["th-friend-zone","Friend Zone",2019,"Romance","CATALOGUE"],["th-hunger","Hunger",2023,"Drama","CATALOGUE"]
+  ]),
+  movieCollection("movies-country-india","India","Indian cinema catalogue",[
+    ["in-saraswathi","S. Saraswathi",2026,"Drama","MALAYSUB"],["in-karmakhya","Karmakhya",2026,"Drama","MALAYSUB"],["in-hi-smile","Hi :)",2026,"Drama","MALAYSUB"],["in-sardar2","Sardar 2",2026,"Action","MALAYSUB"],["in-ek-din","Ek Din",2026,"Romance","MALAYSUB"],["in-shera","Shera",2026,"Action","MALAYSUB"],["in-babita","Babita Singh Reporting",2026,"Drama","MALAYSUB"],["in-bandar","Bandar",2026,"Drama","MALAYSUB"],["in-alpha","Alpha",2026,"Action","MALAYSUB"],["in-dhurandhar","Dhurandhar: The Revenge",2026,"Action","MALAYSUB"],["in-jana","Jana Nayagan",2026,"Action","MALAYSUB"],["in-chak-de","Chak De! India",2007,"Drama","MALAYSUB"]
+  ]),
+  movieCollection("movies-country-japan","Japan","Japanese cinema catalogue",[
+    ["jp-godzilla-minus","Godzilla Minus One",2023,"Sci-Fi","CATALOGUE"],["jp-shoplifters","Shoplifters",2018,"Drama","CATALOGUE"],["jp-your-name","Your Name",2016,"Animation","CATALOGUE"],["jp-seven-samurai","Seven Samurai",1954,"Action","CATALOGUE"],["jp-rurouni","Rurouni Kenshin: The Final",2021,"Action","CATALOGUE"],["jp-one-cut","One Cut of the Dead",2017,"Comedy","CATALOGUE"],["jp-battle-royale","Battle Royale",2000,"Thriller","CATALOGUE"],["jp-monster","Monster",2023,"Drama","CATALOGUE"]
+  ]),
+  movieCollection("movies-country-philippines","Philippines","Philippine cinema catalogue",[
+    ["ph-balaraw","Balaraw: Blood Island",2026,"Horror","MALAYSUB"],["ph-imperfect","I'mPerfect",2025,"Drama","MALAYSUB"],["ph-midnight-girls","Midnight Girls",2026,"Drama","MALAYSUB"],["ph-us-in-end","Us in the End",2026,"Romance","MALAYSUB"],["ph-almost-us","Almost Us",2026,"Romance","MALAYSUB"],["ph-blood-duty","Blood vs Duty",2026,"Action","MALAYSUB"],["ph-manila-finest","Manila's Finest",2025,"Action","MALAYSUB"],["ph-unmarry","UnMarry",2025,"Drama","MALAYSUB"],["ph-last-beergin","The Last Beergin",2025,"Comedy","MALAYSUB"],["ph-firefly","Firefly",2024,"Drama","CATALOGUE"]
+  ]),
+  movieCollection("movies-country-turkey","Turkey","Turkish cinema catalogue",[
+    ["tr-miracle-cell7","Miracle in Cell No. 7",2019,"Drama","CATALOGUE"],["tr-burning-days","Burning Days",2022,"Thriller","CATALOGUE"],["tr-chokehold","Chokehold",2023,"Thriller","CATALOGUE"],["tr-wild-pear","The Wild Pear Tree",2018,"Drama","CATALOGUE"],["tr-once-anatolia","Once Upon a Time in Anatolia",2011,"Crime","CATALOGUE"],["tr-paper-lives","Paper Lives",2021,"Drama","CATALOGUE"],["tr-last-summer","Last Summer",2021,"Drama","CATALOGUE"],["tr-innocence","Innocence",1997,"Drama","CATALOGUE"]
   ])
 );
 
@@ -1034,61 +1066,77 @@ function ExplorerEmptyState({folder}:{folder:ExplorerFolderEntry|null}) {
   </div>;
 }
 
-const MOVIE_FILTERS=["Latest","All","Animation","Action","Comedy","Drama","Horror","Sci-Fi","Thriller","Malay","Indo","Korean"];
+const MOVIE_COUNTRIES=[
+  {key:"china",label:"China"},{key:"indonesia",label:"Indonesia"},{key:"south-korea",label:"South Korea"},
+  {key:"taiwan",label:"Taiwan"},{key:"vietnam",label:"Vietnam"},{key:"english",label:"English"},
+  {key:"italy",label:"Italy"},{key:"malaysia",label:"Malaysia"},{key:"thailand",label:"Thailand"},
+  {key:"india",label:"India"},{key:"japan",label:"Japan"},{key:"philippines",label:"Philippines"},{key:"turkey",label:"Turkey"}
+];
+const MOVIE_GENRES=["All Genres","Action","Adventure","Animation","Biography","Comedy","Crime","Drama","Fantasy","Horror","Mystery","Romance","Sci-Fi","Thriller","War"];
 function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}) {
   const [filter,setFilter]=useState("Latest");
+  const [genre,setGenre]=useState("All Genres");
   const [query,setQuery]=useState("");
-  const regionalIds:Record<string,string>={Malay:"movies-malay",Indo:"movies-indo",Korean:"movies-korean"};
+  const countryIds=MOVIE_COUNTRIES.map(country=>"movies-country-"+country.key);
   const entries=root.children.flatMap(collection=>{
     if(collection.kind!=="folder")return [];
     return collection.children.filter((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id.startsWith("movie-")).map(movie=>({movie,collectionId:collection.id}));
   });
-  const standard=entries.filter(entry=>!Object.values(regionalIds).includes(entry.collectionId));
-  const uniqueStandard=Array.from(new Map(standard.map(entry=>[entry.movie.name,entry])).values());
-  const q=query.trim().toLowerCase();
-  let visible=filter in regionalIds
-    ? entries.filter(entry=>entry.collectionId===regionalIds[filter])
-    : uniqueStandard;
-  if(["Animation","Action","Comedy","Drama","Horror","Sci-Fi","Thriller"].includes(filter)){
-    visible=visible.filter(entry=>entry.movie.description.toLowerCase().includes(filter.toLowerCase()));
+  const uniqueEntries=Array.from(new Map(entries.map(entry=>[entry.movie.id,entry])).values());
+  const countrySelected=MOVIE_COUNTRIES.find(country=>country.label===filter);
+  const latest=[...uniqueEntries].sort((a,b)=>yearOf(b.movie.name)-yearOf(a.movie.name));
+  function yearOf(name:string):number {const match=name.match(/\((\d{4})\)/);return match?Number(match[1]):0;}
+  function titleOf(name:string):string {return name.replace(/\s*\(\d{4}\)$/,"");}
+  function badgeOf(movie:ExplorerFolderEntry):string {
+    const parts=movie.description.split("·").map(part=>part.trim());
+    return parts[2]||"CATALOGUE";
   }
-  if(filter==="Latest") visible=visible.sort((a,b)=>Number((b.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)-Number((a.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)).slice(0,20);
-  if(q) visible=visible.filter(entry=>(entry.movie.name+" "+entry.movie.description).toLowerCase().includes(q));
-  const featured=visible[0]||uniqueStandard.slice().sort((a,b)=>Number((b.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)-Number((a.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0))[0];
-  const yearOf=(name:string)=>(name.match(/\((\d{4})\)/)||[])[1]||"—";
-  const titleOf=(name:string)=>name.replace(/\s*\(\d{4}\)$/,"");
-  const label=filter==="Latest"?"LATEST UPDATES":filter==="All"?"ALL MOVIES":filter.toUpperCase()+" COLLECTION";
+  function genreOf(movie:ExplorerFolderEntry):string {
+    const parts=movie.description.split("·").map(part=>part.trim());
+    return parts[1]||"Feature";
+  }
+  let visible=filter==="Latest"?latest.slice(0,30):filter==="All Titles"?uniqueEntries:countrySelected?uniqueEntries.filter(entry=>entry.collectionId==="movies-country-"+countrySelected.key):latest.slice(0,30);
+  if(genre!=="All Genres")visible=visible.filter(entry=>genreOf(entry.movie).toLowerCase().includes(genre.toLowerCase()));
+  const q=query.trim().toLowerCase();
+  if(q)visible=visible.filter(entry=>(entry.movie.name+" "+entry.movie.description).toLowerCase().includes(q));
+  const featured=visible[0]||latest[0];
+  const sectionLabel=filter==="Latest"?"LATEST UPDATES":filter==="All Titles"?"ALL MOVIES":filter.toUpperCase()+" COLLECTION";
   return <div className="movie-catalogue">
     <header className="movie-catalogue-head">
-      <div className="movie-catalogue-brand"><span><Film size={19}/></span><div><small>HEXRUT MEDIA LIBRARY</small><h2>Movies<span>.</span></h2></div></div>
-      <label className="movie-catalogue-search"><Search size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search movie title..." aria-label="Search movies"/></label>
-      <button className="movie-catalogue-back" type="button" onClick={onBack}><Home size={14}/> This PC</button>
+      <div className="movie-catalogue-brand"><span><Film size={21}/></span><div><small>HEXRUT MEDIA LIBRARY</small><h2>Movies<span>.</span></h2><em>COUNTRY COLLECTIONS · 13 REGIONS</em></div></div>
+      <label className="movie-catalogue-search"><Search size={17}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search title, year or genre..." aria-label="Search movies"/></label>
+      <button className="movie-catalogue-back" type="button" onClick={onBack}><Home size={15}/> This PC</button>
     </header>
-    <nav className="movie-catalogue-nav" aria-label="Movie categories">
-      {MOVIE_FILTERS.map(item=><button type="button" key={item} className={filter===item?"active":""} onClick={()=>setFilter(item)}>{item}</button>)}
-    </nav>
+    <div className="movie-catalogue-nav-wrap">
+      <span className="movie-nav-caption">BROWSE BY COUNTRY</span>
+      <nav className="movie-catalogue-nav" aria-label="Movie country categories">
+        <button type="button" className={filter==="Latest"?"active":""} onClick={()=>setFilter("Latest")}>Latest</button>
+        <button type="button" className={filter==="All Titles"?"active":""} onClick={()=>setFilter("All Titles")}>All Titles</button>
+        {MOVIE_COUNTRIES.map(country=><button type="button" key={country.key} className={filter===country.label?"active":""} onClick={()=>setFilter(country.label)}>{country.label}</button>)}
+      </nav>
+    </div>
+    <div className="movie-genre-bar"><span>GENRE</span><div>{MOVIE_GENRES.map(item=><button type="button" key={item} className={genre===item?"active":""} onClick={()=>setGenre(item)}>{item}</button>)}</div></div>
     {featured&&<section className="movie-feature">
-      <div className="movie-feature-copy"><span className="movie-feature-kicker"><i/> FEATURED IN THE LIBRARY</span><h3>{titleOf(featured.movie.name)}</h3><p>{yearOf(featured.movie.name)} · {featured.movie.description.split("·").slice(1,2).join("").trim()||"Movie"} · Catalogue entry</p><div className="movie-feature-tags"><span>FILM ARCHIVE</span><span>SUBTITLE METADATA</span><span>NO STREAM LINK</span></div><small>Browse the catalogue and its title metadata. Playback and file opening are disabled.</small></div>
-      <div className="movie-feature-art"><span>HEXRUT<br/>CINEMA</span><b>{titleOf(featured.movie.name)}</b><small>{yearOf(featured.movie.name)}</small><i>FEATURED TITLE</i></div>
+      <div className="movie-feature-copy"><span className="movie-feature-kicker"><i/> FEATURED IN THE LIBRARY</span><h3>{titleOf(featured.movie.name)}</h3><p>{yearOf(featured.movie.name)||"—"} · {genreOf(featured.movie)} · {badgeOf(featured.movie)}</p><div className="movie-feature-tags"><span>FILM ARCHIVE</span><span>COUNTRY INDEX</span><span>CATALOGUE ONLY</span></div><small>Movie titles are catalogue entries. Playback, downloads and file opening are not provided.</small></div>
+      <div className="movie-feature-art"><span>HEXRUT<br/>CINEMA</span><b>{titleOf(featured.movie.name)}</b><small>{yearOf(featured.movie.name)||"—"}</small><i>{countrySelected?.label.toUpperCase()||"FEATURED TITLE"}</i></div>
     </section>}
     <div className="movie-catalogue-section">
-      <div className="movie-catalogue-section-title"><div><span>{label}</span><h3>{filter==="Latest"?"Recently added titles":filter==="All"?"Browse the collection":filter+" titles"}</h3></div><b>{visible.length} TITLES</b></div>
+      <div className="movie-catalogue-section-title"><div><span>{sectionLabel}</span><h3>{filter==="Latest"?"Recently added titles":filter==="All Titles"?"Browse all movie titles":filter+" movies"}{genre!=="All Genres"?" · "+genre:""}</h3></div><b>{visible.length} TITLES</b></div>
       {visible.length?<div className="movie-catalogue-grid">
         {visible.map((entry,index)=><article className="movie-catalogue-card" key={entry.movie.id}>
           <div className={"movie-catalogue-poster poster-tone-"+(index%8)}>
             <span className="movie-poster-mark">HEX / FILM ARCHIVE</span>
             <b>{titleOf(entry.movie.name)}</b>
-            <small>{yearOf(entry.movie.name)}</small>
-            <i>{regionalIds[filter]?"MALAYSUB":"CATALOGUE"}</i>
+            <small>{yearOf(entry.movie.name)||"—"}</small>
+            <i>{badgeOf(entry.movie)}</i>
           </div>
-          <div className="movie-catalogue-meta"><strong>{titleOf(entry.movie.name)}</strong><span>{yearOf(entry.movie.name)} <i>·</i> {entry.movie.description.split("·").slice(1,2).join("").trim()||"Feature film"}</span></div>
+          <div className="movie-catalogue-meta"><strong>{titleOf(entry.movie.name)}</strong><span>{yearOf(entry.movie.name)||"—"} <i>·</i> {genreOf(entry.movie)}</span></div>
         </article>)}
-      </div>:<div className="movie-catalogue-empty"><Search size={22}/><strong>No matching titles</strong><span>Try a different title or category. This is a catalogue-only view.</span></div>}
+      </div>:<div className="movie-catalogue-empty"><Search size={24}/><strong>No matching titles</strong><span>Change the country, genre or search text to view another collection.</span></div>}
     </div>
-    <footer className="movie-catalogue-foot"><span><Film size={13}/> {entries.length} catalogue entries including regional shelves</span><span><ShieldCheck size={13}/> FILE PREVIEW & PLAYBACK DISABLED</span></footer>
+    <footer className="movie-catalogue-foot"><span><Film size={15}/> {uniqueEntries.length} catalogue entries · 13 country groups</span><span><ShieldCheck size={15}/> FILE PREVIEW & PLAYBACK DISABLED</span></footer>
   </div>;
 }
-
 function FileExplorer(){
   const [path,setPath]=useState<string[]>([]);
   const [query,setQuery]=useState("");
