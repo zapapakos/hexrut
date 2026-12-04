@@ -123,9 +123,6 @@ export default function ServerMonitorWidget({onOpen}:{onOpen:()=>void}) {
       <div><span><Droplets size={15}/> AIO pump</span><strong>{metrics.pumpRPM.toLocaleString()} RPM</strong></div>
       <div><span><ArrowDownUp size={15}/> Network down / up</span><strong>{metrics.down}/{metrics.up} Mbps</strong></div>
       <div><span><Radio size={15}/> Telemetry engine</span><strong className="server-side-ready">ACTIVE</strong></div>
-    </div>
-
-    <div className="server-side-disclaimer">DEMO PROFILE · LIVE-STYLE VALUES ARE FOR PRESENTATION ONLY, NOT READ FROM A PHYSICAL PC.</div>
-    <button className="server-side-open" onClick={onOpen}>Open full monitor <span>↗</span></button>
+    </div><button className="server-side-open" onClick={onOpen}>Open full monitor <span>↗</span></button>
   </aside>;
 }
