@@ -16,7 +16,6 @@ const apps = [
   { id: "profile", name: "My Profile", desc: "Personal profile and social links", category: "Portfolio", Icon: UserRound, accent: "blue" },
   { id: "experience", name: "Experience", desc: "Journey, skills and milestones", category: "Portfolio", Icon: BriefcaseBusiness, accent: "cyan" },
   { id: "contact", name: "Contact", desc: "Get in touch", category: "Portfolio", Icon: Mail, accent: "emerald" },
-  { id: "url-scanner", name: "VirusTotal URL Scanner", desc: "Check website links with VirusTotal", category: "Security", Icon: ShieldCheck, accent: "red" },
   { id: "files", name: "File Explorer", desc: "Browse your digital files", category: "Personal", Icon: Folder, accent: "amber" },
   { id: "notes", name: "Notes", desc: "A space for thoughts", category: "Personal", Icon: Command, accent: "orange" },
   { id: "gallery", name: "Gallery", desc: "Photos and collections", category: "Personal", Icon: ImageIcon, accent: "pink" },
@@ -395,7 +394,7 @@ export default function Desktop() {
         <section className="app-launcher">
           <div className="launcher-header"><div><span className="eyebrow">hexrut OS</span><h2>Application Library</h2></div><button className="launcher-close" onClick={() => setLauncher(false)} aria-label="Close launcher"><X size={18} /></button></div>
           <div className="launcher-search"><Search size={17} /><input autoFocus placeholder="Search apps and tools..." value={query} onChange={event => setQuery(event.target.value)} /><kbd>ESC</kbd></div>
-          {(["Portfolio", "Personal", "Security", "Community", "System", "Admin"] as const).map(category => {
+          {(["Portfolio", "Personal", "Community", "System", "Admin"] as const).map(category => {
             const entries = filtered.filter(app => app.category === category);
             if (!entries.length) return null;
             return <div className="launcher-group" key={category}><div className="launcher-group-title">{category}</div><div className="launcher-grid">
