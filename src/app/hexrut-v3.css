@@ -1204,3 +1204,63 @@ button{cursor:pointer}
   .welcome-panel{min-height:230px}
   .bottom-area{bottom:7px}
 }
+
+
+/* Prevent right-side hardware identity and content rows from collapsing */
+.server-side-panel{
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  align-items:stretch;
+}
+.server-side-panel>*{
+  flex-shrink:0;
+}
+.server-side-head{
+  flex:0 0 auto;
+  min-height:42px;
+}
+.server-rig-identity{
+  box-sizing:border-box;
+  flex:0 0 auto;
+  min-height:84px;
+  padding:11px 12px;
+  align-items:center;
+}
+.server-rig-visual{
+  flex:0 0 55px;
+  width:55px;
+  min-width:55px;
+  height:59px;
+  min-height:59px;
+}
+.server-rig-copy{
+  flex:1 1 auto;
+  min-width:0;
+  justify-content:center;
+}
+.server-rig-copy strong,
+.server-rig-copy small{
+  display:block;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.server-side-status,
+.server-side-section-label,
+.server-side-metrics,
+.server-side-chart-wrap,
+.server-hardware-list,
+.server-side-readings,
+.server-side-open{
+  flex-shrink:0;
+}
+.server-hardware-row{
+  flex-shrink:0;
+  min-height:54px;
+}
+@media(max-width:1200px) and (min-width:761px){
+  .server-rig-identity{min-height:80px;padding:9px}
+  .server-rig-visual{width:50px;min-width:50px;flex-basis:50px;height:54px;min-height:54px}
+  .server-rig-copy strong{font-size:11px !important}
+  .server-rig-copy small{font-size:7px !important;line-height:1.4}
+}
