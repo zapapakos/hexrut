@@ -2642,3 +2642,45 @@ button{cursor:pointer}
   .movie-feature-copy>small{display:none}
   .movie-catalogue-back{font-size:8px;padding:0 7px}
 }
+
+
+/* Final desktop dashboard alignment:
+   stretch the two hardware cards inside the hero's padded content box,
+   instead of letting 100%-height children run into the hero's bottom edge. */
+@media(min-width:1201px){
+  .welcome-panel{
+    align-items:stretch !important;
+  }
+  .welcome-visual.home-server-visual{
+    height:auto !important;
+    min-height:0 !important;
+    align-self:stretch !important;
+    overflow:visible;
+  }
+  .home-server-panels{
+    height:100% !important;
+    min-height:0 !important;
+    align-items:stretch !important;
+  }
+  .home-server-card,
+  .home-thermal-card{
+    box-sizing:border-box !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+    align-self:stretch !important;
+    margin-block:0 !important;
+  }
+  .desktop-main{
+    min-height:0 !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(217,165,88,.35) transparent;
+  }
+  .desktop-main::-webkit-scrollbar{width:6px;height:6px}
+  .desktop-main::-webkit-scrollbar-thumb{
+    border-radius:8px;
+    background:rgba(217,165,88,.3);
+  }
+}
