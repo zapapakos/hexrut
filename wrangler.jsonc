@@ -23,10 +23,8 @@
     {
       "binding": "DB",
       "database_name": "hexrut-db",
-      "database_id": "5987048a-2fdf-4856-ac1b-130f857cf84f"
+      "database_id": "5987048a-2fdf-4856-ac1b-130f857cf84f",
+      "migrations_dir": "migrations"
     }
-  ],
-  "migrations": {
-    "dir": "migrations"
-  }
+  ]
 }
