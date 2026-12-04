@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
@@ -21,13 +21,15 @@ function PanelTitle({eyebrow,title,description}:{eyebrow:string;title:string;des
 }
 
 function ServerMonitor() {
+  const cpuRef=useRef(23);
   const [metrics,setMetrics] = useState({cpu:23,ram:48,ssd:61,gpu:17,temp:42,download:38,upload:12,requests:1248,latency:28});
-  const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,metrics.cpu]);
+  const [series,setSeries] = useState<number[]>([22,29,24,38,31,28,41,34,23,29,23]);
   useEffect(()=>{
     const id=window.setInterval(()=>{
+      const cpu=Math.max(4,Math.min(88,cpuRef.current+Math.round(Math.random()*16-8)));
+      cpuRef.current=cpu;
+      setSeries(oldSeries=>[...oldSeries.slice(-20),cpu]);
       setMetrics(old=>{
-        const cpu=Math.max(4,Math.min(88,old.cpu+Math.round(Math.random()*16-8)));
-        setSeries(oldSeries=>[...oldSeries.slice(-20),cpu]);
         return {
           cpu,ram:Math.max(32,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
           ssd:old.ssd,gpu:Math.max(3,Math.min(75,old.gpu+Math.round(Math.random()*14-7))),
