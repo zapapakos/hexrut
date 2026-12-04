@@ -196,13 +196,13 @@ Do not put administrator credentials, password hashes, signing secrets, database
 
 ## 6. Database and stored data
 
-PostgreSQL is used for persistent application data. When a valid DATABASE_URL is available, the application creates the required tables automatically when the database is first accessed.
+Cloudflare D1 is used for persistent application data. The Worker reads the database through the OpenNext binding named `DB`. The database schema is versioned with SQL migrations in `migrations/`.
 
 | Table | Purpose |
 |---|---|
 | hexrut_guestbook | Guestbook names, messages, moderation status and submission timestamps. |
-| hexrut_visitor_logs | Visitor identifier, IP address, browser user-agent, device category, country when supplied by the hosting platform, page path, referrer and timestamp. |
-| hexrut_site_content | JSON content used by supported profile, theme and media settings. |
+| hexrut_visitor_logs | Visitor identifier, IP address, browser user-agent, device category, country when supplied by Cloudflare, page path, referrer and timestamp. |
+| hexrut_site_content | JSON text used by supported profile, theme and media settings. |
 
 ### Guestbook workflow
 
@@ -214,11 +214,9 @@ PostgreSQL is used for persistent application data. When a valid DATABASE_URL is
 
 ### Visitor log retention and privacy
 
-When visitor logging is enabled and database storage is configured, the server can record basic visit information for site operations and traffic review. Visitor records are restricted to the administrator area and are automatically removed after 90 days. An administrator can also clear the stored visitor log manually.
+When visitor logging is enabled and D1 is configured, the server can record basic visit information for site operations and traffic review. Visitor records are restricted to the administrator area and are automatically removed after 90 days. An administrator can also clear the stored visitor log manually.
 
 Visitor IP addresses and related visit information are personal data. Publish the Privacy Notice, explain the purpose of collection, restrict database access, and review the privacy requirements that apply to the site before enabling logging publicly.
-
----
 
 ## 7. Technology stack
 
@@ -230,7 +228,7 @@ Visitor IP addresses and related visit information are personal data. Publish th
 | Custom CSS | Desktop layout, gradients, panels, windows, responsive styling and visual states |
 | Tailwind CSS | Available styling dependency and project configuration |
 | Lucide React | Interface icons |
-| PostgreSQL | Persistent Guestbook, visitor and site-content storage |
+| Cloudflare D1 | Persistent Guestbook, visitor and site-content storage |
 | Node.js | Development and server runtime |
 
 ---
@@ -239,10 +237,10 @@ Visitor IP addresses and related visit information are personal data. Publish th
 
 - Node.js 20 or newer.
 - npm.
-- PostgreSQL for persistent Guestbook, visitor logs and site content.
+- A Cloudflare D1 database bound to the Worker as `DB` for persistent Guestbook, visitor logs and site content.
 - Environment variables for Admin authentication.
 
-The desktop can be explored without a configured database, but database-backed features will remain unavailable until PostgreSQL is connected.
+The desktop can be explored without a configured D1 database, but database-backed features will remain unavailable until the `DB` binding is created and the migrations are applied.
 
 ---
 
@@ -254,14 +252,15 @@ Clone the repository and install dependencies:
     cd hexrut
     npm install
 
-Create a local environment file named **.env.local** in the project root. Do not commit this file.
+Create a local **.dev.vars** file for Worker runtime secrets when testing with Wrangler. Do not commit it.
 
 Example configuration:
 
-    DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
     HEXRUT_ADMIN_USERNAME=your-admin-username
     HEXRUT_ADMIN_PASSWORD_HASH=generated-salt-and-hash
     HEXRUT_SESSION_SECRET=your-long-random-secret
+
+The D1 binding is configured in `wrangler.jsonc`; it does not use a PostgreSQL connection string.
 
 Generate an Admin password hash. Use a password of at least 12 characters:
 
@@ -285,7 +284,7 @@ For a production build check:
 
     npm run build
 
-When environment variables are changed in GitHub Codespaces or another hosting environment, restart the development server or deployment so the new values are loaded.
+When secrets or bindings are changed in Cloudflare, redeploy or restart the local Wrangler preview so the new values are loaded.
 
 ---
 
@@ -322,7 +321,7 @@ Administrative API routes require a valid Admin session.
 
 - Keep .env.local out of Git. The repository ignore rules exclude local environment files.
 - Use a unique, strong Admin password and a long random session secret.
-- Keep DATABASE_URL and all credentials on the server only.
+- Keep Admin credentials and session secrets on the server only. D1 is accessed through the Worker binding named `DB`.
 - Do not store passwords, API keys, private keys or recovery codes in Notes, Gallery entries, sample files or public site content.
 - Visitor logging stores personal data when enabled. Keep the Privacy Notice accessible and limit access to visitor records.
 - Visitor log retention is configured for 90 days.
@@ -342,7 +341,7 @@ Administrative API routes require a valid Admin session.
 | src/components/desktop/TelemetryContext.tsx | Browser-side simulated telemetry state and updates. |
 | src/components/desktop/hardwareProfile.ts | Single reference list for the nine configured hardware components. |
 | src/app/hexrut-v3.css | Main HEXRUT OS desktop styling. |
-| src/lib/db.ts | PostgreSQL connection and table initialization. |
+| src/lib/db.ts | Cloudflare D1 binding adapter. |
 | src/lib/admin-auth.ts | Admin password verification and signed session handling. |
 | src/app/api/ | Server API routes. |
 | scripts/hash-admin-password.mjs | Generates a salted Admin password hash. |
@@ -379,60 +378,65 @@ The VirusTotal URL Scanner integration was cancelled and is not part of the curr
 
 ## 15. Cloudflare Workers deployment
 
-The Build 03.0 branch is prepared to run on **Cloudflare Workers** using the OpenNext adapter for the existing Next.js 15 application.
+The Build 03.0 branch runs on **Cloudflare Workers** using the OpenNext adapter for the existing Next.js 15 application.
 
 ### Cloudflare configuration included
 
 - `wrangler.jsonc` — Worker name, entry point, compatibility settings, static asset binding and observability.
 - `open-next.config.ts` — OpenNext Cloudflare adapter configuration.
 - `@opennextjs/cloudflare` — adapts the Next.js build for the Workers runtime.
-- `wrangler` — Cloudflare development, preview and deployment CLI.
-- `cf:build`, `cf:preview`, `cf:deploy`, `cf:upload` and `cf:typegen` package scripts.
+- `wrangler` — Cloudflare development, preview, D1 and deployment CLI.
+- `cf:build`, `cf:preview`, `cf:deploy`, `cf:upload`, `d1:create` and D1 migration scripts.
 - GitHub Actions runs both the standard Next.js build and the OpenNext Cloudflare build.
 
-The Worker name in the Cloudflare dashboard must match the Wrangler configuration: **server**. The `workers.dev` URL will use this Worker name.
+The Worker name is **server**. The `workers.dev` URL uses this Worker name.
 
-### Import the GitHub repository in Cloudflare
+### D1 database setup
 
-1. Open **Workers & Pages** in the Cloudflare dashboard.
-2. Select **Create application**, then choose the GitHub repository import option.
-3. Connect or authorise the GitHub account if requested.
-4. Select repository `zapapakos/hexrut`.
-5. Select branch `feat/hexrut-os-desktop-rebuild` for the initial deployment. Do not select `main` while the Build 03.0 changes remain on the feature branch.
-6. Set the Worker name to `server` if Cloudflare asks for a project name.
-7. Use the project root directory.
-8. Set the build command to:
+The production database is Cloudflare D1, accessed through the OpenNext Worker binding `DB`. No PostgreSQL server, connection string or Hyperdrive resource is required.
 
-       npx @opennextjs/cloudflare build
+1. Open the project in GitHub Codespaces and enter the repository root.
+2. Authenticate Wrangler:
 
-9. Set the deploy command to:
+       npx wrangler login
 
-       npx @opennextjs/cloudflare deploy
+3. Create the D1 database in Asia-Pacific and let Wrangler add the binding to `wrangler.jsonc`:
 
-10. Save and deploy. Cloudflare should build the branch and provide a `workers.dev` address when deployment succeeds.
+       npm run d1:create
 
-### Runtime settings still required
+   The D1 database name is `hexrut-db` and the binding name is `DB`. The command writes the real database ID into `wrangler.jsonc`.
 
-The first deployment can be used to check whether the HEXRUT desktop itself loads. Database-backed and authenticated functions need their runtime settings before they can work:
+4. Apply the schema to the remote database:
+
+       npm run d1:migrate:remote
+
+5. Commit and push the updated Wrangler configuration so Cloudflare Workers Builds deploys the D1 binding:
+
+       git add wrangler.jsonc
+       git commit -m "Connect Cloudflare D1 database"
+       git push origin feat/hexrut-os-desktop-rebuild
+
+The versioned initial schema is `migrations/0001_initial_schema.sql`. It creates `hexrut_guestbook`, `hexrut_visitor_logs` and `hexrut_site_content`.
+
+### Admin secrets
+
+Set the following as **Worker secrets** in Cloudflare → Workers & Pages → server → Settings → Variables and Secrets:
 
 - `HEXRUT_ADMIN_USERNAME`
 - `HEXRUT_ADMIN_PASSWORD_HASH`
 - `HEXRUT_SESSION_SECRET`
-- A PostgreSQL connection through Cloudflare Hyperdrive (or another supported database integration).
 
-Do not commit these values to GitHub. Add credentials as Cloudflare Worker secrets or environment variables in the Worker settings.
+Generate the password hash with:
 
-**Admin Login:** without the three Admin secrets, the login API intentionally responds with a configuration error (HTTP 503).
+    node scripts/hash-admin-password.mjs 'your-long-unique-password'
 
-**Guestbook:** without a reachable PostgreSQL database, reading and submitting messages will return a storage/database error. Guestbook entries require persistent storage; the moderation flow itself remains pending → approved/rejected.
+Generate the session signing secret with:
 
-### PostgreSQL and Hyperdrive
+    node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 
-The current application data layer is PostgreSQL using `pg`. Cloudflare Hyperdrive supports node-postgres, but its documented minimum driver version is `pg@8.16.3`; the Cloudflare-ready branch uses that minimum. A Hyperdrive resource and its Worker binding still need to be created and connected before Guestbook and Admin data operations can be tested successfully.
+Do not commit real secret values. Runtime secrets must be configured in Cloudflare.
 
 ### Local Cloudflare commands
-
-Run these commands from the repository root after installing dependencies:
 
     npm install
     npm run cf:build
@@ -442,15 +446,12 @@ Deploy directly from an authenticated local environment only when intended:
 
     npm run cf:deploy
 
-Workers Builds is the recommended route for Git-based deployments because Cloudflare can build and deploy every push to the selected branch.
+Workers Builds is the recommended route for Git-based deployments.
 
 ### Deployment troubleshooting
 
-- **Worker name mismatch:** confirm Cloudflare Worker name and `wrangler.jsonc` both use `server`.
-- **Build command error:** confirm dependencies install and the Build command is `npx @opennextjs/cloudflare build`.
-- **Deploy command error:** confirm the Deploy command is `npx @opennextjs/cloudflare deploy`.
-- **Admin login returns 503:** add all three Admin secrets and redeploy/retry the request.
-- **Guestbook returns 503:** configure PostgreSQL and Cloudflare Hyperdrive, then connect the Hyperdrive binding before testing the database routes.
-- **Blank page or 404:** check the Worker deployment logs and confirm the generated entry point is `.open-next/worker.js`.
+- **Admin login returns 503:** add all three Admin secrets to the Worker and deploy again.
+- **Guestbook returns 503:** confirm the D1 binding is named `DB`, its database ID is present in `wrangler.jsonc`, and `npm run d1:migrate:remote` completed successfully.
+- **Admin content or visitor logs return 503:** check the same D1 binding and migration.
+- **Blank page or 404:** check Worker deployment logs and confirm the generated entry point is `.open-next/worker.js`.
 
-The first Cloudflare deployment is intended as a deployment smoke test. Authentication, persistent Guestbook storage, visitor logs and admin content editing must each be tested again after their required secrets and database bindings are connected.
