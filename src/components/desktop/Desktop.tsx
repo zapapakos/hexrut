@@ -312,9 +312,9 @@ export default function Desktop() {
         <div className="desktop-main">
           <div className="welcome-panel">
             <div className="welcome-copy">
-              <span className="eyebrow"><Sparkles size={13} /> YOUR DIGITAL ENVIRONMENT</span>
-              <h1>Your digital space.<br /><span>Made for what matters.</span></h1>
-              <p>Everything you need in one place — your applications, tools and personal workspace, designed around the way you work.</p>
+              <span className="eyebrow"><Sparkles size={13} /> QUIETLY, IN MY OWN WAY</span>
+              <h1>Just an ordinary human.<br /><span>Moving quietly.<br />Growing silently.</span></h1>
+              <p>No need for attention. No need to be extraordinary. Just a simple person with ideas, dreams and a journey of his own — learning, creating and moving forward, one step at a time.</p>
             </div>
             <div className="welcome-visual home-server-visual">
               <HomeServerShowcase/>
