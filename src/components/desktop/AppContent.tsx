@@ -23,6 +23,21 @@ type ExplorerFolderEntry = {kind:"folder";id:string;name:string;description:stri
 type ExplorerEntry = ExplorerFileEntry | ExplorerFolderEntry;
 const explorerFile=(id:string,name:string,detail:string):ExplorerFileEntry=>({kind:"file",id,name,detail});
 const explorerFolder=(id:string,name:string,description:string,children:ExplorerEntry[]):ExplorerFolderEntry=>({kind:"folder",id,name,description,children});
+type MovieRecord={id:string;title:string;year:number;genre:string};
+const movieFolder=(m:MovieRecord):ExplorerFolderEntry=>explorerFolder("movie-"+m.id,m.title+" ("+m.year+")",m.year+" · "+m.genre+" · movie catalogue",[
+  explorerFile("movie-"+m.id+"-video",m.title+" ("+m.year+").mkv","Video catalogue entry · media file not included"),
+  explorerFile("movie-"+m.id+"-poster",m.title+" ("+m.year+")_poster.jpg","Poster listing · image file not included"),
+  explorerFile("movie-"+m.id+"-info","movie-info.nfo","Movie information listing"),
+  explorerFolder("movie-"+m.id+"-subtitles","Subtitles","Subtitle tracks listed by language",[
+    explorerFile("movie-"+m.id+"-en",m.title+" ("+m.year+").en.srt","English subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-ms",m.title+" ("+m.year+").ms.srt","Malay subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-id",m.title+" ("+m.year+").id.srt","Indonesian subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-zh",m.title+" ("+m.year+").zh.srt","Chinese subtitles · SRT"),
+    explorerFile("movie-"+m.id+"-ass",m.title+" ("+m.year+").en.ass","Styled English subtitles · ASS")
+  ])
+]);
+const movieCollection=(id:string,name:string,description:string,rows:[string,string,number,string][]):ExplorerFolderEntry=>
+  explorerFolder(id,name,description,rows.map(([movieId,title,year,genre])=>movieFolder({id:movieId,title,year,genre})));
 const explorerTree:ExplorerEntry[]=[
   explorerFolder("games","Games","A curated game catalogue from classic eras to 2026",[
     explorerFolder("games-classic","Classics & Arcade","1970s–1999 · arcade, computer and console classics",[
@@ -338,6 +353,20 @@ const explorerTree:ExplorerEntry[]=[
           explorerFile("ro3-combat","RO3_Combat_System_Notes.txt","Combat and progression reference · listing only")
         ])
       ])
+    ])
+  ]),
+  explorerFolder("movies","Movies","Movie archive · classics, popular films and recent cinema",[
+    movieCollection("movies-classics","Classics · 1920–1999","Classic cinema and landmark films",[
+      ["metropolis","Metropolis",1927,"Sci-Fi"],["casablanca","Casablanca",1942,"Romance · Drama"],["wonderful-life","It's a Wonderful Life",1946,"Drama"],["bicycle-thieves","Bicycle Thieves",1948,"Drama"],["sunset-blvd","Sunset Boulevard",1950,"Drama · Noir"],["singin-rain","Singin' in the Rain",1952,"Musical"],["seven-samurai","Seven Samurai",1954,"Action · Drama"],["12-angry-men","12 Angry Men",1957,"Drama"],["vertigo","Vertigo",1958,"Mystery"],["psycho","Psycho",1960,"Horror"],["lawrence-arabia","Lawrence of Arabia",1962,"Adventure"],["good-bad-ugly","The Good, the Bad and the Ugly",1966,"Western"],["2001-space","2001: A Space Odyssey",1968,"Sci-Fi"],["godfather","The Godfather",1972,"Crime · Drama"],["jaws","Jaws",1975,"Thriller"],["star-wars","Star Wars: A New Hope",1977,"Sci-Fi"],["alien","Alien",1979,"Sci-Fi · Horror"],["shining","The Shining",1980,"Horror"],["blade-runner","Blade Runner",1982,"Sci-Fi"],["back-future","Back to the Future",1985,"Sci-Fi · Comedy"],["die-hard","Die Hard",1988,"Action"],["goodfellas","Goodfellas",1990,"Crime"],["terminator2","Terminator 2: Judgment Day",1991,"Sci-Fi · Action"],["jurassic-park","Jurassic Park",1993,"Adventure"],["shawshank","The Shawshank Redemption",1994,"Drama"],["pulp-fiction","Pulp Fiction",1994,"Crime"],["matrix","The Matrix",1999,"Sci-Fi · Action"]
+    ]),
+    movieCollection("movies-2000s","2000–2009","Blockbusters, animation, action and award-winning films",[
+      ["gladiator","Gladiator",2000,"Action · Drama"],["memento","Memento",2000,"Mystery"],["lotr-fellowship","The Lord of the Rings: The Fellowship of the Ring",2001,"Fantasy"],["harry-potter-1","Harry Potter and the Philosopher's Stone",2001,"Fantasy"],["city-of-god","City of God",2002,"Crime"],["finding-nemo","Finding Nemo",2003,"Animation"],["lotr-return","The Lord of the Rings: The Return of the King",2003,"Fantasy"],["eternal-sunshine","Eternal Sunshine of the Spotless Mind",2004,"Romance · Sci-Fi"],["batman-begins","Batman Begins",2005,"Action"],["prestige","The Prestige",2006,"Mystery"],["departed","The Departed",2006,"Crime"],["ratatouille","Ratatouille",2007,"Animation"],["no-country","No Country for Old Men",2007,"Crime"],["dark-knight","The Dark Knight",2008,"Superhero"],["wall-e","WALL·E",2008,"Animation"],["slumdog","Slumdog Millionaire",2008,"Drama"],["avatar","Avatar",2009,"Sci-Fi"],["up","Up",2009,"Animation"]
+    ]),
+    movieCollection("movies-2010s","2010–2019","Modern cinema, global hits and popular franchises",[
+      ["inception","Inception",2010,"Sci-Fi"],["social-network","The Social Network",2010,"Drama"],["intouchables","The Intouchables",2011,"Comedy · Drama"],["avengers","The Avengers",2012,"Superhero"],["interstellar","Interstellar",2014,"Sci-Fi"],["whiplash","Whiplash",2014,"Drama · Music"],["mad-max","Mad Max: Fury Road",2015,"Action"],["inside-out","Inside Out",2015,"Animation"],["arrival","Arrival",2016,"Sci-Fi"],["la-la-land","La La Land",2016,"Musical"],["your-name","Your Name",2016,"Anime · Romance"],["dunkirk","Dunkirk",2017,"War"],["get-out","Get Out",2017,"Horror"],["coco","Coco",2017,"Animation"],["spiderverse","Spider-Man: Into the Spider-Verse",2018,"Animation"],["green-book","Green Book",2018,"Drama"],["parasite","Parasite",2019,"Thriller"],["joker","Joker",2019,"Crime · Drama"],["endgame","Avengers: Endgame",2019,"Superhero"]
+    ]),
+    movieCollection("movies-2020s","2020–2026","Recent releases and upcoming cinema selections",[
+      ["tenet","Tenet",2020,"Sci-Fi"],["soul","Soul",2020,"Animation"],["dune","Dune",2021,"Sci-Fi"],["spider-no-way","Spider-Man: No Way Home",2021,"Superhero"],["everything-everywhere","Everything Everywhere All at Once",2022,"Sci-Fi · Comedy"],["top-gun","Top Gun: Maverick",2022,"Action"],["the-batman","The Batman",2022,"Crime"],["puss-boots","Puss in Boots: The Last Wish",2022,"Animation"],["oppenheimer","Oppenheimer",2023,"Biography"],["barbie","Barbie",2023,"Comedy"],["spiderverse2","Spider-Man: Across the Spider-Verse",2023,"Animation"],["godzilla-minus-one","Godzilla Minus One",2023,"Sci-Fi"],["dune2","Dune: Part Two",2024,"Sci-Fi"],["inside-out2","Inside Out 2",2024,"Animation"],["deadpool-wolverine","Deadpool & Wolverine",2024,"Superhero"],["wild-robot","The Wild Robot",2024,"Animation"],["minecraft-movie","A Minecraft Movie",2025,"Adventure"],["superman-2025","Superman",2025,"Superhero"],["zootopia2","Zootopia 2",2025,"Animation"],["avatar-fire-ash","Avatar: Fire and Ash",2025,"Sci-Fi"],["project-hail-mary","Project Hail Mary",2026,"Sci-Fi"],["super-mario-galaxy","The Super Mario Galaxy Movie",2026,"Animation"],["toy-story5","Toy Story 5",2026,"Animation"],["avengers-doomsday","Avengers: Doomsday",2026,"Superhero"]
     ])
   ]),
   explorerFolder("hacking","Hacking","Cybersecurity references and ethical practice only", [
@@ -884,7 +913,7 @@ function ServerMonitor() {
   return <div className="monitor-page">
     <div className="monitor-banner"><div><h3>System telemetry</h3><p>Hardware performance overview and environment readings</p></div><div className="monitor-banner-icon"><Activity size={28}/></div></div>
     <section className="monitor-hardware-card">
-      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>hexrut RIG</h3></div><b>SHOWCASE BUILD</b></div>
+      <div className="monitor-hardware-heading"><div><span>HARDWARE PROFILE</span><h3>PC Cap Ayam Sahaja</h3></div><b>SHOWCASE BUILD</b></div>
       <div className="monitor-hardware-grid">{hardware.map(part=>{const Icon=part.icon;return <div className="monitor-hardware-item" key={part.label}><span><Icon size={16}/></span><div><small>{part.label}</small><strong>{part.value}</strong><em>{part.detail}</em></div></div>;})}</div>
     </section>
     <div className="metric-grid">{cards.map(c=>{const Icon=c.icon;return <div className="metric-card" key={c.label}><div className="metric-top"><span>{c.label}</span><Icon size={16}/></div><div className="metric-value">{c.value}<small>{c.unit}</small></div><div className="metric-track"><span style={{width:c.value+"%"}}/></div></div>;})}</div>
