@@ -1500,7 +1500,7 @@ const sourceLanguageTracks:SourceLanguageTrack[]=[
       {name:"src",description:"Native application entry point and implementation units",files:[["main.cpp","Application entry point"],["Application.cpp","Application lifecycle implementation"],["WindowManager.cpp","Native window management"],["TelemetryCollector.cpp","Hardware metrics collection interface"]]},
       {name:"include",description:"Public headers, interfaces and shared data models",files:[["Application.hpp","Application interface"],["WindowManager.hpp","Window management declarations"],["TelemetryCollector.hpp","Telemetry collector interface"],["SystemSnapshot.hpp","Typed system snapshot structure"]]},
       {name:"tests",description:"Unit tests, fixture data and native integration tests",files:[["ApplicationTests.cpp","Application lifecycle tests"],["WindowManagerTests.cpp","Window behaviour tests"],["TelemetryTests.cpp","Telemetry mapping tests"],["TestFixtures.hpp","Reusable native test fixtures"]]},
-      {name:"cmake · config · docs",description:"Compiler settings, formatter rules, CI and technical notes",files:[["toolchain.cmake","Compiler and target toolchain"],[".clang-format","C++ formatting policy"],[".github/workflows/cpp-ci.yml","Build and test CI workflow"],["docs/ARCHITECTURE.md","Native module architecture"]}
+      {name:"cmake · config · docs",description:"Compiler settings, formatter rules, CI and technical notes",files:[["toolchain.cmake","Compiler and target toolchain"],[".clang-format","C++ formatting policy"],[".github/workflows/cpp-ci.yml","Build and test CI workflow"],["docs/ARCHITECTURE.md","Native module architecture"]]}
     ]
   },
   {
