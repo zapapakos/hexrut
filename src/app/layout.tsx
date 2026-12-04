@@ -3,7 +3,7 @@ import "./globals.css";
 import VisitorTracker from "@/components/VisitorTracker";
 
 export const metadata: Metadata = {
-  title: "HEXRUT OS — Your Personal Digital Space",
+  title: "hexrut OS — Your Personal Digital Space",
   description: "A colorful personal digital workspace by HEXRUT."
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#080b12" };
