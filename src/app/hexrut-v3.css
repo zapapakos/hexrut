@@ -1266,6 +1266,119 @@ button{cursor:pointer}
 }
 
 
+
+/* Server Monitor right rail — fit the complete hardware profile without scrolling */
+.server-side-panel.server-hardware-showcase{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:14px 13px 12px;
+  overflow:hidden !important;
+  overscroll-behavior:contain;
+}
+.server-side-panel.server-hardware-showcase>*{flex-shrink:0}
+.server-hardware-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:30px;
+}
+.server-hardware-heading>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.server-hardware-heading .eyebrow{font-size:7px;letter-spacing:1.2px}
+.server-hardware-heading h2{margin:0;color:#f4eee8;font:800 13px/1.15 Manrope,sans-serif}
+.server-hardware-online{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  padding:5px 7px;border:1px solid rgba(105,215,166,.22);border-radius:99px;
+  background:rgba(48,166,119,.08);color:#8ce2b8;font-size:6px;font-weight:900;letter-spacing:.65px
+}
+.server-hardware-online i{width:5px;height:5px;border-radius:50%;background:#62dfa6;box-shadow:0 0 7px rgba(98,223,166,.55)}
+.server-hardware-showcase .server-rig-identity{
+  box-sizing:border-box;flex:0 0 auto;min-height:60px;padding:7px 9px;gap:9px
+}
+.server-hardware-showcase .server-rig-visual{
+  flex:0 0 43px;width:43px;min-width:43px;height:45px;min-height:45px
+}
+.server-hardware-showcase .server-rig-copy{min-width:0;gap:3px}
+.server-hardware-showcase .server-rig-copy strong{font-size:10px !important;line-height:1.2}
+.server-hardware-showcase .server-rig-copy small{font-size:6px !important;line-height:1.25;letter-spacing:.55px}
+.server-hardware-showcase .server-hardware-list{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(8,minmax(0,1fr));
+  flex:1 1 auto;
+  min-height:0;
+  gap:0;
+  padding:3px 9px;
+  overflow:hidden;
+  border:1px solid rgba(229,168,78,.28);
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(38,25,33,.94),rgba(13,23,31,.96));
+}
+.server-hardware-showcase .server-hardware-row{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  box-sizing:border-box;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:4px 1px;
+  overflow:hidden;
+  border-bottom:1px solid rgba(231,173,81,.15);
+}
+.server-hardware-showcase .server-hardware-row:last-child{border-bottom:0}
+.server-hardware-showcase .server-hardware-icon{
+  display:grid;place-items:center;flex:none;
+  width:27px;height:27px;
+  border:1px solid rgba(72,195,215,.3);border-radius:8px;
+  background:rgba(22,126,146,.13);color:#68d9e8
+}
+.server-hardware-showcase .server-hardware-row>div{
+  display:flex;flex:1 1 auto;flex-direction:column;gap:2px;
+  min-width:0;overflow:hidden
+}
+.server-hardware-showcase .server-hardware-row small{
+  color:#eab65f;font-size:6.5px !important;font-weight:900;letter-spacing:.9px;line-height:1.1
+}
+.server-hardware-showcase .server-hardware-row strong{
+  display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  color:#f4eee8;font-size:9px !important;font-weight:800;line-height:1.2
+}
+.server-hardware-showcase .server-hardware-row em{
+  display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  color:#aeb8c5;font-size:6.6px !important;font-style:normal;line-height:1.2
+}
+.server-hardware-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:0 2px;color:#8297b5;font-size:6px;font-weight:900;letter-spacing:.7px
+}
+.server-hardware-showcase .server-side-open{
+  display:flex;align-items:center;justify-content:space-between;
+  flex:0 0 auto;min-height:30px;padding:7px 10px;
+  font-size:8px !important
+}
+@media(max-height:760px) and (min-width:901px){
+  .server-side-panel.server-hardware-showcase{gap:7px;padding:9px 11px 8px}
+  .server-hardware-heading{min-height:25px}
+  .server-hardware-showcase .server-rig-identity{min-height:53px;padding:5px 8px}
+  .server-hardware-showcase .server-rig-visual{width:38px;min-width:38px;flex-basis:38px;height:40px;min-height:40px}
+  .server-hardware-showcase .server-hardware-row{gap:7px;padding:2px 1px}
+  .server-hardware-showcase .server-hardware-icon{width:23px;height:23px}
+  .server-hardware-showcase .server-side-open{min-height:26px;padding:5px 8px}
+}
+@media(max-width:900px) and (min-width:761px){
+  .server-side-panel.server-hardware-showcase{gap:8px;padding:10px}
+  .server-hardware-showcase .server-hardware-row{gap:6px}
+  .server-hardware-showcase .server-hardware-row strong{font-size:8px !important}
+  .server-hardware-showcase .server-hardware-row em{font-size:6px !important}
+}
+
 /* My Profile — private alias identity and focused personal overview */
 .profile-page>.app-panel-title{margin-bottom:18px}
 .profile-identity-card{
