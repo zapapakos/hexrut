@@ -1219,17 +1219,15 @@ const MOVIE_COUNTRIES=[
 ];
 const MOVIE_GENRES=["All Genres","Action","Adventure","Animation","Biography","Comedy","Crime","Drama","Fantasy","Horror","Mystery","Romance","Sci-Fi","Thriller","War"];
 function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}) {
-  const [filter,setFilter]=useState("Latest");
+  const [filter,setFilter]=useState("All Titles");
   const [genre,setGenre]=useState("All Genres");
   const [query,setQuery]=useState("");
-  const countryIds=MOVIE_COUNTRIES.map(country=>"movies-country-"+country.key);
   const entries=root.children.flatMap(collection=>{
     if(collection.kind!=="folder")return [];
     return collection.children.filter((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id.startsWith("movie-")).map(movie=>({movie,collectionId:collection.id}));
   });
   const uniqueEntries=Array.from(new Map(entries.map(entry=>[entry.movie.id,entry])).values());
   const countrySelected=MOVIE_COUNTRIES.find(country=>country.label===filter);
-  const latest=[...uniqueEntries].sort((a,b)=>yearOf(b.movie.name)-yearOf(a.movie.name));
   function yearOf(name:string):number {const match=name.match(/\((\d{4})\)/);return match?Number(match[1]):0;}
   function titleOf(name:string):string {return name.replace(/\s*\(\d{4}\)$/,"");}
   function badgeOf(movie:ExplorerFolderEntry):string {
@@ -1240,12 +1238,12 @@ function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}
     const parts=movie.description.split("·").map(part=>part.trim());
     return parts[1]||"Feature";
   }
-  let visible=filter==="Latest"?latest.slice(0,30):filter==="All Titles"?uniqueEntries:countrySelected?uniqueEntries.filter(entry=>entry.collectionId==="movies-country-"+countrySelected.key):latest.slice(0,30);
+  let visible=filter==="All Titles"?uniqueEntries:countrySelected?uniqueEntries.filter(entry=>entry.collectionId==="movies-country-"+countrySelected.key):uniqueEntries;
   if(genre!=="All Genres")visible=visible.filter(entry=>genreOf(entry.movie).toLowerCase().includes(genre.toLowerCase()));
   const q=query.trim().toLowerCase();
   if(q)visible=visible.filter(entry=>(entry.movie.name+" "+entry.movie.description).toLowerCase().includes(q));
-  const featured=visible[0]||latest[0];
-  const sectionLabel=filter==="Latest"?"LATEST UPDATES":filter==="All Titles"?"ALL MOVIES":filter.toUpperCase()+" COLLECTION";
+  const sectionLabel=filter==="All Titles"?"ALL MOVIES":filter.toUpperCase()+" COLLECTION";
+  const heading=filter==="All Titles"?"Browse all movie titles":filter+" movies";
   return <div className="movie-catalogue">
     <header className="movie-catalogue-head">
       <div className="movie-catalogue-brand"><span><Film size={21}/></span><div><small>HEXRUT MEDIA LIBRARY</small><h2>Movies<span>.</span></h2><em>COUNTRY COLLECTIONS · 13 REGIONS</em></div></div>
@@ -1255,18 +1253,13 @@ function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}
     <div className="movie-catalogue-nav-wrap">
       <span className="movie-nav-caption">BROWSE BY COUNTRY</span>
       <nav className="movie-catalogue-nav" aria-label="Movie country categories">
-        <button type="button" className={filter==="Latest"?"active":""} onClick={()=>setFilter("Latest")}>Latest</button>
         <button type="button" className={filter==="All Titles"?"active":""} onClick={()=>setFilter("All Titles")}>All Titles</button>
         {MOVIE_COUNTRIES.map(country=><button type="button" key={country.key} className={filter===country.label?"active":""} onClick={()=>setFilter(country.label)}>{country.label}</button>)}
       </nav>
     </div>
     <div className="movie-genre-bar"><span>GENRE</span><div>{MOVIE_GENRES.map(item=><button type="button" key={item} className={genre===item?"active":""} onClick={()=>setGenre(item)}>{item}</button>)}</div></div>
-    {featured&&<section className="movie-feature">
-      <div className="movie-feature-copy"><span className="movie-feature-kicker"><i/> FEATURED IN THE LIBRARY</span><h3>{titleOf(featured.movie.name)}</h3><p>{yearOf(featured.movie.name)||"—"} · {genreOf(featured.movie)} · {badgeOf(featured.movie)}</p><div className="movie-feature-tags"><span>FILM ARCHIVE</span><span>COUNTRY INDEX</span><span>CATALOGUE ONLY</span></div><small>Movie titles are catalogue entries. Playback, downloads and file opening are not provided.</small></div>
-      <div className="movie-feature-art"><span>HEXRUT<br/>CINEMA</span><b>{titleOf(featured.movie.name)}</b><small>{yearOf(featured.movie.name)||"—"}</small><i>{countrySelected?.label.toUpperCase()||"FEATURED TITLE"}</i></div>
-    </section>}
     <div className="movie-catalogue-section">
-      <div className="movie-catalogue-section-title"><div><span>{sectionLabel}</span><h3>{filter==="Latest"?"Recently added titles":filter==="All Titles"?"Browse all movie titles":filter+" movies"}{genre!=="All Genres"?" · "+genre:""}</h3></div><b>{visible.length} TITLES</b></div>
+      <div className="movie-catalogue-section-title"><div><span>{sectionLabel}</span><h3>{heading}{genre!=="All Genres"?" · "+genre:""}</h3></div><b>{visible.length} TITLES</b></div>
       {visible.length?<div className="movie-catalogue-grid">
         {visible.map((entry,index)=><article className="movie-catalogue-card" key={entry.movie.id}>
           <div className={"movie-catalogue-poster poster-tone-"+(index%8)}>
@@ -1276,7 +1269,7 @@ function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}
             <i>{badgeOf(entry.movie)}</i>
           </div>
           <div className="movie-catalogue-meta"><strong>{titleOf(entry.movie.name)}</strong><span>{yearOf(entry.movie.name)||"—"} <i>·</i> {genreOf(entry.movie)}</span></div>
-        </article>)}
+        </article>)} 
       </div>:<div className="movie-catalogue-empty"><Search size={24}/><strong>No matching titles</strong><span>Change the country, genre or search text to view another collection.</span></div>}
     </div>
     <footer className="movie-catalogue-foot"><span><Film size={15}/> {uniqueEntries.length} catalogue entries · 13 country groups</span><span><ShieldCheck size={15}/> FILE PREVIEW & PLAYBACK DISABLED</span></footer>
