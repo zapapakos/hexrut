@@ -1193,6 +1193,248 @@ const expandedCyberFolder=explorerFolder(
 );
 hackingCatalogue.children.push(expandedCyberFolder);
 
+/* Deep defensive toolkits, investigation branches and redacted sample logs.
+   No credential-capture tools, keylogger payloads, password-guessing runners,
+   Wi-Fi cracking utilities or real password values are included. */
+function findHackingFolder(items:ExplorerEntry[],id:string):ExplorerFolderEntry|null {
+  for(const item of items){
+    if(item.kind!=="folder")continue;
+    if(item.id===id)return item;
+    const nested=findHackingFolder(item.children,id);
+    if(nested)return nested;
+  }
+  return null;
+}
+function addHackingBranch(parentId:string,branch:ExplorerFolderEntry) {
+  const parent=findHackingFolder([hackingCatalogue],parentId);
+  if(!parent)throw new Error("Cybersecurity catalogue folder not found: "+parentId);
+  parent.children.push(branch);
+}
+
+/* 01 · Security foundations and account hygiene */
+addHackingBranch("hack-basics",explorerFolder(
+  "hack-extra-basics-toolkit","Security Basics Tool References","Common defensive tools and safe account-protection references",[
+    explorerFolder("hack-extra-basics-password-tools","Password Managers & Account Safety","Tools for storing and protecting credentials without exposing plaintext",securityFiles("x-basics-pw",[
+      ["bitwarden","Bitwarden_Team_Vault_Reference.md","Password-manager vault and sharing reference"],
+      ["keepassxc","KeePassXC_Local_Vault_Guide.md","Offline password vault setup and backup notes"],
+      ["mfa","Microsoft_Authenticator_MFA_Reference.md","Multi-factor authentication enrolment notes"],
+      ["passkeys","Passkeys_And_FIDO2_Reference.md","Phishing-resistant authentication overview"],
+      ["recovery","Account_Recovery_Checklist.md","Recovery codes and trusted-device review"]
+    ])),
+    explorerFolder("hack-extra-basics-privacy-tools","Privacy & File Protection","Tools and records for safe data handling",securityFiles("x-basics-privacy",[
+      ["veracrypt","VeraCrypt_Encrypted_Volume_Notes.md","Encrypted container usage reference"],
+      ["gpg","GnuPG_File_Signing_And_Encryption.md","File encryption and integrity verification"],
+      ["7zip","7_Zip_Encrypted_Archive_Guide.md","Encrypted archive handling"],
+      ["hash","SHA256_File_Integrity_Reference.md","Verify file integrity with cryptographic hashes"],
+      ["privacy-audit","Personal_Privacy_Audit_Checklist.pdf","Review data exposure and privacy settings"]
+    ]))
+  ]
+));
+
+/* 02 · Authorised lab tooling */
+addHackingBranch("hack-labs",explorerFolder(
+  "hack-extra-lab-workbench","Lab Platforms & Assessment Workbench","Isolated, intentionally vulnerable training platforms and authorised assessment tools",[
+    explorerFolder("hack-extra-lab-platforms","Local Training Platforms","Run practice targets only in a disposable local lab",securityFiles("x-lab-platforms",[
+      ["juice","OWASP_Juice_Shop_Local_Lab.md","Local web-security training application"],
+      ["webgoat","OWASP_WebGoat_Lab_Notes.md","Guided secure coding and web security lessons"],
+      ["dvwa","DVWA_Disposable_Lab_Setup.md","Deliberately vulnerable training application for localhost"],
+      ["ctfd","CTFd_Practice_Instance_Notes.md","Self-hosted capture-the-flag platform reference"],
+      ["vm","VirtualBox_Snapshot_And_Rollback_Guide.md","Isolated VM snapshots and rollback"]
+    ])),
+    explorerFolder("hack-extra-lab-assessment","Authorised Assessment Tools","Assessment utilities and scope records for systems you own or have written permission to test",securityFiles("x-lab-assessment",[
+      ["zap","OWASP_ZAP_Active_Passive_Scan_Guide.md","Use passive checks by default; active tests only on approved lab targets"],
+      ["burp","Burp_Suite_Community_Project_Notes.md","Proxy and manual web assessment reference"],
+      ["nmap","Nmap_Authorised_Asset_Inventory_Reference.md","Document approved network inventory and service discovery"],
+      ["scope","Target_Scope_Allowlist.csv","Explicit hostnames, IP ranges and permitted test windows"],
+      ["evidence","Assessment_Evidence_Register.csv","Track findings, timestamps and evidence references"]
+    ]))
+  ]
+));
+
+/* 03 · RAT, spyware and keylogger detection — no surveillance payloads */
+addHackingBranch("hack-rat-malware",explorerFolder(
+  "hack-extra-rat-toolkit","RAT Detection Toolchain","Defensive endpoint telemetry, persistence review and remote-connection investigation",[
+    explorerFolder("hack-extra-rat-tools","RAT Detection Tools","Recognised tools for investigating suspicious remote-access activity",securityFiles("x-rat-tools",[
+      ["sysmon","Microsoft_Sysmon_Event_Reference.md","Endpoint process, network and persistence telemetry"],
+      ["autoruns","Sysinternals_Autoruns_Review_Guide.md","Review auto-start locations and unexpected persistence"],
+      ["procexp","Sysinternals_Process_Explorer_Investigation.md","Inspect process trees, signatures and parent-child relations"],
+      ["tcpview","Sysinternals_TCPView_Connection_Review.md","Review active TCP/UDP connections and owning processes"],
+      ["defender","Microsoft_Defender_Offline_Scan_Runbook.md","Run endpoint malware scanning and recovery checks"],
+      ["wazuh","Wazuh_Endpoint_Detection_Rules_Reference.md","Centralised endpoint telemetry and alert triage"],
+      ["velociraptor","Velociraptor_Hunt_Artifact_Index.yaml","Authorised endpoint investigation artifact index"],
+      ["osquery","osquery_Persistence_Audit_Queries.sql","Read-only inventory queries for startup items and processes"],
+      ["sigma","Sigma_RAT_Behaviour_Detection_Rules.yml","Defensive detection-rule catalogue"],
+      ["yara","YARA_RAT_Family_Indicator_Rules.yar","Defensive file-identification rule references"]
+    ])),
+    explorerFolder("hack-extra-rat-logs","RAT Activity Logs & Evidence","Synthetic, redacted examples for incident response; no live surveillance data",securityFiles("x-rat-logs",[
+      ["activity","RAT_Activity_Log_REDACTED.log","Synthetic process and alert timeline; user and host values masked"],
+      ["remote","Remote_Access_Connections_REDACTED.csv","Redacted remote-connection event records"],
+      ["persistence","Persistence_Change_Log_REDACTED.csv","Synthetic startup and scheduled-task change events"],
+      ["network","Unexpected_Outbound_Connections_REDACTED.log","Defensive network alert samples"],
+      ["defender","Defender_Alert_History_REDACTED.json","Example endpoint alert records"],
+      ["quarantine","Malware_Quarantine_Custody_Log.csv","Quarantine identifiers and evidence custody"],
+      ["timeline","RAT_Incident_Timeline_Template.xlsx","Triage, containment and recovery timeline"]
+    ])),
+    explorerFolder("hack-extra-keylogger","Keylogger Detection & Credential-Theft Defence","Detect unauthorised input capture and protect accounts; no keylogging software is included",[
+      explorerFolder("hack-extra-keylogger-tools","Keylogger Detection Tools","Endpoint and application controls used to investigate suspicious input-capture behaviour",securityFiles("x-key-tools",[
+        ["sysmon","Sysmon_Process_And_Registry_Monitoring.md","Review process creation and suspicious registry changes"],
+        ["autoruns","Autoruns_Input_Hook_Persistence_Review.md","Review unexpected startup entries and persistence"],
+        ["defender","Defender_Keylogger_Threat_Detection_Reference.md","Endpoint protection and offline scan guidance"],
+        ["wazuh","Wazuh_Credential_Access_Detection_Rules.yml","Defensive endpoint alert rules"],
+        ["yara","Keylogger_Indicator_Detection_Template.yar","Defensive file scanning rule template"],
+        ["sigma","Keylogger_Behaviour_Sigma_Rules.yml","Behaviour-based detection rule catalogue"],
+        ["browser","Browser_Extension_Permission_Audit.md","Review extensions with keyboard or page access"],
+        ["mfa","MFA_And_Passkey_Recovery_Guide.md","Protect accounts after suspected credential exposure"]
+      ])),
+      explorerFolder("hack-extra-keylogger-logs","Keylogger & Password Access Logs","Synthetic redacted records only; plaintext passwords and keystrokes must never be stored",securityFiles("x-key-logs",[
+        ["alert","Keylogger_Detection_Alerts_REDACTED.log","Synthetic endpoint detection events; no captured keystrokes"],
+        ["credential","Credential_Access_Events_REDACTED.log","Security alerts with account and secret values masked"],
+        ["password-audit","Password_Access_Audit_REDACTED.csv","Audit metadata only: actor, event, time and result; no password field"],
+        ["exposure","Password_Exposure_Incident_Log_REDACTED.csv","Synthetic exposure case IDs and reset status; no credentials"],
+        ["vault","Password_Vault_Access_Audit_REDACTED.log","Vault access metadata and masked user identifiers"],
+        ["reset","Password_Reset_And_Session_Revocation_Log.csv","Record reset completion and revoked sessions"],
+        ["evidence","Credential_Theft_Evidence_Register.xlsx","Evidence IDs, hash references and custodian only"]
+      ])),
+      explorerFolder("hack-extra-keylogger-response","Credential Theft Response","Containment and account recovery after suspected keylogger activity",securityFiles("x-key-response",[
+        ["isolate","Suspected_Keylogger_Device_Isolation.md","Contain the endpoint and preserve evidence"],
+        ["rotate","Credential_Rotation_Priority_List.xlsx","Rotate affected credentials from a clean device"],
+        ["sessions","Session_And_Refresh_Token_Revocation.md","Revoke active sessions and tokens"],
+        ["mfa","MFA_Reenrolment_Checklist.pdf","Re-establish MFA and passkeys"],
+        ["notify","User_Notification_And_Recovery_Template.docx","Communicate confirmed exposure and next steps"]
+      ]))
+    ])
+  ]
+));
+
+/* 04 · Brute-force defence and authentication monitoring */
+addHackingBranch("hack-bruteforce",explorerFolder(
+  "hack-extra-bruteforce-tools","Brute-Force Defensive Toolchain","Tools for detecting repeated login failures, enforcing lockout and protecting authentication",[
+    explorerFolder("hack-extra-bruteforce-detect-tools","Detection & SIEM Tools","Defensive monitoring tools; no password-guessing runner is included",securityFiles("x-bf-tools",[
+      ["fail2ban","Fail2ban_Jail_Configuration_Review.conf","Review defensive IP-ban and cooldown policies"],
+      ["crowdsec","CrowdSec_Scenario_And_Bouncer_Notes.md","Collaborative attack-signal detection and blocking"],
+      ["wazuh","Wazuh_Authentication_Detection_Rules.xml","Centralised authentication event detection"],
+      ["sigma","Sigma_Brute_Force_Detection_Rules.yml","Portable rules for repeated failed logins"],
+      ["sentinel","Microsoft_Sentinel_Authentication_Analytics.md","Authentication anomaly monitoring reference"],
+      ["splunk","Splunk_ES_Authentication_Detection_Use_Cases.md","Security monitoring use-case catalogue"],
+      ["elastic","Elastic_Security_Authentication_Rules.md","Login anomaly and account-risk detection"],
+      ["duo","Duo_MFA_Fraud_Monitoring_Reference.md","MFA fatigue and suspicious push monitoring"]
+    ])),
+    explorerFolder("hack-extra-bruteforce-policy","Lockout & Rate-Limit Controls","Authentication policy, throttling and account protection",securityFiles("x-bf-policy",[
+      ["lockout","Account_Lockout_Threshold_Matrix.xlsx","Approved lockout thresholds, recovery and owner"],
+      ["throttle","Login_Rate_Limit_Policy.yaml","Server-side request throttling policy template"],
+      ["cooldown","Progressive_Cooldown_Configuration.md","Progressive delays and safe recovery guidance"],
+      ["captcha","Risk_Based_Login_Challenge_Policy.md","Step-up challenge criteria"],
+      ["mfa","MFA_Enforcement_And_Recovery_Plan.docx","MFA controls and recovery arrangements"],
+      ["service","Authentication_Service_Abuse_Casebook.md","Defensive test cases for a local mock login service"]
+    ])),
+    explorerFolder("hack-extra-bruteforce-logs","Brute-Force & Password Audit Logs","Synthetic, redacted authentication records; no real passwords or hashes",securityFiles("x-bf-logs",[
+      ["failed","Authentication_Failure_Samples_REDACTED.log","Synthetic repeated failed-login events"],
+      ["spray","Password_Spray_Alert_Log_REDACTED.csv","Account and source fields masked; detection examples only"],
+      ["lockout","Account_Lockout_Events_REDACTED.log","Synthetic lockout, unlock and cooldown records"],
+      ["stuffing","Credential_Stuffing_Indicators_REDACTED.csv","Detection metadata with secrets omitted"],
+      ["mfa","MFA_Fatigue_And_Denial_Alerts_REDACTED.log","Synthetic repeated-prompt alert records"],
+      ["password-audit","Password_Policy_Audit_REDACTED.csv","Length-policy and MFA status only; never stores plaintext"],
+      ["incident","Authentication_Attack_Incident_Timeline.xlsx","Triage, escalation and recovery record"],
+      ["rule-test","Brute_Force_Detection_Rule_Test_Cases.csv","Synthetic event scenarios for defensive rule validation"]
+    ]))
+  ]
+));
+
+/* 05 · Dedicated Wi-Fi security audit category; no password cracking or deauthentication tools. */
+hackingCatalogue.children.push(explorerFolder(
+  "hack-wifi-security",
+  "Wi-Fi Security & Wireless Audit",
+  "Wireless asset discovery, WPA2/WPA3 configuration review, rogue access-point detection and defensive monitoring",
+  [
+    explorerFolder("hack-extra-wifi-inventory","Wireless Survey & Asset Inventory","Passive surveys and approved inventory of networks you own or manage",securityFiles("x-wifi-inventory",[
+      ["survey","WiFi_Channel_Survey_Template.xlsx","Record SSID labels, band, channel, signal and authorised owner"],
+      ["inventory","Wireless_Access_Point_Inventory.csv","Access-point model, firmware, location and owner"],
+      ["coverage","WiFi_Coverage_And_Dead_Zone_Map.drawio","Document coverage areas and approved access points"],
+      ["spectrum","WiFi_Spectrum_And_Channel_Review.md","Channel utilisation and interference notes"],
+      ["client","Wireless_Client_Inventory_REDACTED.csv","Anonymised client inventory for authorised networks"]
+    ])),
+    explorerFolder("hack-extra-wifi-config","WPA2/WPA3 Configuration Audit","Router and access-point configuration hardening",securityFiles("x-wifi-config",[
+      ["wpa3","WPA3_Personal_Configuration_Checklist.md","Review WPA3-Personal where supported"],
+      ["wpa2","WPA2_AES_Compatibility_Review.md","Review WPA2-AES compatibility and migration"],
+      ["wps","WPS_Disabled_Verification.csv","Record WPS status and change approval"],
+      ["admin","Router_Admin_Password_And_MFA_Policy.md","Secure router administration and unique passwords"],
+      ["firmware","Access_Point_Firmware_And_Update_Register.xlsx","Track firmware support and patch status"],
+      ["guest","Guest_WiFi_Client_Isolation_Checklist.pdf","Separate guest and trusted devices"],
+      ["encryption","Wireless_Encryption_And_Cipher_Review.md","Review supported cipher and configuration"],
+      ["network","IoT_And_Guest_Network_Segmentation.drawio","Document wireless VLAN and segmentation"]
+    ])),
+    explorerFolder("hack-extra-wifi-rogue","Rogue AP & Evil-Twin Detection","Identify suspicious access points and protect users from look-alike networks",securityFiles("x-wifi-rogue",[
+      ["rogue","Rogue_Access_Point_Detection_Playbook.md","Compare observed access points with approved inventory"],
+      ["evil","Look_Alike_SSID_Investigation_Checklist.pdf","Record suspicious SSID and BSSID observations"],
+      ["alerts","Rogue_AP_Alert_Log_REDACTED.csv","Synthetic alerts with identifiers masked"],
+      ["deauth","Wireless_Disconnection_Anomaly_Review.log","Synthetic disconnect anomaly events for defenders"],
+      ["response","Rogue_Wireless_Network_Incident_Response.md","User notification, containment and escalation"],
+      ["evidence","Wireless_Evidence_And_Custody_Register.xlsx","Document authorised passive evidence collection"]
+    ])),
+    explorerFolder("hack-extra-wifi-tools","Wireless Audit Tools","Passive survey, inventory and packet-analysis tools for networks you own or are authorised to assess",securityFiles("x-wifi-tools",[
+      ["kismet","Kismet_Passive_Wireless_Monitoring_Reference.md","Passive wireless discovery and rogue AP monitoring"],
+      ["wireshark","Wireshark_Authorised_Packet_Analysis_Notes.md","Inspect authorised traffic captures"],
+      ["wifianalyzer","WiFi_Analyzer_Channel_Survey_Guide.md","Mobile channel and signal survey reference"],
+      ["netspot","NetSpot_Wireless_Site_Survey_Notes.md","Wireless coverage and site-survey documentation"],
+      ["inssider","inSSIDer_Wireless_Inventory_Notes.md","Access-point inventory and channel planning"],
+      ["acrylic","Acrylic_WiFi_Audit_Reference.md","Wireless environment survey and configuration review"],
+      ["router","Vendor_Router_Security_Dashboard_Reference.md","Use the router vendor's own security and client dashboards"],
+      ["windows","Windows_netsh_WLAN_Read_Only_Reference.txt","Read-only view of saved WLAN profile and network metadata"]
+    ])),
+    explorerFolder("hack-extra-wifi-logs","Wireless Authentication & Event Logs","Synthetic redacted wireless events; no captured handshakes or recovered passwords",securityFiles("x-wifi-logs",[
+      ["auth","WiFi_Authentication_Events_REDACTED.log","Synthetic authentication success and failure records"],
+      ["client","Wireless_Client_Association_REDACTED.csv","Anonymised client association events"],
+      ["ap","Access_Point_Admin_Audit_REDACTED.log","Router setting and administrator audit metadata"],
+      ["rogue","Rogue_AP_Observation_Log_REDACTED.csv","SSID/BSSID observations from a controlled lab"],
+      ["firmware","Wireless_Firmware_Update_History.csv","Approved firmware update record"],
+      ["incident","Wireless_Security_Incident_Timeline.xlsx","Incident triage and recovery timeline"]
+    ])),
+    explorerFolder("hack-extra-wifi-lab","Wireless Defence Lab","A controlled router and client lab for configuration validation, not password cracking",securityFiles("x-wifi-lab",[
+      ["topology","Wireless_Lab_Topology.drawio","Owned router, test clients and isolated guest segment"],
+      ["checklist","Wireless_Lab_Authorisation_Checklist.md","Document device ownership and permitted scope"],
+      ["baseline","WPA2_WPA3_Lab_Baseline.xlsx","Expected security configuration and verification results"],
+      ["tests","Wireless_Segmentation_Test_Cases.csv","Confirm guest isolation and access boundaries"],
+      ["report","Wireless_Audit_Report_Template.docx","Findings, risk, evidence and remediation"]
+    ]))
+  ]
+));
+
+/* 06 · Tool and evidence branches for the other major defensive domains */
+const extraToolBranches:{
+  parent:string;id:string;title:string;description:string;files:SecurityCatalogRow[]
+}[]=[
+  {parent:"hack-linux-termux",id:"linux-tools",title:"Linux Defensive Toolchain",description:"Host auditing, integrity monitoring and secure administration tools",files:[
+    ["lynis","Lynis_Host_Audit_Reference.md","Linux security auditing and hardening review"],["aide","AIDE_File_Integrity_Monitoring.md","Host file-integrity monitoring"],["auditd","Linux_Auditd_Rule_Review.md","Audit framework configuration review"],["journal","Journalctl_Log_Review_Reference.md","Systemd journal review"],["openssh","OpenSSH_Server_Hardening.md","SSH access and key policy"],["osquery","osquery_Linux_Inventory_Queries.sql","Read-only host inventory query references"],["ufw","UFW_Firewall_Review.md","Host firewall policy review"],["updates","Unattended_Security_Updates_Review.md","Security update verification"]
+  ]},
+  {parent:"hack-exploit",id:"vulnerability-tools",title:"Vulnerability Assessment Toolchain",description:"Defensive vulnerability management and software composition analysis references",files:[
+    ["greenbone","Greenbone_OpenVAS_Community_Notes.md","Authenticated vulnerability assessment reference for approved assets"],["nessus","Nessus_Essentials_Assessment_Notes.md","Vulnerability assessment workflow reference"],["trivy","Trivy_Image_And_Dependency_Scan_Notes.md","Container and dependency vulnerability inventory"],["grype","Grype_SBOM_Vulnerability_Review.md","SBOM vulnerability correlation"],["osv","OSV_Scanner_Dependency_Review.md","Open-source dependency advisory review"],["dependencycheck","OWASP_Dependency_Check_Guide.md","Software composition analysis"],["cve","CVE_Enrichment_And_Validation.csv","Advisory and affected-version validation"],["remediation","Vulnerability_Remediation_Tracking.xlsx","Owner, risk, due date and verification"]
+  ]},
+  {parent:"hack-defacement",id:"integrity-tools",title:"Website Integrity & Recovery Tools",description:"Defensive file-integrity monitoring and clean-site restoration references",files:[
+    ["wazuh","Wazuh_File_Integrity_Monitoring.md","Monitor website files for unexpected changes"],["aide","AIDE_Webroot_Integrity_Reference.md","Baseline website file hashes"],["wordpress","WordPress_Security_And_Update_Notes.md","CMS patch and access review"],["wordfence","Wordfence_Alert_Triage_Reference.md","WordPress endpoint protection alert review"],["backup","Website_Backup_Restore_Verification.xlsx","Verify clean backup and restore"],["web-log","Web_Server_Access_And_Error_Log_Review.md","Review web server activity"],["admin","CMS_Admin_Access_Audit.csv","Review privileged CMS access"],["content","Unexpected_Content_Change_Log_REDACTED.csv","Synthetic content integrity alerts"]
+  ]},
+  {parent:"hack-hijacking",id:"session-tools",title:"Session & Network Threat Monitoring Tools",description:"Defensive detection of session abuse, DNS changes and suspicious network activity",files:[
+    ["zeek","Zeek_DNS_And_Connection_Logs_Reference.md","Review network metadata and DNS patterns"],["suricata","Suricata_Network_Alert_Review.md","Triage network intrusion detection alerts"],["sysmon","Sysmon_Network_Connection_Event_Reference.md","Review endpoint network connection events"],["dns","DNS_Resolver_Change_Audit.csv","Track authorised resolver changes"],["tls","TLS_Certificate_Validation_Checklist.md","Verify expected certificates and HTTPS configuration"],["cookies","Session_Cookie_Review_Checklist.md","Review cookie security attributes"],["token","Token_Revocation_Audit_Log.csv","Record session and token revocation"],["incident","Session_Abuse_Alert_Log_REDACTED.csv","Synthetic session-abuse alerts"]
+  ]},
+  {parent:"hack-network",id:"network-tools",title:"Network Defence Toolchain",description:"Network inventory, passive monitoring and firewall governance references",files:[
+    ["wireshark","Wireshark_Passive_Traffic_Analysis.md","Inspect authorised packet captures"],["zeek","Zeek_Network_Security_Monitoring.md","Network metadata and protocol monitoring"],["suricata","Suricata_IDS_Configuration_Review.md","Defensive intrusion detection review"],["nmap","Nmap_Authorised_Inventory_Profile.md","Approved asset and service inventory"],["tcpdump","tcpdump_Passive_Capture_Reference.md","Capture and inspect authorised lab traffic"],["netbox","NetBox_Network_Inventory_Reference.md","Document IP address and infrastructure inventory"],["pfsense","pfSense_Firewall_Configuration_Review.md","Firewall rule and segmentation audit"],["alerts","Network_Defence_Alert_Log_REDACTED.csv","Synthetic alert records with identifiers masked"]
+  ]},
+  {parent:"hack-forensics",id:"forensics-tools",title:"Digital Forensics Toolchain",description:"Evidence acquisition, artifact triage and forensic timeline tools",files:[
+    ["autopsy","Autopsy_Forensic_Case_Notes.md","Forensic case and disk artifact review"],["volatility","Volatility_Memory_Forensics_Reference.md","Memory artifact analysis reference"],["kape","KAPE_Collection_Profile_Notes.md","Authorised triage collection profile reference"],["velociraptor","Velociraptor_Endpoint_Collection_Notes.md","Endpoint evidence collection under approved scope"],["plaso","Plaso_Timeline_Processing_Reference.md","Timeline preparation and correlation"],["timesketch","Timesketch_Investigation_Workflow.md","Collaborative timeline analysis"],["exiftool","ExifTool_Metadata_Review.md","Metadata inspection reference"],["hashdeep","Evidence_Hash_Manifest.csv","Evidence integrity and hash manifest"]
+  ]},
+  {parent:"hack-ctf",id:"ctf-tools",title:"CTF & Practice Tool References",description:"Legal training platforms and local practice utilities",files:[
+    ["pico","picoCTF_Learning_Path_Notes.md","Beginner-friendly cybersecurity exercises"],["portswigger","PortSwigger_Web_Security_Academy_Notes.md","Guided web security learning labs"],["tryhackme","TryHackMe_Lab_Progress_Register.xlsx","Track authorised training room progress"],["htb","Hack_The_Box_Academy_Notes.md","Structured cybersecurity learning path"],["ctfd","CTFd_Local_Instance_Setup.md","Self-hosted training scoreboard reference"],["docker","Docker_Disposable_Lab_Notes.md","Resettable local lab containers"],["writeups","CTF_Writeup_And_Learning_Log.md","Document learning and defensive takeaways"],["scope","Practice_Target_Scope_Register.csv","Track platform, room and permitted targets"]
+  ]}
+];
+for(const item of extraToolBranches){
+  addHackingBranch(item.parent,explorerFolder(
+    "hack-extra-"+item.id,
+    item.title,
+    item.description,
+    securityFiles("x-"+item.id,item.files)
+  ));
+}
+
+
 /* A structured source-code archive: 10 domains × 5 project folders × 10 file entries = 500 file entries. */
 type SourceArchiveTrack = {id:string;title:string;description:string;projects:string[];files:[string,string][]};
 const sourceArchiveTracks:SourceArchiveTrack[] = [
