@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import AppContent from "./AppContent";
 import ServerMonitorWidget from "./ServerMonitorWidget";
+import { TelemetryProvider, useTelemetry } from "./TelemetryContext";
 
 const apps = [
   { id: "profile", name: "My Profile", desc: "Personal profile and social links", category: "Portfolio", Icon: UserRound, accent: "blue" },
@@ -52,36 +53,7 @@ type PointerAction = {
 };
 
 function HomeServerShowcase() {
-  const [metrics,setMetrics]=useState({
-    cpu:19,ram:40,gpu:90,ssd:61,
-    cpuTemp:74,gpuTemp:56,gpuHotspot:90,vram:20.4,
-    fanRPM:829,pumpRPM:2418,down:73,up:5,
-    history:[34,38,36,42,39,44,40,45,42,37,31,27,22,19,21,18]
-  });
-
-  useEffect(()=>{
-    const timer=window.setInterval(()=>{
-      setMetrics(old=>{
-        const cpu=Math.max(6,Math.min(88,old.cpu+Math.round(Math.random()*10-5)));
-        return {
-          ...old,
-          cpu,
-          ram:Math.max(30,Math.min(78,old.ram+Math.round(Math.random()*4-2))),
-          gpu:Math.max(8,Math.min(96,old.gpu+Math.round(Math.random()*12-6))),
-          cpuTemp:Math.max(48,Math.min(86,old.cpuTemp+Math.round(Math.random()*3-1))),
-          gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*3-1))),
-          gpuHotspot:Math.max(54,Math.min(94,old.gpuHotspot+Math.round(Math.random()*4-2))),
-          vram:Math.max(7.2,Math.min(31.5,old.vram+(Math.random()-.5)*.45)),
-          fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*40-20))),
-          pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*24-12))),
-          down:Math.max(4,Math.min(95,old.down+Math.round(Math.random()*12-6))),
-          up:Math.max(2,Math.min(60,old.up+Math.round(Math.random()*6-3))),
-          history:[...old.history.slice(-15),cpu]
-        };
-      });
-    },1500);
-    return ()=>window.clearInterval(timer);
-  },[]);
+  const metrics = useTelemetry();
 
   const performance=[
     {label:"CPU",value:metrics.cpu,icon:Cpu,tone:"red"},
@@ -305,6 +277,7 @@ export default function Desktop() {
   };
 
   return (
+    <TelemetryProvider>
     <main className="os-screen">
       <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="ambient-grid" />
       <header className="topbar">
@@ -436,5 +409,6 @@ export default function Desktop() {
       </div>}
       {notice && <div className="toast"><ShieldCheck size={17} /><span>{notice}</span><button onClick={() => setNotice("")}><X size={15} /></button></div>}
     </main>
+    </TelemetryProvider>
   );
 }
