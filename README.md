@@ -1,22 +1,25 @@
-# HEXRUT OS — Phase 2.1 (Window Manager Fix)
+# HEXRUT OS — Window Manager Integration Fix
 
-This patch repairs the desktop window manager implementation.
+This branch normalizes the Phase 2.1 window manager stylesheet integration.
 
-## Apply the patch
-1. Replace `src/components/desktop/Desktop.tsx` with the file in this package.
-2. Copy the contents of `src/app/phase2-window-manager.css` to the **bottom** of `src/app/globals.css`.
-3. Save all files.
-4. Stop the dev server with `Ctrl+C`.
-5. Run `npm run dev` and hard-refresh the browser with `Ctrl+Shift+R`.
+## Changes
+- Loads `src/app/phase2-window-manager.css` once from `src/app/globals.css`.
+- Removes the duplicate window-manager CSS block from `globals.css`.
+- Keeps the close, minimize, and maximize/restore symbols visible in the red, yellow, and green traffic-light controls.
+- Retains the existing multi-window implementation in `Desktop.tsx`.
 
-No new npm packages are required.
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-## Retest
-- Open My Profile, My Projects and Notes: all three should remain open.
-- Drag each window by its title bar.
-- Resize from the lower-right corner.
-- Minimize an app; its icon appears in the dock. Click it to restore.
-- Maximize and restore.
-- Close one app without closing the others.
+## Verify
+- Open My Profile, My Projects, and Notes at the same time.
+- Drag windows by their title bars.
+- Resize windows from the lower-right corner.
+- Minimize an app and restore it from the dock.
+- Maximize and restore a window.
+- Close one window without affecting the others.
 
-This patch only repairs window management. Application contents remain placeholders. Admin authentication and private data are not part of this phase.
+The app content remains placeholders in this branch. Admin authentication, guestbook moderation, visitor/IP logging, and server-monitor simulation are not implemented by this window-manager fix.
