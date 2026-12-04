@@ -23,7 +23,7 @@ const apps = [
   { id: "calendar", name: "Calendar", desc: "Dates and events", category: "Personal", Icon: CalendarDays, accent: "teal" },
   { id: "guestbook", name: "Guestbook", desc: "Messages from visitors", category: "Community", Icon: MessageSquare, accent: "rose" },
   { id: "visitors", name: "Visitor Logs", desc: "Website visitor activity", category: "Admin", Icon: Globe2, accent: "blue" },
-  { id: "monitor", name: "Server Monitor", desc: "Live simulated system dashboard", category: "System", Icon: Gauge, accent: "lime" },
+  { id: "monitor", name: "Server Monitor", desc: "System performance dashboard", category: "System", Icon: Gauge, accent: "lime" },
   { id: "settings", name: "Settings", desc: "Personalize your desktop", category: "System", Icon: Settings2, accent: "slate" },
   { id: "admin", name: "Admin Login", desc: "Secure administration", category: "Admin", Icon: LockKeyhole, accent: "red" }
 ] as const;
