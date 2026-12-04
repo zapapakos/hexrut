@@ -465,12 +465,6 @@ const explorerTree:ExplorerEntry[]=[
           explorerFile("ro-origin","Ragnarok Origin","Mobile / PC MMORPG"),
           explorerFile("ro-x","Ragnarok X: Next Generation","Mobile / PC MMORPG")
         ]),
-        explorerFolder("ragnarok-new-world","Ragnarok: The New World","Southeast Asia launch · 16 July 2026 · Mobile and PC",[
-          explorerFile("ronw-game","Ragnarok_The_New_World_Catalogue.txt","Open-world MMORPG · Mobile / PC"),
-          explorerFile("ronw-classes","Class_And_Job_Reference.txt","Class and job directory · listing only"),
-          explorerFile("ronw-world","Midgard_World_Reference.txt","World and map directory · listing only"),
-          explorerFile("ronw-guides","Gameplay_Guide_Index.txt","Guide catalogue · listing only")
-        ]),
         explorerFolder("ragnarok-ro3","Ragnarok Online 3 (RO3)","Official game listing · release date to be announced",[
           explorerFile("ro3-overview","Ragnarok_Online_3_Overview.txt","RO3 · Fantasy MMORPG · PC / iOS / Android listing"),
           explorerFile("ro3-classes","RO3_Class_Reference.txt","Class and profession index · listing only"),
