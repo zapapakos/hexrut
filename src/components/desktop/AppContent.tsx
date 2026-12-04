@@ -872,6 +872,89 @@ function buildGameDirectory(entry:ExplorerFileEntry):ExplorerFolderEntry {
     ]
   );
 }
+
+/* Additional defensive cybersecurity archive: 12 folders × 10 files = 120 file entries. */
+type CyberArchiveGroup = {id:string;title:string;description:string;files:[string,string][]};
+const cyberArchiveGroups:CyberArchiveGroup[] = [
+  {id:"asset-governance",title:"Asset Inventory & Governance",description:"Asset ownership, software lifecycle and governance records · defensive templates",files:[
+    ["Hardware_Asset_Register.csv","Track authorised devices, owners and lifecycle status"],["Software_Inventory_Register.xlsx","Record approved software and versions"],["Asset_Owner_Matrix.xlsx","Map systems to accountable owners"],["Data_Classification_Matrix.xlsx","Classify information by handling requirement"],["System_Criticality_Assessment.docx","Record business impact and recovery priority"],["Approved_Software_List.md","Maintain a reviewed software catalogue"],["Third_Party_Asset_Register.csv","Track approved vendors and service dependencies"],["Asset_Disposal_Checklist.pdf","Verify secure retirement and data sanitisation"],["Configuration_Ownership_Log.csv","Track ownership of system configurations"],["Quarterly_Asset_Review.md","Review stale, duplicate and unmanaged assets"]
+  ]},
+  {id:"network-defence",title:"Network Defence & Monitoring",description:"Defensive network visibility, approved device inventory and alert review",files:[
+    ["Network_Device_Inventory.csv","List approved routers, switches and endpoints"],["Network_Diagram_Template.drawio","Document trusted network segments"],["Firewall_Change_Register.xlsx","Record approved firewall changes"],["DNS_Resolver_Review.md","Review resolver configuration and ownership"],["VPN_Access_Review.xlsx","Review approved remote-access accounts"],["Wireless_Security_Checklist.pdf","Review Wi-Fi encryption and guest isolation"],["Network_Alert_Triage.md","Triage network monitoring alerts"],["Bandwidth_Baseline.csv","Record normal traffic ranges"],["Network_Configuration_Backup.md","Document secure configuration backups"],["Network_Change_Approval.docx","Record authorisation and rollback plans"]
+  ]},
+  {id:"endpoint-hardening",title:"Endpoint & OS Hardening",description:"Windows, Linux and workstation protection baselines",files:[
+    ["Windows_Workstation_Baseline.md","Document endpoint security settings"],["Linux_Workstation_Baseline.md","Document local host security settings"],["Disk_Encryption_Verification.csv","Track device encryption status"],["Local_Admin_Review.xlsx","Review local administrator membership"],["Endpoint_Update_Status.csv","Track supported OS and patch levels"],["Defender_Status_Review.md","Record endpoint protection health"],["USB_Device_Policy.docx","Define removable-media handling"],["Secure_Boot_Verification.md","Record secure boot configuration"],["Host_Firewall_Review.csv","Review local firewall status"],["Endpoint_Recovery_Checklist.pdf","Prepare recovery and re-enrolment steps"]
+  ]},
+  {id:"identity-access",title:"Identity & Access Management",description:"Account lifecycle, MFA, least privilege and access reviews",files:[
+    ["User_Account_Register.csv","Record approved account identifiers and owners"],["Joiner_Mover_Leaver_Checklist.docx","Manage account lifecycle changes"],["MFA_Enrolment_Register.xlsx","Track MFA rollout without storing secrets"],["Privileged_Access_Review.xlsx","Review elevated permissions"],["Service_Account_Inventory.csv","Document service account owners"],["Access_Recertification_Form.docx","Collect periodic access approval"],["SSO_Configuration_Notes.md","Document single sign-on controls"],["Session_Revocation_Runbook.md","Revoke suspicious sessions"],["Password_Manager_Policy.pdf","Define approved password manager use"],["Dormant_Account_Report.csv","Identify accounts requiring review"]
+  ]},
+  {id:"cloud-security",title:"Cloud & Infrastructure Security",description:"Cloud configuration review, access control and service resilience",files:[
+    ["Cloud_Asset_Inventory.xlsx","List approved cloud resources"],["Cloud_IAM_Review.csv","Review cloud identity and permissions"],["Storage_Access_Checklist.md","Review public and private storage access"],["Cloud_Logging_Baseline.md","Document audit logging requirements"],["Cloud_Network_Segmentation.drawio","Map trusted cloud network boundaries"],["Secret_Rotation_Register.csv","Track secret rotation metadata only"],["Cloud_Backup_Verification.md","Verify backup coverage and restore tests"],["Container_Image_Review.md","Review image provenance and patch status"],["Infrastructure_Change_Log.xlsx","Track approved infrastructure changes"],["Cloud_Incident_Contact_List.md","Record escalation contacts and responsibilities"]
+  ]},
+  {id:"web-app-defence",title:"Web Application Defence",description:"Secure configuration, headers, authentication and input-handling reviews",files:[
+    ["Web_Security_Headers_Audit.csv","Record CSP, HSTS and browser security headers"],["Cookie_Security_Review.md","Review Secure, HttpOnly and SameSite flags"],["Authentication_Flow_Review.docx","Review login and recovery flows"],["Authorisation_Matrix.xlsx","Map roles to permitted actions"],["Input_Validation_Checklist.md","Review server-side input validation"],["Dependency_Review_Register.csv","Track web dependency versions"],["TLS_Configuration_Review.md","Review supported protocol configuration"],["Error_Handling_Review.md","Avoid sensitive data in application errors"],["Upload_Handling_Checklist.pdf","Review safe file-upload controls"],["Web_Release_Security_Gate.docx","Document pre-release security checks"]
+  ]},
+  {id:"secure-development",title:"Secure Software Development",description:"Defensive coding standards, code review and software supply-chain records",files:[
+    ["Secure_Coding_Standard.md","Define safe coding requirements"],["Code_Review_Checklist.md","Review changes for correctness and safety"],["Threat_Model_Template.docx","Record trust boundaries and mitigations"],["Security_Test_Plan.xlsx","Plan authorised application tests"],["Dependency_Lockfile_Review.md","Review dependency lockfiles"],["SBOM_Register.csv","Track software bill of materials"],["Release_Signoff_Form.docx","Record reviewer and release approval"],["Secrets_Scanning_Policy.md","Prevent secrets entering source control"],["Static_Analysis_Triage.csv","Track code-analysis findings"],["Vulnerability_Fix_Verification.md","Record remediation and regression checks"]
+  ]},
+  {id:"vulnerability-patching",title:"Vulnerability & Patch Management",description:"Advisory tracking, risk prioritisation and remediation verification",files:[
+    ["Vulnerability_Register.xlsx","Track findings, owners and status"],["Vendor_Advisory_Log.csv","Record official security advisories"],["Patch_Window_Calendar.ics","Schedule approved maintenance windows"],["Risk_Acceptance_Form.docx","Document time-limited risk acceptance"],["CVSS_Assessment_Guide.pdf","Prioritise remediation by risk"],["Patch_Test_Results.xlsx","Record controlled patch validation"],["Unsupported_Software_List.csv","Track end-of-support components"],["Remediation_SLA_Matrix.md","Define target remediation windows"],["Exception_Expiry_Report.csv","Review expired security exceptions"],["Monthly_Patch_Summary.docx","Summarise patch coverage and gaps"]
+  ]},
+  {id:"incident-evidence",title:"Incident Response & Evidence",description:"Incident preparation, documentation, containment and lessons learned",files:[
+    ["Incident_Intake_Form.docx","Capture initial report and scope"],["Incident_Severity_Matrix.xlsx","Classify incident impact"],["Evidence_Collection_Log.csv","Track evidence references and custody"],["Chain_Of_Custody_Form.docx","Document evidence handling"],["Incident_Timeline.xlsx","Build an investigation timeline"],["Containment_Approval_Record.md","Record authorised containment decisions"],["Recovery_Verification_Checklist.pdf","Verify systems before return to service"],["Stakeholder_Notification_Template.docx","Prepare clear incident communications"],["Post_Incident_Review.docx","Record lessons and improvements"],["Incident_Exercise_Scenario.md","Run a tabletop response exercise"]
+  ]},
+  {id:"backup-resilience",title:"Backup & Operational Resilience",description:"Backup policy, restore validation and continuity planning",files:[
+    ["Backup_Asset_Matrix.xlsx","Map data sets to backup schedules"],["Backup_Retention_Policy.md","Define retention and deletion rules"],["Restore_Test_Register.csv","Track successful restore exercises"],["Offline_Backup_Checklist.pdf","Verify isolated backup copies"],["Recovery_Time_Objectives.xlsx","Document target recovery time"],["Recovery_Point_Objectives.xlsx","Document target recovery point"],["Disaster_Recovery_Runbook.docx","Record recovery responsibilities"],["Business_Continuity_Template.docx","Plan essential service continuity"],["Backup_Encryption_Review.md","Review protection of backup media"],["Quarterly_Recovery_Exercise.md","Record resilience exercise outcomes"]
+  ]},
+  {id:"privacy-data",title:"Privacy & Data Protection",description:"Data minimisation, retention, privacy requests and safe handling",files:[
+    ["Data_Processing_Register.xlsx","Record processing purposes and owners"],["Data_Retention_Schedule.csv","Define retention periods"],["Privacy_Impact_Assessment.docx","Assess privacy risks"],["Data_Subject_Request_Log.csv","Track privacy requests"],["Sensitive_Data_Handling.md","Document approved handling rules"],["Data_Breach_Notification_Checklist.pdf","Record notification decision steps"],["Data_Deletion_Verification.csv","Track verified deletion"],["Encryption_At_Rest_Review.md","Review storage protection"],["Third_Party_Privacy_Review.xlsx","Assess vendor data handling"],["Privacy_Notice_Review.docx","Review clear privacy notices"]
+  ]},
+  {id:"awareness-policy",title:"Security Awareness & Policies",description:"Training, acceptable use, governance and user awareness",files:[
+    ["Acceptable_Use_Policy.docx","Define acceptable system use"],["Security_Awareness_Plan.xlsx","Plan user awareness sessions"],["Phishing_Reporting_Guide.pdf","Explain how users report suspicious messages"],["Remote_Work_Security.md","Document safe remote-work practices"],["Removable_Media_Guidance.md","Explain approved removable-media use"],["Security_Training_Attendance.csv","Track training completion"],["Policy_Exception_Form.docx","Record approved policy exceptions"],["Secure_Travel_Checklist.pdf","Prepare devices for travel"],["New_Starter_Security_Brief.md","Provide onboarding security guidance"],["Annual_Policy_Review.xlsx","Track policy review and approval"]
+  ]}
+];
+hackingCatalogue.children.push(...cyberArchiveGroups.map(group=>
+  explorerFolder("hack-archive-"+group.id,group.title,group.description,securityFiles("archive-"+group.id,group.files.map((file,index)=>[String(index+1),file[0],file[1]] as SecurityCatalogRow)))
+));
+
+/* A structured source-code archive: 10 domains × 5 project folders × 10 file entries = 500 file entries. */
+type SourceArchiveTrack = {id:string;title:string;description:string;projects:string[];files:[string,string][]};
+const sourceArchiveTracks:SourceArchiveTrack[] = [
+  {id:"foundations",title:"01 · Foundations & PC Utilities",description:"Command-line learning, PC maintenance and practical utilities · archive templates",projects:["PC Setup & Troubleshooting Notes (2011)","Windows Batch Toolkit (2012)","Python Basics Lab (2013)","File Organisation Utility (2015)","System Inventory Tool (2018)"],files:[["README.md","Project overview and local setup notes"],["NOTES.md","Technical notes and design decisions"],["src/main.py","Utility entry point · sample structure"],["src/inventory.py","Read-only inventory module"],["src/file_rules.py","Local file organisation rules"],["config/settings.json","Example settings without secrets"],["data/sample.csv","Non-sensitive sample records"],["tests/test_inventory.py","Unit-test example"],["docs/USER_GUIDE.md","Usage and maintenance notes"],["CHANGELOG.md","Project change history"]]},
+  {id:"windows",title:"02 · Windows & Desktop Software",description:"Desktop interfaces, Windows services and local automation · archive templates",projects:["Desktop Shell Experiments (2011)","Windows Utility Collection (2013)","File Manager Prototype (2016)","Hardware Monitor Interface (2021)","Desktop Dashboard (2024)"],files:[["README.md","Desktop project overview"],["App.xaml","Application resources and startup"],["MainWindow.xaml","Window layout definition"],["MainWindow.xaml.cs","Window interaction logic"],["Models/AppSettings.cs","Typed application settings"],["Services/FileService.cs","Local file service abstraction"],["ViewModels/MainViewModel.cs","Presentation state"],["Tests/App.Tests.csproj","Test project example"],["app.manifest","Windows application manifest"],["CHANGELOG.md","Release and change history"]]},
+  {id:"web",title:"03 · Web & Frontend Development",description:"HTML, CSS, JavaScript, React and responsive web experiences · archive templates",projects:["HTML Page Experiments (2011)","CSS Layout Practice (2013)","JavaScript UI Widgets (2015)","Responsive Portfolio (2018)","Next.js Workspace (2024)"],files:[["README.md","Website overview and local run notes"],["app/page.tsx","Page entry and composition"],["app/layout.tsx","Root layout and metadata"],["components/Header.tsx","Reusable navigation component"],["components/Workspace.tsx","Main application interface"],["styles/tokens.css","Colour and spacing tokens"],["lib/routes.ts","Navigation helpers"],["tests/ui.test.tsx","Interface behaviour tests"],["public/assets.json","Asset catalogue reference"],["CHANGELOG.md","Frontend iteration history"]]},
+  {id:"backend",title:"04 · Backend & API Services",description:"Typed APIs, validation, authentication concepts and service organisation · archive templates",projects:["REST API Learning Project (2014)","Node Service Prototype (2016)","Python Service Prototype (2018)","Content API Design (2022)","Workspace Service Layer (2026)"],files:[["README.md","Service overview and local setup"],["src/server.ts","Service bootstrap"],["src/routes/index.ts","API route registration"],["src/controllers/main.ts","Request handling layer"],["src/services/core.ts","Business logic module"],["src/models/record.ts","Typed data model"],["src/repositories/store.ts","Storage boundary"],["openapi.yaml","API contract example"],["tests/service.test.ts","Service test examples"],["CHANGELOG.md","API change history"]]},
+  {id:"android",title:"05 · Android & Kotlin Applications",description:"Android Studio, Kotlin, Jetpack Compose and mobile app architecture · archive templates",projects:["Android Layout Experiments (2014)","Kotlin Practice Projects (2018)","Motorcycle Calculator Concept (2021)","ZP BILL Structure (2023)","ZP MOTOR ENGINE PRO Structure (2026)"],files:[["README.md","Android project overview"],["app/src/main/AndroidManifest.xml","Application manifest"],["app/src/main/java/MainActivity.kt","Activity entry point"],["app/src/main/java/ui/HomeScreen.kt","Compose screen"],["app/src/main/java/ui/AppTheme.kt","Material theme"],["app/src/main/java/data/AppDatabase.kt","Room database structure"],["app/src/main/java/data/AppRepository.kt","Data access boundary"],["app/src/test/AppTest.kt","Unit-test example"],["app/build.gradle.kts","Android build configuration"],["CHANGELOG.md","Mobile project history"]]},
+  {id:"workshop",title:"06 · Workshop & Motorcycle Systems",description:"Motorcycle reference data, workshop billing and diagnostic application concepts · archive templates",projects:["Motorcycle Spec Database (2018)","Workshop Billing Prototype (2020)","Target CR Calculator (2022)","ZP BILL Enhancements (2024)","MOTO DIAG Reference System (2026)"],files:[["README.md","Workshop software overview"],["data/motorcycles.csv","Example motorcycle specification records"],["data/parts.csv","Example part catalogue"],["src/calculations/engine.ts","Engine calculation module"],["src/billing/invoice.ts","Invoice and balance model"],["src/customers/customer.ts","Customer record model"],["src/diagnostics/error-codes.json","Diagnostic reference structure"],["tests/calculations.test.ts","Calculation test cases"],["docs/workshop-flow.md","Workshop workflow notes"],["CHANGELOG.md","Project change history"]]},
+  {id:"gaming",title:"07 · Gaming Utilities & Game Data",description:"Game data, overlays, OCR concepts and helper applications · archive templates",projects:["Game Configuration Notes (2013)","Game Data Catalogue (2016)","Ragnarok Helper Tools (2019)","Hexrut Element Detector (2023)","Game Overlay Workspace (2026)"],files:[["README.md","Gaming utility overview"],["src/main.py","Utility entry point"],["src/overlay/overlay_manager.py","Overlay window management"],["src/vision/image_matcher.py","Local image matching interface"],["src/data/monster_catalog.json","Example game data catalogue"],["src/data/element_rules.json","Example element reference data"],["config/overlay.json","Overlay layout settings"],["tests/test_catalog.py","Data and parsing test examples"],["docs/authorised-use.md","Safe and fair-use notes"],["CHANGELOG.md","Utility change history"]]},
+  {id:"databases",title:"08 · Databases & Data Management",description:"Relational data, indexing, migrations and searchable catalogues · archive templates",projects:["SQLite Learning Database (2015)","Customer Record Store (2018)","Motorcycle Catalogue DB (2021)","Media Archive Index (2024)","Workspace Data Model (2026)"],files:[["README.md","Database overview"],["schema/tables.sql","Table definitions"],["schema/indexes.sql","Index definitions"],["migrations/001_initial.sql","Initial migration"],["src/database.ts","Database connection boundary"],["src/repositories/catalog.ts","Catalogue repository"],["data/seed.example.json","Non-sensitive seed records"],["tests/repository.test.ts","Repository test examples"],["docs/backup-restore.md","Backup and restore notes"],["CHANGELOG.md","Schema change history"]]},
+  {id:"security",title:"09 · Defensive Security & Auditing",description:"Read-only security reviews, asset inventory and incident documentation · archive templates",projects:["Linux Baseline Notes (2017)","Authentication Log Review (2019)","File Hash Inventory (2021)","TLS Certificate Checker (2024)","Security Audit Toolkit (2026)"],files:[["README.md","Defensive tool overview and authorised scope"],["scripts/system_inventory.py","Read-only system inventory"],["scripts/hash_inventory.py","Local file hash inventory"],["scripts/parse_auth_log.py","Local authentication-log review"],["scripts/tls_certificate_check.py","TLS certificate inspection"],["scripts/security_headers.py","Read-only HTTP security-header review"],["config/allowlist.example.json","Example approved targets and scope"],["reports/audit-template.md","Security review report template"],["tests/test_parsers.py","Parser test examples"],["CHANGELOG.md","Audit-tool change history"]]},
+  {id:"devops",title:"10 · DevOps, Build & Release",description:"Version control, CI, build configuration and release management · archive templates",projects:["Git Workflow Notes (2015)","Build Automation (2018)","CI Pipeline Experiments (2021)","Container Setup (2024)","HEXRUT Release Workflow (2026)"],files:[["README.md","Build and release overview"],[".gitignore","Generated file exclusions"],[".env.example","Non-secret environment variable names"],["Dockerfile","Container build example"],["docker-compose.yml","Local service composition"],[".github/workflows/ci.yml","Continuous integration workflow"],["scripts/build.sh","Local build helper"],["scripts/backup.sh","Local project backup helper"],["docs/release-checklist.md","Release verification checklist"],["CHANGELOG.md","Release notes"]]}
+];
+const sourceArchiveFiles = sourceArchiveTracks.map(track=>
+  explorerFolder("source-archive-"+track.id,track.title,track.description,track.projects.map((project,projectIndex)=>
+    explorerFolder("source-archive-project-"+track.id+"-"+(projectIndex+1),project,"Project structure template · 10 catalogue file entries · not a claim of a completed public release",track.files.map((file,fileIndex)=>
+      explorerFile("source-archive-file-"+track.id+"-"+(projectIndex+1)+"-"+(fileIndex+1),file[0],file[1]+" · sample listing")
+    ))
+  ))
+);
+const sourceRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="source-code");
+if(sourceRoot) sourceRoot.children.push(...sourceArchiveFiles);
+
+/* Regional movie shelves used by the catalogue's Malay, Indo and Korean filters. */
+const moviesRoot=explorerTree.find((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id==="movies");
+if(moviesRoot) moviesRoot.children.push(
+  movieCollection("movies-malay","Malay Films","Malaysia · Malay-language film catalogue",[
+    ["ms-munafik2","Munafik 2",2018,"Horror"],["ms-mat-kilau","Mat Kilau",2022,"Action"],["ms-airforce","Air Force The Movie: Selagi Bernyawa",2022,"Action"],["ms-polis-evo3","Polis Evo 3",2023,"Action"],["ms-sheriff","Sheriff",2024,"Thriller"],["ms-blood-brothers","Blood Brothers: Bara Naga",2025,"Action"],["ms-papa-zola","Papa Zola The Movie",2025,"Animation"],["ms-ejen-ali2","Ejen Ali The Movie 2",2025,"Animation"],["ms-duyung","Duyung: Legenda Aurora",2025,"Adventure"]
+  ]),
+  movieCollection("movies-indo","Indonesian Films","Indonesia · Indonesian-language film catalogue",[
+    ["id-kkn","KKN di Desa Penari",2022,"Horror"],["id-sewu-dino","Sewu Dino",2023,"Horror"],["id-agak-laen","Agak Laen",2024,"Comedy"],["id-siksa-kubur","Siksa Kubur",2024,"Horror"],["id-shadow-strays","The Shadow Strays",2024,"Action"],["id-jumbo","Jumbo",2025,"Animation"],["id-perempuan-sial","Perempuan Pembawa Sial",2025,"Horror"]
+  ]),
+  movieCollection("movies-korean","Korean Films","Korea · Korean-language film catalogue",[
+    ["kr-train-busan","Train to Busan",2016,"Thriller"],["kr-gangster-cop","The Gangster, the Cop, the Devil",2019,"Action"],["kr-parasite","Parasite",2019,"Drama"],["kr-decision","Decision to Leave",2022,"Mystery"],["kr-1212","12.12: The Day",2023,"Drama"],["kr-exhuma","Exhuma",2024,"Horror"],["kr-roundup","The Roundup: Punishment",2024,"Action"]
+  ])
+);
+
 function organiseGameEntries(entry:ExplorerEntry):ExplorerEntry {
   if(entry.kind==="file") return buildGameDirectory(entry);
   // Keep the separately modelled online Ragnarok client directory intact.
@@ -950,6 +1033,62 @@ function ExplorerEmptyState({folder}:{folder:ExplorerFolderEntry|null}) {
     <small>HEX / DIRECTORY</small>
   </div>;
 }
+
+const MOVIE_FILTERS=["Latest","All","Animation","Action","Comedy","Drama","Horror","Sci-Fi","Thriller","Malay","Indo","Korean"];
+function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}) {
+  const [filter,setFilter]=useState("Latest");
+  const [query,setQuery]=useState("");
+  const regionalIds:Record<string,string>={Malay:"movies-malay",Indo:"movies-indo",Korean:"movies-korean"};
+  const entries=root.children.flatMap(collection=>{
+    if(collection.kind!=="folder")return [];
+    return collection.children.filter((item):item is ExplorerFolderEntry=>item.kind==="folder"&&item.id.startsWith("movie-")).map(movie=>({movie,collectionId:collection.id}));
+  });
+  const standard=entries.filter(entry=>!Object.values(regionalIds).includes(entry.collectionId));
+  const uniqueStandard=Array.from(new Map(standard.map(entry=>[entry.movie.name,entry])).values());
+  const q=query.trim().toLowerCase();
+  let visible=filter in regionalIds
+    ? entries.filter(entry=>entry.collectionId===regionalIds[filter])
+    : uniqueStandard;
+  if(["Animation","Action","Comedy","Drama","Horror","Sci-Fi","Thriller"].includes(filter)){
+    visible=visible.filter(entry=>entry.movie.description.toLowerCase().includes(filter.toLowerCase()));
+  }
+  if(filter==="Latest") visible=visible.sort((a,b)=>Number((b.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)-Number((a.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)).slice(0,20);
+  if(q) visible=visible.filter(entry=>(entry.movie.name+" "+entry.movie.description).toLowerCase().includes(q));
+  const featured=visible[0]||uniqueStandard.slice().sort((a,b)=>Number((b.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0)-Number((a.movie.name.match(/\\((\\d{4})\\)/)||[])[1]||0))[0];
+  const yearOf=(name:string)=>(name.match(/\\((\\d{4})\\)/)||[])[1]||"—";
+  const titleOf=(name:string)=>name.replace(/\\s*\\(\\d{4}\\)$/,"");
+  const label=filter==="Latest"?"LATEST UPDATES":filter==="All"?"ALL MOVIES":filter.toUpperCase()+" COLLECTION";
+  return <div className="movie-catalogue">
+    <header className="movie-catalogue-head">
+      <div className="movie-catalogue-brand"><span><Film size={19}/></span><div><small>HEXRUT MEDIA LIBRARY</small><h2>Movies<span>.</span></h2></div></div>
+      <label className="movie-catalogue-search"><Search size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search movie title..." aria-label="Search movies"/></label>
+      <button className="movie-catalogue-back" type="button" onClick={onBack}><Home size={14}/> This PC</button>
+    </header>
+    <nav className="movie-catalogue-nav" aria-label="Movie categories">
+      {MOVIE_FILTERS.map(item=><button type="button" key={item} className={filter===item?"active":""} onClick={()=>setFilter(item)}>{item}</button>)}
+    </nav>
+    {featured&&<section className="movie-feature">
+      <div className="movie-feature-copy"><span className="movie-feature-kicker"><i/> FEATURED IN THE LIBRARY</span><h3>{titleOf(featured.movie.name)}</h3><p>{yearOf(featured.movie.name)} · {featured.movie.description.split("·").slice(1,2).join("").trim()||"Movie"} · Catalogue entry</p><div className="movie-feature-tags"><span>FILM ARCHIVE</span><span>SUBTITLE METADATA</span><span>NO STREAM LINK</span></div><small>Browse the catalogue and its title metadata. Playback and file opening are disabled.</small></div>
+      <div className="movie-feature-art"><span>HEXRUT<br/>CINEMA</span><b>{titleOf(featured.movie.name)}</b><small>{yearOf(featured.movie.name)}</small><i>FEATURED TITLE</i></div>
+    </section>}
+    <div className="movie-catalogue-section">
+      <div className="movie-catalogue-section-title"><div><span>{label}</span><h3>{filter==="Latest"?"Recently added titles":filter==="All"?"Browse the collection":filter+" titles"}</h3></div><b>{visible.length} TITLES</b></div>
+      {visible.length?<div className="movie-catalogue-grid">
+        {visible.map((entry,index)=><article className="movie-catalogue-card" key={entry.movie.id}>
+          <div className={"movie-catalogue-poster poster-tone-"+(index%8)}>
+            <span className="movie-poster-mark">HEX / FILM ARCHIVE</span>
+            <b>{titleOf(entry.movie.name)}</b>
+            <small>{yearOf(entry.movie.name)}</small>
+            <i>{regionalIds[filter]?"MALAYSUB":"CATALOGUE"}</i>
+          </div>
+          <div className="movie-catalogue-meta"><strong>{titleOf(entry.movie.name)}</strong><span>{yearOf(entry.movie.name)} <i>·</i> {entry.movie.description.split("·").slice(1,2).join("").trim()||"Feature film"}</span></div>
+        </article>)}
+      </div>:<div className="movie-catalogue-empty"><Search size={22}/><strong>No matching titles</strong><span>Try a different title or category. This is a catalogue-only view.</span></div>}
+    </div>
+    <footer className="movie-catalogue-foot"><span><Film size={13}/> {entries.length} catalogue entries including regional shelves</span><span><ShieldCheck size={13}/> FILE PREVIEW & PLAYBACK DISABLED</span></footer>
+  </div>;
+}
+
 function FileExplorer(){
   const [path,setPath]=useState<string[]>([]);
   const [query,setQuery]=useState("");
@@ -959,6 +1098,8 @@ function FileExplorer(){
   const folderCount=filtered.filter(item=>item.kind==="folder").length;
   const fileCount=filtered.length-folderCount;
   const breadcrumbs=path.map(id=>findExplorerFolder(explorerTree,id)).filter((item):item is ExplorerFolderEntry=>item!==null);
+  const moviesRoot=findExplorerFolder(explorerTree,"movies");
+  if(path.length===1&&path[0]==="movies"&&moviesRoot) return <div className="app-page explorer-page"><MovieCatalogue root={moviesRoot} onBack={()=>{setPath([]);setQuery("");}}/></div>;
   return <div className="app-page explorer-page">
     <PanelTitle eyebrow="PERSONAL / FILE SYSTEM" title="File Explorer." description="Browse folders and file listings. File previews and opening are disabled."/>
     <div className="explorer-location">
