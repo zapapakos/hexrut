@@ -800,7 +800,7 @@ const explorerTree:ExplorerEntry[]=[
         explorerFile("proj-moto-scan","LiveScannerScreen.kt","Scanner UI"),
         explorerFile("proj-moto-history","ScanHistory.kt","Diagnostic history")
       ]),
-      explorerFolder("project-hexrut-detector","HEXRUT Element Detector","Desktop overlay and detection project layout",[
+      explorerFolder("project-hexrut-detector","hexrut Element Detector","Desktop overlay and detection project layout",[
         explorerFile("proj-detector-main","main.py","Application entry point"),
         explorerFile("proj-detector-overlay","overlay.py","Overlay window logic"),
         explorerFile("proj-detector-ocr","ocr_engine.py","OCR processing module"),
@@ -1481,7 +1481,7 @@ const sourceLanguageTracks:SourceLanguageTrack[]=[
     id:"csharp-dotnet",
     title:"03 · C# / .NET Desktop",
     description:"Windows desktop applications · .NET, WPF, WinUI, MVVM and dependency injection",
-    projects:["HEXRUT Windows Companion (2026)","Desktop Hardware Monitor (2024)","Workshop Invoice Manager (2021)","Windows File Explorer Utility (2018)","Diagnostics Dashboard Client (2015)"],
+    projects:["hexrut Windows Companion (2026)","Desktop Hardware Monitor (2024)","Workshop Invoice Manager (2021)","Windows File Explorer Utility (2018)","Diagnostics Dashboard Client (2015)"],
     rootFiles:[["README.md","Desktop application overview and build instructions"],["DesktopApp.sln","Visual Studio solution"],["Directory.Build.props","Shared .NET build properties"],["global.json","Pinned .NET SDK selection"]],
     folders:[
       {name:"src/DesktopApp",description:"WPF or WinUI application entry and view layer",files:[["App.xaml","Application resources and startup"],["MainWindow.xaml","Main window layout"],["MainWindow.xaml.cs","Window code-behind"],["MainViewModel.cs","Main window view model"]]},
@@ -1520,7 +1520,7 @@ const sourceLanguageTracks:SourceLanguageTrack[]=[
     id:"typescript-nextjs",
     title:"06 · TypeScript / Next.js / React",
     description:"Full-stack TypeScript applications · Next.js, React, Node.js, typed APIs and modern UI",
-    projects:["HEXRUT OS · Personal Workspace (2026)","Media Catalogue Interface (2024)","Personal Portfolio Dashboard (2023)","Workshop Data Portal (2025)","System Telemetry Dashboard (2022)"],
+    projects:["hexrut OS · Personal Workspace (2026)","Media Catalogue Interface (2024)","Personal Portfolio Dashboard (2023)","Workshop Data Portal (2025)","System Telemetry Dashboard (2022)"],
     rootFiles:[["README.md","Application overview and local run instructions"],["package.json","Scripts and JavaScript dependencies"],["pnpm-lock.yaml","Locked package dependency graph"],["tsconfig.json","TypeScript compiler settings"]],
     folders:[
       {name:"src/app",description:"Next.js App Router pages, layouts and server endpoints",files:[["layout.tsx","Root layout and metadata"],["page.tsx","Home page and route composition"],["loading.tsx","Route loading state"],["error.tsx","Route-level error boundary"]]},
@@ -2050,7 +2050,7 @@ function MovieCatalogue({root,onBack}:{root:ExplorerFolderEntry;onBack:()=>void}
   const heading=filter==="All Titles"?"Browse all movie titles":filter+" movies";
   return <div className="movie-catalogue">
     <header className="movie-catalogue-head">
-      <div className="movie-catalogue-brand"><span><Film size={21}/></span><div><small>HEXRUT MEDIA LIBRARY</small><h2>Movies<span>.</span></h2><em>COUNTRY COLLECTIONS · 13 REGIONS</em></div></div>
+      <div className="movie-catalogue-brand"><span><Film size={21}/></span><div><small>hexrut MEDIA LIBRARY</small><h2>Movies<span>.</span></h2><em>COUNTRY COLLECTIONS · 13 REGIONS</em></div></div>
       <label className="movie-catalogue-search"><Search size={17}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search title, year or genre..." aria-label="Search movies"/></label>
       <button className="movie-catalogue-back" type="button" onClick={onBack}><Home size={15}/> This PC</button>
     </header>
@@ -2417,7 +2417,7 @@ export default function AppContent({appId,appName}:{appId:AppId;appName:string})
       {year:"2017 – 2018",title:"Game Systems & Custom Tools",category:"GAMING / TOOLS",icon:Wrench,tone:"cyan",description:"Gaming interest developed into technical curiosity about configuration files, game systems, utilities and in-game information. The focus shifted towards understanding how tools work and how useful information can be presented clearly. Research and practical experimentation became an important part of this chapter.",tags:["Game Utilities","Configuration","Technical Research"]},
       {year:"2019 – 2020",title:"Building Useful Utilities",category:"PRACTICAL TOOLS",icon:Gauge,tone:"gold",description:"Everyday needs began to look like opportunities for useful tools. Calculations, repeated tasks and scattered information could be made simpler through better organisation and purpose-built utilities. This chapter reflects a practical mindset: build something that solves a real problem and is straightforward to use.",tags:["Workflow","Useful Tools","Organisation"]},
       {year:"2021 – 2023",title:"Android Apps & Practical Projects",category:"APP DEVELOPMENT",icon:Smartphone,tone:"gold",description:"Application development became a new direction for turning ideas into working features. Exploring Android Studio, Kotlin and Jetpack Compose connected interface design with input fields, calculations and data handling. Project ideas such as motorcycle tools, workshop billing and diagnostic utilities reflect an interest in software built around real tasks.",tags:["Android Studio","Kotlin","Jetpack Compose","App Design"]},
-      {year:"2024 – PRESENT",title:"Web Systems & HEXRUT OS",category:"WEB / SYSTEMS",icon:ShieldCheck,tone:"red",description:"The journey continues across web development, desktop-style experiences, game utilities and cybersecurity learning. Working with tools such as Next.js and TypeScript has helped shape HEXRUT OS into a personal digital environment. The focus remains on learning, building useful features and approaching security work responsibly and only within authorised environments.",tags:["Next.js","TypeScript","HEXRUT OS","Cybersecurity","Continuous Learning"]}
+      {year:"2024 – PRESENT",title:"Web Systems & hexrut OS",category:"WEB / SYSTEMS",icon:ShieldCheck,tone:"red",description:"The journey continues across web development, desktop-style experiences, game utilities and cybersecurity learning. Working with tools such as Next.js and TypeScript has helped shape hexrut OS into a personal digital environment. The focus remains on learning, building useful features and approaching security work responsibly and only within authorised environments.",tags:["Next.js","TypeScript","hexrut OS","Cybersecurity","Continuous Learning"]}
     ];
     const tracks=[
       {title:"Coding",detail:"Apps · Web · Desktop tools",icon:Code2,tone:"gold"},
