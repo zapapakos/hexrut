@@ -99,6 +99,183 @@ const explorerTree:ExplorerEntry[]=[
         explorerFile("ronw-zlib","zlib.dll","Application extension · 173 KB")
       ])
     ]),
+    explorerFolder("games-pc-library","PC & Console Library","Expanded catalogue of PC and console favourites",[
+      explorerFile("pc-ghost-tsushima","Ghost of Tsushima Director's Cut","Action adventure · Open world"),
+      explorerFile("pc-horizon-zero","Horizon Zero Dawn Complete Edition","Action RPG · Open world"),
+      explorerFile("pc-horizon-west","Horizon Forbidden West Complete Edition","Action RPG · Open world"),
+      explorerFile("pc-spiderman","Marvel's Spider-Man Remastered","Action adventure"),
+      explorerFile("pc-spiderman-miles","Marvel's Spider-Man: Miles Morales","Action adventure"),
+      explorerFile("pc-uncharted","Uncharted: Legacy of Thieves Collection","Action adventure"),
+      explorerFile("pc-daysgone","Days Gone","Open world · Survival"),
+      explorerFile("pc-control","Control Ultimate Edition","Action · Supernatural"),
+      explorerFile("pc-deathstranding","Death Stranding Director's Cut","Action adventure"),
+      explorerFile("pc-mgs5","Metal Gear Solid V: The Phantom Pain","Stealth action"),
+      explorerFile("pc-mass-effect","Mass Effect Legendary Edition","Sci-fi RPG"),
+      explorerFile("pc-dragonage","Dragon Age: Inquisition","Fantasy RPG"),
+      explorerFile("pc-fallout4","Fallout 4","Open world RPG"),
+      explorerFile("pc-falloutnv","Fallout: New Vegas","Open world RPG"),
+      explorerFile("pc-starfield","Starfield","Sci-fi RPG"),
+      explorerFile("pc-dishonored2","Dishonored 2","Stealth action"),
+      explorerFile("pc-prey","Prey","Sci-fi immersive sim"),
+      explorerFile("pc-metroexodus","Metro Exodus","FPS · Survival"),
+      explorerFile("pc-farcry3","Far Cry 3","Open world FPS"),
+      explorerFile("pc-farcry5","Far Cry 5","Open world FPS"),
+      explorerFile("pc-farcry6","Far Cry 6","Open world FPS"),
+      explorerFile("pc-borderlands3","Borderlands 3","Looter shooter"),
+      explorerFile("pc-titanfall2","Titanfall 2","FPS · Mecha"),
+      explorerFile("pc-outerworlds","The Outer Worlds","Sci-fi RPG")
+    ]),
+    explorerFolder("games-online-mmorpg","Online Games & MMORPG","Online worlds, co-op adventures and persistent game services",[
+      explorerFile("on-ffxiv","Final Fantasy XIV Online"," MMORPG · PC / Console"),
+      explorerFile("on-eso","The Elder Scrolls Online"," MMORPG · PC / Console"),
+      explorerFile("on-gw2","Guild Wars 2"," MMORPG · PC"),
+      explorerFile("on-lostark","Lost Ark","Action MMORPG · PC"),
+      explorerFile("on-bdo","Black Desert Online"," MMORPG · PC / Console"),
+      explorerFile("on-newworld","New World"," MMORPG · PC"),
+      explorerFile("on-throne","Throne and Liberty"," MMORPG · PC / Console"),
+      explorerFile("on-albion","Albion Online","Sandbox MMORPG · PC / Mobile"),
+      explorerFile("on-runescape","RuneScape"," MMORPG · PC / Mobile"),
+      explorerFile("on-osrs","Old School RuneScape"," MMORPG · PC / Mobile"),
+      explorerFile("on-eve","EVE Online","Space MMORPG · PC"),
+      explorerFile("on-maplestory","MapleStory","2D MMORPG · PC"),
+      explorerFile("on-warframe","Warframe","Online action · Co-op"),
+      explorerFile("on-destiny2","Destiny 2","Online FPS · Co-op"),
+      explorerFile("on-division2","Tom Clancy's The Division 2","Online looter shooter"),
+      explorerFile("on-monsterhunterrise","Monster Hunter Rise","Online co-op · Action RPG"),
+      explorerFile("on-phantasy","Phantasy Star Online 2: New Genesis","Online action RPG"),
+      explorerFile("on-neverwinter","Neverwinter","Fantasy MMORPG · PC / Console"),
+      explorerFile("on-star-trek","Star Trek Online","Sci-fi MMORPG · PC / Console")
+    ]),
+    explorerFolder("games-mobile-library","Mobile Games","Mobile action, RPG, strategy and competitive games",[
+      explorerFile("mob-mlbb","Mobile Legends: Bang Bang","MOBA · Android / iOS"),
+      explorerFile("mob-pubgm","PUBG Mobile","Battle royale · Android / iOS"),
+      explorerFile("mob-codm","Call of Duty: Mobile","FPS · Android / iOS"),
+      explorerFile("mob-freefire","Garena Free Fire","Battle royale · Android / iOS"),
+      explorerFile("mob-hok","Honor of Kings","MOBA · Android / iOS"),
+      explorerFile("mob-aov","Arena of Valor","MOBA · Android / iOS"),
+      explorerFile("mob-wildrift","League of Legends: Wild Rift","MOBA · Android / iOS"),
+      explorerFile("mob-clashroyale","Clash Royale","Strategy · Android / iOS"),
+      explorerFile("mob-clashclans","Clash of Clans","Strategy · Android / iOS"),
+      explorerFile("mob-pokemon-go","Pokémon GO","Location-based · Android / iOS"),
+      explorerFile("mob-roblox","Roblox","Online platform · Android / iOS / PC"),
+      explorerFile("mob-genshin","Genshin Impact","Action RPG · Mobile / PC / Console"),
+      explorerFile("mob-hsr","Honkai: Star Rail","Turn-based RPG · Mobile / PC"),
+      explorerFile("mob-zzz","Zenless Zone Zero","Action RPG · Mobile / PC"),
+      explorerFile("mob-wuwa","Wuthering Waves","Action RPG · Mobile / PC"),
+      explorerFile("mob-reverse1999","Reverse: 1999","Strategy RPG · Mobile / PC"),
+      explorerFile("mob-arknights","Arknights","Tower defense RPG · Mobile"),
+      explorerFile("mob-bluearchive","Blue Archive","RPG · Mobile"),
+      explorerFile("mob-cookie","CookieRun: Kingdom","Strategy RPG · Mobile"),
+      explorerFile("mob-asphalt","Asphalt Legends","Arcade racing · Mobile / PC / Console"),
+      explorerFile("mob-brawlstars","Brawl Stars","Arena action · Mobile"),
+      explorerFile("mob-stumble","Stumble Guys","Party game · Mobile / PC")
+    ]),
+    explorerFolder("games-racing-library","Racing & Driving","Sim racing, street racing, rally and driving games",[
+      explorerFile("race-assetto","Assetto Corsa","Racing simulation · PC / Console"),
+      explorerFile("race-acc","Assetto Corsa Competizione","GT racing simulation"),
+      explorerFile("race-f1-23","F1 23","Formula racing"),
+      explorerFile("race-f1-24","F1 24","Formula racing"),
+      explorerFile("race-dirt2","DiRT Rally 2.0","Rally simulation"),
+      explorerFile("race-wrc","EA Sports WRC","Rally simulation"),
+      explorerFile("race-pcars2","Project CARS 2","Motorsport simulation"),
+      explorerFile("race-auto2","Automobilista 2","Racing simulation"),
+      explorerFile("race-iracing","iRacing","Online motorsport simulation"),
+      explorerFile("race-beamng","BeamNG.drive","Vehicle simulation"),
+      explorerFile("race-carx","CarX Drift Racing Online","Drifting · Online"),
+      explorerFile("race-crew","The Crew Motorfest","Open-world racing"),
+      explorerFile("race-tdusc","Test Drive Unlimited Solar Crown","Open-world racing"),
+      explorerFile("race-gt7","Gran Turismo 7","Console racing simulation"),
+      explorerFile("race-forza-motorsport","Forza Motorsport","Racing simulation"),
+      explorerFile("race-nfsheat","Need for Speed Heat","Street racing"),
+      explorerFile("race-nfsunbound","Need for Speed Unbound","Street racing"),
+      explorerFile("race-burnout","Burnout Paradise Remastered","Arcade racing"),
+      explorerFile("race-trackmania","Trackmania","Time attack · Racing"),
+      explorerFile("race-hotwheels","Hot Wheels Unleashed 2: Turbocharged","Arcade racing")
+    ]),
+    explorerFolder("games-shooter-library","FPS & Shooter Collection","Competitive, tactical, military and co-operative shooters",[
+      explorerFile("fps-valorant","Valorant","Tactical FPS · Online"),
+      explorerFile("fps-cs2","Counter-Strike 2","Tactical FPS · Online"),
+      explorerFile("fps-finals","The Finals","Arena FPS · Online"),
+      explorerFile("fps-tarkov","Escape from Tarkov","Extraction FPS"),
+      explorerFile("fps-readyornot","Ready or Not","Tactical FPS · Co-op"),
+      explorerFile("fps-insurgency","Insurgency: Sandstorm","Tactical FPS"),
+      explorerFile("fps-arma3","Arma 3","Military simulation"),
+      explorerFile("fps-squad","Squad","Team-based tactical FPS"),
+      explorerFile("fps-hellletloose","Hell Let Loose","WWII tactical FPS"),
+      explorerFile("fps-battlefield1","Battlefield 1","Military FPS"),
+      explorerFile("fps-battlefield2042","Battlefield 2042","Modern warfare FPS"),
+      explorerFile("fps-doom-eternal","Doom Eternal","Fast-paced FPS"),
+      explorerFile("fps-wolf2","Wolfenstein II: The New Colossus","Story FPS"),
+      explorerFile("fps-tf2","Team Fortress 2","Class-based FPS"),
+      explorerFile("fps-left4dead2","Left 4 Dead 2","Co-op zombie FPS"),
+      explorerFile("fps-payday2","PAYDAY 2","Co-op heist FPS"),
+      explorerFile("fps-deeprock","Deep Rock Galactic","Co-op sci-fi FPS"),
+      explorerFile("fps-killingfloor2","Killing Floor 2","Co-op survival FPS")
+    ]),
+    explorerFolder("games-survival-library","Survival, Horror & Sandbox","Survival crafting, exploration and horror experiences",[
+      explorerFile("surv-subnautica","Subnautica","Underwater survival"),
+      explorerFile("surv-belowzero","Subnautica: Below Zero","Underwater survival"),
+      explorerFile("surv-forest","The Forest","Survival horror · Co-op"),
+      explorerFile("surv-sonsforest","Sons of the Forest","Survival horror"),
+      explorerFile("surv-greenhell","Green Hell","Jungle survival"),
+      explorerFile("surv-raft","Raft","Ocean survival · Co-op"),
+      explorerFile("surv-rust","Rust","Online survival"),
+      explorerFile("surv-dayz","DayZ","Open-world survival"),
+      explorerFile("surv-7days","7 Days to Die","Survival crafting"),
+      explorerFile("surv-ark","ARK: Survival Ascended","Dinosaur survival"),
+      explorerFile("surv-terraria","Terraria","2D sandbox adventure"),
+      explorerFile("surv-starbound","Starbound","Sandbox exploration"),
+      explorerFile("surv-satisfactory","Satisfactory","Factory building"),
+      explorerFile("surv-factorio","Factorio","Automation strategy"),
+      explorerFile("surv-dontstarve","Don't Starve Together","Survival · Co-op"),
+      explorerFile("surv-phasmophobia","Phasmophobia","Co-op paranormal horror"),
+      explorerFile("surv-amnesia","Amnesia: The Dark Descent","Psychological horror"),
+      explorerFile("surv-outlast2","Outlast 2","Survival horror"),
+      explorerFile("surv-deadbydaylight","Dead by Daylight","Asymmetric horror · Online"),
+      explorerFile("surv-little nightmares","Little Nightmares","Atmospheric adventure")
+    ]),
+    explorerFolder("games-strategy-library","Strategy & Simulation","Management, tactical strategy, building and simulation games",[
+      explorerFile("str-civ6","Sid Meier's Civilization VI","Turn-based strategy"),
+      explorerFile("str-civ7","Sid Meier's Civilization VII","Turn-based strategy"),
+      explorerFile("str-totalwar","Total War: Three Kingdoms","Grand strategy · RTS"),
+      explorerFile("str-warhammer3","Total War: Warhammer III","Fantasy strategy"),
+      explorerFile("str-eu4","Europa Universalis IV","Grand strategy"),
+      explorerFile("str-ck3","Crusader Kings III","Grand strategy"),
+      explorerFile("str-hoi4","Hearts of Iron IV","World War strategy"),
+      explorerFile("str-stellaris","Stellaris","Space grand strategy"),
+      explorerFile("str-frostpunk","Frostpunk","City survival management"),
+      explorerFile("str-frostpunk2","Frostpunk 2","City survival management"),
+      explorerFile("str-cities2","Cities: Skylines II","City builder"),
+      explorerFile("str-planetzoo","Planet Zoo","Management simulation"),
+      explorerFile("str-jurassic","Jurassic World Evolution 2","Park management"),
+      explorerFile("str-two-point","Two Point Hospital","Management simulation"),
+      explorerFile("str-houseflipper","House Flipper 2","Renovation simulation"),
+      explorerFile("str-msfs","Microsoft Flight Simulator","Flight simulation"),
+      explorerFile("str-dcs","DCS World","Combat flight simulation"),
+      explorerFile("str-eurotruck","Euro Truck Simulator 2","Driving simulation"),
+      explorerFile("str-ats","American Truck Simulator","Driving simulation"),
+      explorerFile("str-powerwash","PowerWash Simulator","Relaxing simulation")
+    ]),
+    explorerFolder("games-indie-library","Indie & Co-op Collection","Independent, creative and co-operative games",[
+      explorerFile("ind-stardew","Stardew Valley","Farming simulation"),
+      explorerFile("ind-celeste","Celeste","Precision platformer"),
+      explorerFile("ind-dead-cells","Dead Cells","Roguelite action"),
+      explorerFile("ind-hollowknight","Hollow Knight","Metroidvania"),
+      explorerFile("ind-silksong","Hollow Knight: Silksong","Metroidvania"),
+      explorerFile("ind-cuphead","Cuphead","Run-and-gun platformer"),
+      explorerFile("ind-undertale","Undertale","Story RPG"),
+      explorerFile("ind-omori","OMORI","Psychological RPG"),
+      explorerFile("ind-inside","INSIDE","Puzzle platformer"),
+      explorerFile("ind-limbo","LIMBO","Puzzle platformer"),
+      explorerFile("ind-it-takes-two","It Takes Two","Co-op adventure"),
+      explorerFile("ind-a-way-out","A Way Out","Co-op story"),
+      explorerFile("ind-unravel2","Unravel Two","Co-op platformer"),
+      explorerFile("ind-overcooked2","Overcooked! 2","Co-op party game"),
+      explorerFile("ind-humanfallflat","Human: Fall Flat","Physics puzzle · Co-op"),
+      explorerFile("ind-astroneer","Astroneer","Space sandbox · Co-op"),
+      explorerFile("ind-grounded","Grounded","Survival adventure · Co-op"),
+      explorerFile("ind-it-takes-two-friends","Unrailed!","Co-op railway builder")
+    ]),
     explorerFolder("games-genre","By Genre","Browse titles by game type",[
       explorerFolder("genre-action","Action & Adventure","Action, stealth and open-world games",[
         explorerFile("ga-gta","Grand Theft Auto series","Open world"),explorerFile("ga-assassin","Assassin’s Creed series","Action adventure"),
@@ -187,75 +364,324 @@ const explorerTree:ExplorerEntry[]=[
       explorerFile("h-glossary","Security_Terms_Glossary.txt","Cybersecurity terminology")
     ])
   ]),
-  explorerFolder("source-code","Source Code","Sample project structures for Android and Windows apps · filenames only",[
-    explorerFolder("source-android","Android Projects","Android application source layouts by programming language",[
-      explorerFolder("android-kotlin","Kotlin","Native Android · Kotlin / Jetpack Compose",[
-        explorerFile("and-kotlin-main","MainActivity.kt","Activity entry point"),
-        explorerFile("and-kotlin-compose","MainScreen.kt","Jetpack Compose UI"),
-        explorerFile("and-kotlin-viewmodel","MainViewModel.kt","UI state and logic"),
+  explorerFolder("source-code","Source Code","Expanded development catalogue · project and filename listings",[
+    explorerFolder("source-android","Android Projects","Native and cross-platform Android development",[
+      explorerFolder("android-kotlin","Kotlin / Jetpack Compose","Native Android · modern UI and app architecture",[
+        explorerFile("and-kotlin-main","MainActivity.kt","Application entry point"),
+        explorerFile("and-kotlin-compose","MainScreen.kt","Jetpack Compose screen"),
+        explorerFile("and-kotlin-viewmodel","MainViewModel.kt","UI state and business logic"),
+        explorerFile("and-kotlin-repository","AppRepository.kt","Data access layer"),
+        explorerFile("and-kotlin-database","AppDatabase.kt","Room database"),
+        explorerFile("and-kotlin-dao","AppDao.kt","Room data access object"),
+        explorerFile("and-kotlin-model","Motorcycle.kt","Data model"),
+        explorerFile("and-kotlin-navigation","AppNavigation.kt","Navigation graph"),
+        explorerFile("and-kotlin-theme","Theme.kt","Material theme"),
+        explorerFile("and-kotlin-network","ApiService.kt","Network service interface"),
         explorerFile("and-kotlin-gradle","build.gradle.kts","Gradle Kotlin DSL"),
         explorerFile("and-kotlin-manifest","AndroidManifest.xml","App manifest")
       ]),
-      explorerFolder("android-java","Java","Native Android · Java",[
+      explorerFolder("android-java","Java","Native Android · Java and XML layouts",[
         explorerFile("and-java-main","MainActivity.java","Activity entry point"),
         explorerFile("and-java-app","MainApplication.java","Application class"),
+        explorerFile("and-java-fragment","HomeFragment.java","UI fragment"),
+        explorerFile("and-java-adapter","ItemAdapter.java","RecyclerView adapter"),
+        explorerFile("and-java-model","Motorcycle.java","Data model"),
+        explorerFile("and-java-database","DatabaseHelper.java","SQLite helper"),
         explorerFile("and-java-layout","activity_main.xml","Android layout"),
+        explorerFile("and-java-values","strings.xml","String resources"),
         explorerFile("and-java-gradle","build.gradle","Gradle build file"),
         explorerFile("and-java-manifest","AndroidManifest.xml","App manifest")
       ]),
-      explorerFolder("android-flutter","Dart / Flutter","Cross-platform Android app",[
+      explorerFolder("android-flutter","Dart / Flutter","Cross-platform mobile application",[
         explorerFile("and-dart-main","main.dart","Flutter entry point"),
-        explorerFile("and-dart-home","home_page.dart","Flutter screen"),
-        explorerFile("and-dart-model","app_model.dart","App data model"),
+        explorerFile("and-dart-home","home_page.dart","Home screen"),
+        explorerFile("and-dart-model","app_model.dart","Application data model"),
+        explorerFile("and-dart-router","app_router.dart","Navigation routes"),
+        explorerFile("and-dart-provider","app_provider.dart","State management"),
+        explorerFile("and-dart-api","api_client.dart","REST API client"),
+        explorerFile("and-dart-widget","custom_button.dart","Reusable widget"),
+        explorerFile("and-dart-test","widget_test.dart","Widget test"),
         explorerFile("and-dart-pubspec","pubspec.yaml","Flutter dependencies")
       ]),
-      explorerFolder("android-react-native","TypeScript / React Native","Cross-platform Android app",[
+      explorerFolder("android-react-native","TypeScript / React Native","Cross-platform mobile application",[
         explorerFile("and-rn-app","App.tsx","React Native app entry"),
         explorerFile("and-rn-screen","HomeScreen.tsx","Application screen"),
+        explorerFile("and-rn-navigation","RootNavigator.tsx","Navigation setup"),
+        explorerFile("and-rn-store","appStore.ts","Application state"),
+        explorerFile("and-rn-api","api.ts","API client"),
+        explorerFile("and-rn-types","types.ts","Type definitions"),
+        explorerFile("and-rn-test","App.test.tsx","Component tests"),
         explorerFile("and-rn-package","package.json","Node dependencies"),
         explorerFile("and-rn-config","app.json","Application configuration")
       ]),
-      explorerFolder("android-cpp","C++ / Android NDK","Native C++ module for Android",[
+      explorerFolder("android-cpp","C++ / Android NDK","Native C++ modules and JNI integration",[
         explorerFile("and-cpp-native","native-lib.cpp","Native implementation"),
         explorerFile("and-cpp-header","native-lib.h","Native declarations"),
+        explorerFile("and-cpp-jni","jni_bridge.cpp","JNI bridge"),
         explorerFile("and-cpp-cmake","CMakeLists.txt","Native build configuration"),
         explorerFile("and-cpp-gradle","build.gradle.kts","Android Gradle configuration")
+      ]),
+      explorerFolder("android-testing","Testing & Build","Android test suites and build configuration",[
+        explorerFile("and-test-unit","ExampleUnitTest.kt","Local unit test"),
+        explorerFile("and-test-instrumented","ExampleInstrumentedTest.kt","Device test"),
+        explorerFile("and-test-proguard","proguard-rules.pro","Release shrinker rules"),
+        explorerFile("and-test-settings","settings.gradle.kts","Gradle project settings"),
+        explorerFile("and-test-ci","android.yml","CI build workflow")
       ])
     ]),
-    explorerFolder("source-windows","Windows Projects","Windows desktop application source layouts by programming language",[
+    explorerFolder("source-windows","Windows Projects","Desktop software, utilities and Windows automation",[
       explorerFolder("windows-csharp","C# / .NET","Windows desktop · WPF / WinUI / .NET",[
         explorerFile("win-cs-program","Program.cs","Application entry point"),
         explorerFile("win-cs-window","MainWindow.xaml","WPF window layout"),
         explorerFile("win-cs-code","MainWindow.xaml.cs","Window logic"),
-        explorerFile("win-cs-project","DesktopApp.csproj",".NET project file")
+        explorerFile("win-cs-viewmodel","MainViewModel.cs","MVVM view model"),
+        explorerFile("win-cs-model","AppSettings.cs","Application settings"),
+        explorerFile("win-cs-service","FileService.cs","File system service"),
+        explorerFile("win-cs-project","DesktopApp.csproj",".NET project file"),
+        explorerFile("win-cs-sln","DesktopApp.sln","Solution file")
       ]),
       explorerFolder("windows-cpp","C++","Native Windows desktop application",[
         explorerFile("win-cpp-main","main.cpp","Application entry point"),
         explorerFile("win-cpp-window","MainWindow.cpp","Window implementation"),
         explorerFile("win-cpp-header","MainWindow.h","Window declarations"),
+        explorerFile("win-cpp-resource","resource.h","Resource identifiers"),
         explorerFile("win-cpp-cmake","CMakeLists.txt","CMake build configuration")
       ]),
       explorerFolder("windows-python","Python","Python desktop tools and utilities",[
         explorerFile("win-py-main","main.py","Application entry point"),
         explorerFile("win-py-ui","window.py","Desktop UI"),
+        explorerFile("win-py-model","models.py","Application models"),
+        explorerFile("win-py-db","database.py","Database access"),
+        explorerFile("win-py-config","config.json","Application configuration"),
         explorerFile("win-py-requirements","requirements.txt","Python packages"),
-        explorerFile("win-py-config","config.json","Application configuration")
+        explorerFile("win-py-test","test_main.py","Automated tests")
       ]),
       explorerFolder("windows-java","Java","Java desktop application",[
         explorerFile("win-java-main","Main.java","Application entry point"),
         explorerFile("win-java-frame","MainWindow.java","Swing / JavaFX window"),
+        explorerFile("win-java-controller","MainController.java","UI controller"),
+        explorerFile("win-java-model","AppModel.java","Application model"),
         explorerFile("win-java-pom","pom.xml","Maven project file")
       ]),
       explorerFolder("windows-electron","TypeScript / Electron","Cross-platform desktop shell for Windows",[
         explorerFile("win-electron-main","main.ts","Electron main process"),
+        explorerFile("win-electron-preload","preload.ts","Secure preload bridge"),
         explorerFile("win-electron-renderer","renderer.tsx","Desktop UI"),
+        explorerFile("win-electron-store","store.ts","Application state"),
         explorerFile("win-electron-package","package.json","Node project file"),
         explorerFile("win-electron-vite","vite.config.ts","Build configuration")
       ]),
       explorerFolder("windows-powershell","PowerShell","Windows automation and administration scripts",[
         explorerFile("win-ps-build","Build.ps1","Build automation"),
         explorerFile("win-ps-setup","Setup-Environment.ps1","Development environment setup"),
-        explorerFile("win-ps-maint","Maintenance.ps1","Local maintenance tasks")
+        explorerFile("win-ps-maint","Maintenance.ps1","Local maintenance tasks"),
+        explorerFile("win-ps-backup","Backup-Project.ps1","Local project backup"),
+        explorerFile("win-ps-check","System-Check.ps1","System information report")
+      ])
+    ]),
+    explorerFolder("source-web","Web Development","Frontend, backend and full-stack web applications",[
+      explorerFolder("web-nextjs","Next.js / React / TypeScript","Full-stack React application structure",[
+        explorerFile("web-next-layout","app/layout.tsx","Root application layout"),
+        explorerFile("web-next-page","app/page.tsx","Home page"),
+        explorerFile("web-next-components","components/Header.tsx","Reusable UI component"),
+        explorerFile("web-next-dashboard","components/Dashboard.tsx","Dashboard interface"),
+        explorerFile("web-next-api","app/api/route.ts","API route handler"),
+        explorerFile("web-next-types","types/index.ts","Shared TypeScript types"),
+        explorerFile("web-next-style","app/globals.css","Global styles"),
+        explorerFile("web-next-config","next.config.ts","Next.js configuration"),
+        explorerFile("web-next-package","package.json","Project dependencies")
+      ]),
+      explorerFolder("web-vue","Vue / Nuxt","Component-based frontend development",[
+        explorerFile("web-vue-app","app.vue","Application root"),
+        explorerFile("web-vue-page","pages/index.vue","Home page"),
+        explorerFile("web-vue-component","components/AppCard.vue","Vue component"),
+        explorerFile("web-vue-store","stores/app.ts","State management"),
+        explorerFile("web-vue-config","nuxt.config.ts","Nuxt configuration")
+      ]),
+      explorerFolder("web-angular","Angular","Structured TypeScript web application",[
+        explorerFile("web-ng-main","main.ts","Application bootstrap"),
+        explorerFile("web-ng-component","app.component.ts","Root component"),
+        explorerFile("web-ng-service","app.service.ts","Application service"),
+        explorerFile("web-ng-routing","app.routes.ts","Route definitions"),
+        explorerFile("web-ng-config","angular.json","Angular workspace")
+      ]),
+      explorerFolder("web-html","HTML / CSS / JavaScript","Static websites and browser interfaces",[
+        explorerFile("web-html-index","index.html","Website entry page"),
+        explorerFile("web-html-style","styles.css","Responsive style sheet"),
+        explorerFile("web-html-script","app.js","Browser application logic"),
+        explorerFile("web-html-assets","assets.json","Asset index"),
+        explorerFile("web-html-readme","README.md","Project documentation")
+      ]),
+      explorerFolder("web-node","Node.js / Express","Backend services and REST APIs",[
+        explorerFile("web-node-server","server.ts","HTTP server"),
+        explorerFile("web-node-routes","routes/index.ts","API routes"),
+        explorerFile("web-node-controller","controllers/user.ts","Request controller"),
+        explorerFile("web-node-middleware","middleware/auth.ts","Authentication middleware"),
+        explorerFile("web-node-config","config/database.ts","Database configuration"),
+        explorerFile("web-node-env",".env.example","Environment variable template")
+      ])
+    ]),
+    explorerFolder("source-backend","Backend & API","Server applications and service development",[
+      explorerFolder("backend-python","Python · FastAPI / Django","Python web services and APIs",[
+        explorerFile("back-py-main","main.py","Service entry point"),
+        explorerFile("back-py-router","routers/api.py","API routes"),
+        explorerFile("back-py-schema","schemas.py","Request and response schemas"),
+        explorerFile("back-py-model","models.py","Data models"),
+        explorerFile("back-py-service","services.py","Business services"),
+        explorerFile("back-py-requirements","requirements.txt","Python dependencies")
+      ]),
+      explorerFolder("backend-php","PHP / Laravel","PHP web application structure",[
+        explorerFile("back-php-routes","routes/web.php","Web routes"),
+        explorerFile("back-php-api","routes/api.php","API routes"),
+        explorerFile("back-php-controller","app/Http/Controllers/Controller.php","Controller"),
+        explorerFile("back-php-model","app/Models/User.php","Eloquent model"),
+        explorerFile("back-php-migration","database/migrations/create_users_table.php","Database migration"),
+        explorerFile("back-php-composer","composer.json","Composer dependencies")
+      ]),
+      explorerFolder("backend-go","Go","Go service and API project",[
+        explorerFile("back-go-main","main.go","Service entry point"),
+        explorerFile("back-go-handler","handler.go","HTTP handlers"),
+        explorerFile("back-go-model","model.go","Data structures"),
+        explorerFile("back-go-module","go.mod","Go module definition"),
+        explorerFile("back-go-test","handler_test.go","Unit tests")
+      ]),
+      explorerFolder("backend-rust","Rust","Rust service and systems project",[
+        explorerFile("back-rust-main","main.rs","Application entry point"),
+        explorerFile("back-rust-lib","lib.rs","Library module"),
+        explorerFile("back-rust-config","config.rs","Configuration module"),
+        explorerFile("back-rust-cargo","Cargo.toml","Cargo manifest")
+      ])
+    ]),
+    explorerFolder("source-game-dev","Game Development","Game prototypes, gameplay systems and engine projects",[
+      explorerFolder("gamedev-unity","Unity / C#","Unity game project structure",[
+        explorerFile("gd-unity-player","PlayerController.cs","Player movement"),
+        explorerFile("gd-unity-camera","CameraController.cs","Camera behaviour"),
+        explorerFile("gd-unity-enemy","EnemyAI.cs","Enemy logic"),
+        explorerFile("gd-unity-game","GameManager.cs","Game state manager"),
+        explorerFile("gd-unity-scene","MainScene.unity","Game scene"),
+        explorerFile("gd-unity-project","ProjectSettings.asset","Project settings")
+      ]),
+      explorerFolder("gamedev-unreal","Unreal Engine / C++","Unreal Engine gameplay modules",[
+        explorerFile("gd-ue-character","MyCharacter.cpp","Character implementation"),
+        explorerFile("gd-ue-header","MyCharacter.h","Character declarations"),
+        explorerFile("gd-ue-mode","MyGameMode.cpp","Game mode"),
+        explorerFile("gd-ue-build","MyGame.Build.cs","Module build rules"),
+        explorerFile("gd-ue-config","DefaultEngine.ini","Engine configuration")
+      ]),
+      explorerFolder("gamedev-godot","Godot / GDScript","Godot game project structure",[
+        explorerFile("gd-godot-main","main.tscn","Main scene"),
+        explorerFile("gd-godot-player","player.gd","Player script"),
+        explorerFile("gd-godot-enemy","enemy.gd","Enemy script"),
+        explorerFile("gd-godot-project","project.godot","Project configuration"),
+        explorerFile("gd-godot-input","input_map.cfg","Input map")
+      ]),
+      explorerFolder("gamedev-assets","Game Assets & Design","Reusable game assets and data references",[
+        explorerFile("gd-assets-items","items.json","Item catalogue"),
+        explorerFile("gd-assets-levels","levels.json","Level definitions"),
+        explorerFile("gd-assets-dialogue","dialogue.json","Dialogue data"),
+        explorerFile("gd-assets-ui","ui-atlas.png","UI atlas placeholder"),
+        explorerFile("gd-assets-readme","README.md","Asset and folder guide")
+      ])
+    ]),
+    explorerFolder("source-data","Database & Data","Database schemas, migrations and data access examples",[
+      explorerFolder("data-sql","SQL / PostgreSQL / MySQL","Relational database examples",[
+        explorerFile("data-sql-schema","schema.sql","Database schema"),
+        explorerFile("data-sql-users","users.sql","User table definition"),
+        explorerFile("data-sql-migrations","migrations.sql","Schema migrations"),
+        explorerFile("data-sql-seed","seed.sql","Development seed data"),
+        explorerFile("data-sql-index","indexes.sql","Index definitions")
+      ]),
+      explorerFolder("data-sqlite","SQLite / Room","Embedded database examples",[
+        explorerFile("data-sqlite-db","app.db","Database placeholder"),
+        explorerFile("data-sqlite-schema","schema.sql","SQLite schema"),
+        explorerFile("data-sqlite-room","AppDatabase.kt","Room database class"),
+        explorerFile("data-sqlite-dao","AppDao.kt","Data access object")
+      ]),
+      explorerFolder("data-nosql","MongoDB / Redis","Document and in-memory data stores",[
+        explorerFile("data-mongo-model","user.model.ts","Document model"),
+        explorerFile("data-mongo-seed","seed-data.js","Development seed script"),
+        explorerFile("data-redis-cache","cache.ts","Cache access layer"),
+        explorerFile("data-redis-config","redis.config.ts","Redis connection config")
+      ])
+    ]),
+    explorerFolder("source-embedded","Embedded & IoT","Microcontroller, electronics and sensor projects",[
+      explorerFolder("embedded-arduino","Arduino / C++","Arduino sketches and hardware interfaces",[
+        explorerFile("emb-arduino-main","main.ino","Arduino sketch"),
+        explorerFile("emb-arduino-sensor","sensor.cpp","Sensor reader"),
+        explorerFile("emb-arduino-display","display.cpp","Display driver"),
+        explorerFile("emb-arduino-config","platformio.ini","PlatformIO configuration")
+      ]),
+      explorerFolder("embedded-esp32","ESP32 / MicroPython","ESP32 firmware and connected devices",[
+        explorerFile("emb-esp-main","boot.py","MicroPython boot file"),
+        explorerFile("emb-esp-app","main.py","Firmware entry point"),
+        explorerFile("emb-esp-wifi","wifi_manager.py","Wi-Fi connection helper"),
+        explorerFile("emb-esp-sensor","sensor_reader.py","Sensor interface"),
+        explorerFile("emb-esp-platform","platformio.ini","Build configuration")
+      ])
+    ]),
+    explorerFolder("source-scripting","Scripts & Automation","Developer utilities, command-line tools and automation",[
+      explorerFolder("scripts-python","Python Scripts","Small utilities and automation helpers",[
+        explorerFile("scr-py-organizer","file_organizer.py","Folder organisation utility"),
+        explorerFile("scr-py-image","image_batch.py","Image processing helper"),
+        explorerFile("scr-py-report","generate_report.py","Report generator"),
+        explorerFile("scr-py-logging","logging_config.py","Logging configuration"),
+        explorerFile("scr-py-requirements","requirements.txt","Script dependencies")
+      ]),
+      explorerFolder("scripts-shell","Shell / Bash","Linux and macOS shell scripts",[
+        explorerFile("scr-sh-install","install.sh","Setup script"),
+        explorerFile("scr-sh-backup","backup.sh","Backup helper"),
+        explorerFile("scr-sh-deploy","deploy.sh","Deployment script"),
+        explorerFile("scr-sh-env","environment.sh","Environment variables")
+      ]),
+      explorerFolder("scripts-powershell","PowerShell","Windows developer scripts",[
+        explorerFile("scr-ps-build","build-all.ps1","Build helper"),
+        explorerFile("scr-ps-clean","clean-cache.ps1","Cache cleanup"),
+        explorerFile("scr-ps-backup","backup-workspace.ps1","Workspace backup"),
+        explorerFile("scr-ps-diagnostics","diagnostics.ps1","Diagnostic report")
+      ])
+    ]),
+    explorerFolder("source-personal-projects","Personal Project Structures","Named project layouts for the hexrut and ZP workspace",[
+      explorerFolder("project-hexrut-os","hexrut OS","Next.js · React · TypeScript desktop-style web workspace",[
+        explorerFile("proj-hexrut-package","package.json","Project dependencies"),
+        explorerFile("proj-hexrut-app","src/app/page.tsx","Main application page"),
+        explorerFile("proj-hexrut-content","src/components/desktop/AppContent.tsx","Desktop application content"),
+        explorerFile("proj-hexrut-desktop","src/components/desktop/Desktop.tsx","Desktop shell"),
+        explorerFile("proj-hexrut-style","src/app/hexrut-v3.css","Workspace theme and styles"),
+        explorerFile("proj-hexrut-api","src/app/api/","API route directory"),
+        explorerFile("proj-hexrut-config","next.config.ts","Next.js configuration")
+      ]),
+      explorerFolder("project-zp-engine","ZP MOTOR ENGINE PRO","Android · Kotlin · Jetpack Compose project layout",[
+        explorerFile("proj-zp-engine-main","MainActivity.kt","Android entry point"),
+        explorerFile("proj-zp-engine-calc","TargetCrCalculator.kt","Target CR calculation screen"),
+        explorerFile("proj-zp-engine-model","MotorcycleSpec.kt","Motorcycle specification model"),
+        explorerFile("proj-zp-engine-db","MotorcycleDatabase.kt","Editable motorcycle database"),
+        explorerFile("proj-zp-engine-history","CalculationHistory.kt","Calculation history"),
+        explorerFile("proj-zp-engine-gradle","build.gradle.kts","Gradle configuration")
+      ]),
+      explorerFolder("project-zp-bill","ZP BILL","Android · Kotlin · Jetpack Compose billing project layout",[
+        explorerFile("proj-zp-bill-main","MainActivity.kt","Application entry point"),
+        explorerFile("proj-zp-bill-items","ItemCatalog.kt","Workshop item catalogue"),
+        explorerFile("proj-zp-bill-invoice","InvoiceScreen.kt","Invoice creation screen"),
+        explorerFile("proj-zp-bill-customer","Customer.kt","Customer data model"),
+        explorerFile("proj-zp-bill-history","BillHistory.kt","Bill history and search"),
+        explorerFile("proj-zp-bill-export","InvoiceExport.kt","Text / PDF export"),
+        explorerFile("proj-zp-bill-db","BillDatabase.kt","Local database")
+      ]),
+      explorerFolder("project-moto-diag","MOTO DIAG","Android · live ECU diagnostic application layout",[
+        explorerFile("proj-moto-main","MainActivity.kt","Application entry point"),
+        explorerFile("proj-moto-connection","EcuConnection.kt","Diagnostic connection layer"),
+        explorerFile("proj-moto-protocol","DiagnosticProtocol.kt","Protocol handling"),
+        explorerFile("proj-moto-codes","FaultCodeDatabase.kt","Fault code reference"),
+        explorerFile("proj-moto-scan","LiveScannerScreen.kt","Scanner UI"),
+        explorerFile("proj-moto-history","ScanHistory.kt","Diagnostic history")
+      ]),
+      explorerFolder("project-hexrut-detector","HEXRUT Element Detector","Desktop overlay and detection project layout",[
+        explorerFile("proj-detector-main","main.py","Application entry point"),
+        explorerFile("proj-detector-overlay","overlay.py","Overlay window logic"),
+        explorerFile("proj-detector-ocr","ocr_engine.py","OCR processing module"),
+        explorerFile("proj-detector-elements","element_database.json","Element reference data"),
+        explorerFile("proj-detector-config","settings.json","User settings"),
+        explorerFile("proj-detector-requirements","requirements.txt","Python dependencies")
       ])
     ])
   ])
