@@ -4,7 +4,6 @@ import { ensureDatabase } from "@/lib/db";
 export const runtime="nodejs";
 const defaults={
  profile:{displayName:"HEXRUT",headline:"A space to make things happen.",bio:"Welcome to my personal digital workspace.",email:"",links:[]},
- projects:[],
  theme:{accent:"blue",background:"midnight",glass:true},
  media:[]
 };
@@ -15,7 +14,7 @@ export async function GET(request:NextRequest){
   const db=await ensureDatabase();if(!db)return NextResponse.json({error:"DATABASE_URL belum ditetapkan."},{status:503});
   const result=await db.query("SELECT content_key,content_value FROM hexrut_site_content");
   const settings={...defaults} as Record<string,unknown>;
-  for(const row of result.rows)settings[row.content_key]=row.content_value;
+  for(const row of result.rows)if(row.content_key!=="projects")settings[row.content_key]=row.content_value;
   return NextResponse.json({settings});
  }catch{return NextResponse.json({error:"Content database unavailable."},{status:503});}
 }
@@ -24,9 +23,9 @@ export async function PUT(request:NextRequest){
  try{
   const body=await request.json();
   if(!body||typeof body!=="object"||Array.isArray(body))return NextResponse.json({error:"Invalid content payload."},{status:400});
-  const allowed=["profile","projects","theme","media"];
+  const allowed=["profile","theme","media"];
   const keys=Object.keys(body);
-  if(!keys.length||keys.some(key=>!allowed.includes(key)))return NextResponse.json({error:"Only profile, projects, theme and media are editable."},{status:400});
+  if(!keys.length||keys.some(key=>!allowed.includes(key)))return NextResponse.json({error:"Only profile, theme and media are editable."},{status:400});
   if(JSON.stringify(body).length>50000)return NextResponse.json({error:"Content payload is too large."},{status:413});
   const db=await ensureDatabase();if(!db)return NextResponse.json({error:"DATABASE_URL belum ditetapkan."},{status:503});
   for(const key of keys){
