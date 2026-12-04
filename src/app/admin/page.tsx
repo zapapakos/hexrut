@@ -6,7 +6,7 @@ import { Activity, Eye, LogOut, MessageSquare, RefreshCw, ShieldCheck, Trash2, C
 
 type Guest={id:number;name:string;message:string;status:string;created_at:string};
 type Visitor={id:number;visitor_id:string;ip_address:string;page_path:string;country:string|null;device:string;user_agent:string;referrer:string;created_at:string};
-function browserFromAgent(agent:string){if(/Edg\\//.test(agent))return "Edge";if(/Firefox\\//.test(agent))return "Firefox";if(/Chrome\\//.test(agent))return "Chrome";if(/Safari\\//.test(agent))return "Safari";return "Other";}
+function browserFromAgent(agent:string){if(agent.includes("Edg/"))return "Edge";if(agent.includes("Firefox/"))return "Firefox";if(agent.includes("Chrome/"))return "Chrome";if(agent.includes("Safari/"))return "Safari";return "Other";}
 export default function AdminPage(){
  const router=useRouter();
  const [username,setUsername]=useState("");
