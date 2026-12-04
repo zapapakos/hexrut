@@ -36,7 +36,7 @@ function ServerMonitor() {
           temp:Math.max(35,Math.min(67,old.temp+Math.round(Math.random()*4-2))),
           cpuTemp:Math.max(48,Math.min(84,old.cpuTemp+Math.round(Math.random()*4-2))),
           gpuTemp:Math.max(42,Math.min(78,old.gpuTemp+Math.round(Math.random()*4-2))),
-          gpuHotspot:Math.max(54,Math.min(92,old.gpuHotspot+Math.round(Math.random()*5-2)),
+          gpuHotspot:Math.max(54,Math.min(92,old.gpuHotspot+Math.round(Math.random()*5-2))),
           vram:Math.max(7.2,Math.min(29.5,old.vram+Math.random()*1.2-.6)),
           fanRPM:Math.max(720,Math.min(1850,old.fanRPM+Math.round(Math.random()*70-35))),
           pumpRPM:Math.max(2100,Math.min(2850,old.pumpRPM+Math.round(Math.random()*28-14))),
