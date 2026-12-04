@@ -3022,3 +3022,26 @@ button{cursor:pointer}
   .server-hardware-showcase .server-hardware-row strong{font-size:9.5px !important}
   .server-hardware-showcase .server-hardware-row em{font-size:7.7px !important}
 }
+
+
+/* Server Monitor: nine shared hardware entries in a balanced 3 × 3 layout. */
+.monitor-window-content .monitor-hardware-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-auto-rows:minmax(58px,auto);
+  align-items:stretch;
+  gap:7px;
+}
+.monitor-window-content .monitor-hardware-item{
+  min-height:58px;
+  align-items:center;
+}
+.monitor-window-content .monitor-hardware-item>div{min-width:0}
+.monitor-window-content .monitor-hardware-item strong,
+.monitor-window-content .monitor-hardware-item em{
+  overflow-wrap:anywhere;
+}
+@media(max-width:520px){
+  .monitor-window-content .monitor-hardware-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
