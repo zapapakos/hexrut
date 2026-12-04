@@ -37,7 +37,8 @@ const initialTelemetry: TelemetryMetrics = {
   upload: 7,
   requests: 1279,
   latency: 26,
-  uptimeSeconds: 17342,
+  // Demo uptime starts at one 30-day month and continues ticking once per second.
+  uptimeSeconds: 30 * 24 * 60 * 60,
   history: [34, 38, 36, 42, 39, 44, 40, 45, 42, 37, 31, 27, 22, 19, 21, 18, 23, 29, 34, 31, 38, 35, 40, 37]
 };
 
