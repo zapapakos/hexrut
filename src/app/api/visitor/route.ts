@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { ensureDatabase } from "@/lib/db";
+
 export const runtime = "nodejs";
 
 function deviceFromAgent(agent: string) {
@@ -13,18 +14,31 @@ function deviceFromAgent(agent: string) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json().catch(() => ({}));
-    const visitorId = typeof body.visitorId === "string" && /^[a-zA-Z0-9-]{16,80}$/.test(body.visitorId) ? body.visitorId : randomUUID();
-    const pagePath = typeof body.pagePath === "string" && body.pagePath.startsWith("/") ? body.pagePath.slice(0,500) : "/";
+    const visitorId = typeof body.visitorId === "string" && /^[a-zA-Z0-9-]{16,80}$/.test(body.visitorId)
+      ? body.visitorId
+      : randomUUID();
+    const pagePath = typeof body.pagePath === "string" && body.pagePath.startsWith("/")
+      ? body.pagePath.slice(0, 500)
+      : "/";
     if (pagePath.startsWith("/api/")) return NextResponse.json({ ok: true });
+
     const db = await ensureDatabase();
     if (!db) return NextResponse.json({ ok: false, storage: "not_configured" }, { status: 503 });
-    const ip = (request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "unknown").split(",")[0]).split(",")[0].trim().slice(0,80);
-    const agent = (request.headers.get("user-agent") || "").slice(0,1000);
-    const country = (request.headers.get("cf-ipcountry") || request.headers.get("x-vercel-ip-country") || "").slice(0,8) || null;
-    const referrer = typeof body.referrer === "string" ? body.referrer.slice(0,1000) : "";
-    await db.query("INSERT INTO hexrut_visitor_logs(visitor_id,ip_address,user_agent,device,country,page_path,referrer) VALUES($1,$2,$3,$4,$5,$6,$7)",
-      [visitorId,ip,agent,deviceFromAgent(agent),country,pagePath,referrer]);
-    await db.query("DELETE FROM hexrut_visitor_logs WHERE created_at < NOW() - INTERVAL '90 days'");
+
+    const ip = (
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-real-ip") ||
+      (request.headers.get("x-forwarded-for") || "unknown").split(",")[0]
+    ).split(",")[0].trim().slice(0, 80);
+    const agent = (request.headers.get("user-agent") || "").slice(0, 1000);
+    const country = (request.headers.get("cf-ipcountry") || request.headers.get("x-vercel-ip-country") || "").slice(0, 8) || null;
+    const referrer = typeof body.referrer === "string" ? body.referrer.slice(0, 1000) : "";
+
+    await db.query(
+      "INSERT INTO hexrut_visitor_logs(visitor_id,ip_address,user_agent,device,country,page_path,referrer) VALUES($1,$2,$3,$4,$5,$6,$7)",
+      [visitorId, ip, agent, deviceFromAgent(agent), country, pagePath, referrer]
+    );
+    await db.query("DELETE FROM hexrut_visitor_logs WHERE created_at < datetime('now', '-90 days')");
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ ok: false }, { status: 503 });
