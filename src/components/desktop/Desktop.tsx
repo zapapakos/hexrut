@@ -230,7 +230,7 @@ export default function Desktop() {
             <span className={"app-icon " + app.id}><app.Icon /></span><small>{app.name}</small>
           </button>)}
         </div>
-        <aside className="system-note"><label><em /> SYSTEM NOTE</label><p>Your digital space is ready.<br />More experiences are on the way.</p><small>HEXRUT OS　•　BUILD 02.1</small></aside>
+        <aside className="system-note"><label><em /> SYSTEM NOTE</label><p>Your digital space is ready.<br />More experiences are on the way.</p><small>HEXRUT OS　•　BUILD 02.2</small></aside>
       </section>
 
       {windows.filter(item => !item.minimized).map(item => {
@@ -261,7 +261,7 @@ export default function Desktop() {
                 <label>{app.category.toUpperCase()} APPLICATION</label>
                 <h2>{app.name}</h2><p>{app.desc}</p>
                 <div className="coming"><em /> This application is part of the HEXRUT OS roadmap.</div>
-                <span className="window-build">HEXRUT OS · BUILD 02.1</span>
+                <span className="window-build">HEXRUT OS · BUILD 02.2</span>
               </div>
             )}
             {!item.maximized && <button className="resize-handle" aria-label={`Resize ${app.name}`} onPointerDown={event => startPointer(event, item, "resize")}><Grip size={15} /></button>}
