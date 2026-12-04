@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import {
   Activity, ArrowDownUp, CalendarDays, Check, ChevronRight, Cpu, ExternalLink,
   Github, HardDrive, Mail, MessageSquare, Plus, Radio, ShieldCheck, Sparkles,
@@ -53,22 +54,36 @@ function ServerMonitor() {
 function Guestbook() {
   const [name,setName]=useState("");
   const [message,setMessage]=useState("");
-  const [entries,setEntries]=useState<{name:string;message:string;time:string}[]>([]);
+  const [entries,setEntries]=useState<{id:number;name:string;message:string;created_at:string}[]>([]);
   const [sent,setSent]=useState(false);
-  const submit=(event:React.FormEvent<HTMLFormElement>)=>{
-    event.preventDefault();
-    if(!name.trim()||!message.trim()) return;
-    setEntries(current=>[{name:name.trim(),message:message.trim(),time:"Just now · Pending moderation"},...current]);
-    setName("");setMessage("");setSent(true);
+  const [error,setError]=useState("");
+  const [loading,setLoading]=useState(false);
+  useEffect(()=>{
+    let cancelled=false;
+    fetch("/api/guestbook",{cache:"no-store"}).then(async response=>{
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Guestbook storage is not ready.");
+      if(!cancelled)setEntries(data.entries||[]);
+    }).catch(e=>{if(!cancelled)setError(e instanceof Error?e.message:"Guestbook is not available.");});
+    return ()=>{cancelled=true;};
+  },[]);
+  const submit=async(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();setError("");setSent(false);setLoading(true);
+    try{
+      const response=await fetch("/api/guestbook",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,message})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Unable to submit message.");
+      setName("");setMessage("");setSent(true);
+    }catch(e){setError(e instanceof Error?e.message:"Unable to submit message.");}
+    finally{setLoading(false);}
   };
   return <div className="app-page"><PanelTitle eyebrow="COMMUNITY / GUESTBOOK" title="Leave a mark." description="A small note from you makes this digital space more personal."/>
-    <div className="guestbook-layout"><form className="guest-form" onSubmit={submit}><div className="form-heading"><MessageSquare size={18}/><strong>Write a message</strong></div><label>Your name</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="How should we call you?" maxLength={60} required/><label>Message</label><textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder="Leave a friendly message..." rows={4} maxLength={500} required/><div className="form-bottom"><small>{message.length}/500 characters</small><button className="app-primary" type="submit"><Plus size={15}/> Submit message</button></div>{sent&&<p className="inline-success"><Check size={14}/> Added to this preview as pending moderation.</p>}</form>
-    <div className="guest-entries"><div className="card-heading"><div><strong>Recent messages</strong><small>{entries.length} in this preview</small></div><span className="pending-pill">MODERATION</span></div>{entries.length?entries.map((e,i)=><div className="guest-entry" key={i}><div className="guest-avatar">{e.name.slice(0,1).toUpperCase()}</div><div><strong>{e.name}</strong><small>{e.time}</small><p>{e.message}</p></div></div>):<div className="empty-state"><MessageSquare size={26}/><strong>No public messages yet</strong><span>Guestbook entries will appear here after moderation is connected.</span></div>}
+    <div className="guestbook-layout"><form className="guest-form" onSubmit={submit}><div className="form-heading"><MessageSquare size={18}/><strong>Write a message</strong></div><label>Your name</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="How should we call you?" maxLength={60} minLength={2} required/><label>Message</label><textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder="Leave a friendly message..." rows={4} maxLength={500} minLength={3} required/><div className="form-bottom"><small>{message.length}/500 characters</small><button className="app-primary" type="submit" disabled={loading}><Plus size={15}/>{loading?"Submitting...":"Submit message"}</button></div>{sent&&<p className="inline-success"><Check size={14}/> Submitted. Your message is awaiting Admin approval.</p>}{error&&<p className="inline-error"><X size={14}/>{error}</p>}</form>
+    <div className="guest-entries"><div className="card-heading"><div><strong>Approved messages</strong><small>{entries.length} public messages</small></div><span className="pending-pill">MODERATED</span></div>{entries.length?entries.map(e=><div className="guest-entry" key={e.id}><div className="guest-avatar">{e.name.slice(0,1).toUpperCase()}</div><div><strong>{e.name}</strong><small>{new Date(e.created_at).toLocaleDateString()}</small><p>{e.message}</p></div></div>):<div className="empty-state"><MessageSquare size={26}/><strong>No public messages yet</strong><span>Approved Guestbook entries will appear here.</span></div>}
     </div></div>
-    <p className="demo-disclaimer">This preview keeps entries only in the current browser session. Persistent submissions and admin approval require the database connection to be configured.</p>
+    <p className="demo-disclaimer">All submissions are stored as pending and remain private until an administrator approves them. <a href="/privacy">Read the privacy notice.</a></p>
   </div>;
 }
-
 function VisitorLogs(){
   return <div className="app-page"><PanelTitle eyebrow="ADMIN / VISITORS" title="Visitor activity" description="A private view of incoming website sessions and page activity."/>
     <div className="visitor-summary"><div><small>SESSIONS TODAY</small><strong>—</strong><span>Waiting for database</span></div><div><small>UNIQUE VISITORS</small><strong>—</strong><span>Waiting for database</span></div><div><small>COUNTRIES</small><strong>—</strong><span>Waiting for database</span></div></div>
