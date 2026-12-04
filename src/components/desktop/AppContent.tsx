@@ -81,6 +81,24 @@ const explorerTree:ExplorerEntry[]=[
       explorerFile("g-layton","Professor Layton and the New World of Steam · 2026","Puzzle Adventure"),
       explorerFile("g-poe2","Path of Exile II · 2026","Action RPG")
     ]),
+    explorerFolder("online-games","Online Game","Installed online game folders",[
+      explorerFolder("online-ragnarok-new-world","Ragnarok The New World","Game folder · based on the roworldsea directory shown",[
+        explorerFolder("ronw-resource","resource","Game resource directory",[]),
+        explorerFolder("ronw-roworld","roworld","Game client directory",[]),
+        explorerFile("ronw-curlib","curlib.dll","Application extension · 199 KB"),
+        explorerFile("ronw-custom-config","customgameconfig.ini","Configuration settings · 1 KB"),
+        explorerFile("ronw-downloader","downloader.exe","Application · 1,232 KB"),
+        explorerFile("ronw-libeay","libeay32.dll","Application extension · 1,249 KB"),
+        explorerFile("ronw-libsasl","libsasl.dll","Application extension · 76 KB"),
+        explorerFile("ronw-msvcp","msvcp120.dll","Application extension · 438 KB"),
+        explorerFile("ronw-msvcr","msvcr120.dll","Application extension · 942 KB"),
+        explorerFile("ronw-openldap","openldap.dll","Application extension · 117 KB"),
+        explorerFile("ronw-ssleay","ssleay32.dll","Application extension · 279 KB"),
+        explorerFile("ronw-uconfig","uconfig.ini","Configuration settings · 1 KB"),
+        explorerFile("ronw-uninstaller","uninst.exe","Application · 4,220 KB"),
+        explorerFile("ronw-zlib","zlib.dll","Application extension · 173 KB")
+      ])
+    ]),
     explorerFolder("games-genre","By Genre","Browse titles by game type",[
       explorerFolder("genre-action","Action & Adventure","Action, stealth and open-world games",[
         explorerFile("ga-gta","Grand Theft Auto series","Open world"),explorerFile("ga-assassin","Assassin’s Creed series","Action adventure"),
