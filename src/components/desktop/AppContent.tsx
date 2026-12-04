@@ -58,7 +58,7 @@ function ServerMonitor() {
     {label:"GRAPHICS",value:"MSI GeForce RTX 5090",detail:"32GB GDDR7 · Lightning Z class",icon:Gauge},
     {label:"MOTHERBOARD",value:"ASRock X870E Taichi",detail:"AM5 · PCIe 5.0 · Wi-Fi 7",icon:CircuitBoard},
     {label:"MEMORY",value:"G.Skill Trident Z5 RGB",detail:"64GB DDR5 · Dual channel",icon:MemoryStick},
-    {label:"STORAGE",value:"WD_BLACK SN8100",detail:"2TB NVMe · PCIe 5.0",icon:HardDrive},
+    {label:"STORAGE",value:"3 × WD_BLACK SN8100",detail:"3 × 2TB NVMe · 6TB total · PCIe 5.0",icon:HardDrive},
     {label:"COOLING",value:"360mm liquid cooling",detail:"AIO radiator · Pump monitored",icon:Droplets},
     {label:"POWER SUPPLY",value:"Seasonic PRIME TX-1600",detail:"1600W · Titanium-class efficiency",icon:Zap},
     {label:"DISPLAY",value:"ROG Swift OLED 27-inch",detail:"High-refresh QHD showcase panel",icon:Monitor}
